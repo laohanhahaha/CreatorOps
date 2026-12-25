@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from creator_ops.api.main import create_app
@@ -67,8 +68,17 @@ def test_milvus_filter_expression_builder() -> None:
     assert 'software_version == "vLLM 0.8"' in expr
 
 
-def test_fastapi_health_endpoint(tmp_path: Path) -> None:
+@pytest.mark.parametrize("configured", [False, True], ids=["no-key", "configured"])
+def test_fastapi_health_endpoint(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, configured: bool
+) -> None:
+    # Health reports local configuration without making a provider request.
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "offline-test" if configured else "")
     settings = Settings(
+        llm_model="deepseek/deepseek-chat",
+        llm_base_url=None,
+        embedding_model="Qwen/Qwen3-Embedding-0.6B",
+        reranker_model="Qwen/Qwen3-Reranker-0.6B",
         sqlite_path=tmp_path / "api.sqlite",
         milvus_uri="http://127.0.0.1:19599",
     )
@@ -81,7 +91,8 @@ def test_fastapi_health_endpoint(tmp_path: Path) -> None:
     assert payload["sqlite"]["ok"] is True
     assert payload["orchestrator"]["framework"] == "langgraph"
     assert payload["orchestrator"]["available"] is True
-    assert payload["llm"]["available"] is True
+    assert payload["llm"]["available"] is configured
+    assert payload["llm"]["deepseek_key_configured"] is configured
     assert payload["llm"]["model"] == "deepseek/deepseek-chat"
     assert payload["models"]["embedding"] == "Qwen/Qwen3-Embedding-0.6B"
     assert payload["models"]["reranker"] == "Qwen/Qwen3-Reranker-0.6B"
