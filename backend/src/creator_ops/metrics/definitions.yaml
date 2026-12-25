@@ -1,0 +1,568 @@
+version: "2026.12.v2"
+
+dimensions:
+  date:
+    name: 日期
+    aliases: ["按天", "逐日", "趋势", "自然日", "metric_date"]
+    sources: ["kuairec_real", "platform_simulated"]
+    description: "自然日粒度（YYYY-MM-DD）；注意自然日统计不等同于视频发布后24小时统计。"
+  video:
+    name: 视频
+    aliases: ["作品", "单条视频", "视频维度", "video_id"]
+    sources: ["kuairec_real", "platform_simulated"]
+    description: "单个视频粒度，返回 video_id、标题/简介、主分类与时长。"
+  author:
+    name: 创作者
+    aliases: ["作者", "账号", "author_id", "creator_id"]
+    sources: ["kuairec_real", "platform_simulated"]
+    description: "作者样本作品汇总粒度（KuaiRec中仅代表公开样本集合，非完整后台全量数据）。"
+  category:
+    name: 一级内容分类
+    aliases: ["分类", "类别", "内容类型", "题材", "垂类", "first_level_category_name"]
+    sources: ["kuairec_real", "platform_simulated"]
+    description: "视频唯一主一级分类（单值字段，聚合时无多级分类笛卡尔积重复统计风险）。"
+  category_l2:
+    name: 二级内容分类
+    aliases: ["二级分类", "细分类别", "子分类", "second_level_category_name"]
+    sources: ["kuairec_real"]
+    description: "视频二级细分分类（KuaiRec覆盖率约66.6%，缺失归为未知）。"
+  category_l3:
+    name: 三级内容分类
+    aliases: ["三级分类", "具体主题", "third_level_category_name"]
+    sources: ["kuairec_real"]
+    description: "视频三级主题分类（KuaiRec覆盖率约36.3%，缺失归为未知）。"
+  duration_bucket:
+    name: 视频时长区间
+    aliases: ["时长", "时长分段", "视频长度", "duration"]
+    sources: ["kuairec_real", "platform_simulated"]
+    description: "按视频时长分段（<=7s / 8-15s / 16-30s / 31-60s / >60s / unknown）。"
+  upload_date:
+    name: 发布日期
+    aliases: ["上传日期", "投稿日期", "发布时间", "upload_dt"]
+    sources: ["kuairec_real", "platform_simulated"]
+    description: "视频上传/发布的自然日期。"
+  lifecycle_stage:
+    name: 视频生命周期阶段
+    aliases: ["生命周期", "发布后天数阶段", "上线天数", "lifecycle"]
+    sources: ["kuairec_real", "platform_simulated"]
+    description: "按距发布天数分组（day_0_3 / day_4_7 / day_8_14 / day_15_30 / day_31_plus / unknown）。"
+  video_type:
+    name: 视频类型
+    aliases: ["内容性质", "广告与普通视频", "NORMAL/AD"]
+    sources: ["kuairec_real"]
+    description: "普通内容（NORMAL）或商业广告视频（AD）。"
+
+metrics:
+  # === 流量指标 ===
+  shows:
+    name: 曝光量
+    aliases: ["曝光", "展现量", "推荐曝光", "show_cnt", "impressions"]
+    group: traffic
+    definition: "视频在统计窗口内的累计曝光/展现次数。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(show_cnt)"
+    aggregation: sum
+    unit: 次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无曝光"
+    caveats: []
+
+  plays:
+    name: 播放量
+    aliases: ["播放", "播放次数", "观看次数", "play_cnt", "views"]
+    group: traffic
+    definition: "视频在统计窗口内的累计播放次数。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(play_cnt)"
+    aggregation: sum
+    unit: 次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无播放"
+    caveats: []
+
+  daily_play_users:
+    name: 日播放用户数
+    aliases: ["播放人数", "日播UV", "观看用户数", "play_user_num"]
+    group: traffic
+    definition: "单日产生播放行为的去重用户数（跨日不可直接累加作为周期去重人数；多日聚合自动输出日均播放用户数）。"
+    sources: ["kuairec_real"]
+    formula: "按日展示 SUM(play_user_num)；跨日窗口展示 AVG(daily_play_user_num)"
+    aggregation: non_additive_daily_uv
+    unit: 人/日
+    format: float
+    dimensions: ["date", "video", "author", "category", "duration_bucket"]
+    time_grains: ["day"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "禁止跨日直接累加作为周期去重人数"
+    caveats:
+      - "该指标为日级去重用户数，严禁跨日期直接累加并解释为周期去重人数。"
+
+  valid_plays:
+    name: 有效播放量
+    aliases: ["有效播放", "valid_play_cnt"]
+    group: traffic
+    definition: "视频时长<=7秒需播完、时长>7秒需观看超过7秒的累计播放次数。"
+    sources: ["kuairec_real"]
+    formula: "SUM(valid_play_cnt)"
+    aggregation: sum
+    unit: 次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无有效播放"
+    caveats: []
+
+  long_plays:
+    name: 长时间播放量
+    aliases: ["长播量", "长时播放", "long_time_play_cnt"]
+    group: traffic
+    definition: "视频时长<=18秒需播完、时长>18秒需观看>=18秒的累计播放次数。"
+    sources: ["kuairec_real"]
+    formula: "SUM(long_time_play_cnt)"
+    aggregation: sum
+    unit: 次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无长播"
+    caveats: []
+
+  short_plays:
+    name: 短时间播放量
+    aliases: ["短播量", "秒划量", "快速划走次数", "short_time_play_cnt"]
+    group: traffic
+    definition: "观看时长小于 min(3秒, 视频时长) 的快速划走播放次数。"
+    sources: ["kuairec_real"]
+    formula: "SUM(short_time_play_cnt)"
+    aggregation: sum
+    unit: 次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无短播"
+    caveats: []
+
+  play_to_show_ratio:
+    name: 播放曝光比
+    aliases: ["播曝比", "播放与曝光比", "play_show_ratio"]
+    group: traffic
+    definition: "总播放量除以总曝光量（先分子分母分别求和再相除）。受自动播放与重复播放影响，数值可能大于100%，不等同于点击率CTR。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(play_cnt) / SUM(show_cnt)"
+    aggregation: ratio_of_sums
+    numerator: play_cnt
+    denominator: show_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 100
+    zero_denominator: null
+    missing_policy: "曝光为0时返回null（不可计算）"
+    caveats:
+      - "播放曝光比包含自动播放与循环复播，严禁直接解释为封面点击率（CTR）。"
+
+  # === 内容质量指标 ===
+  avg_watch_duration_sec:
+    name: 平均观看时长
+    aliases: ["人均观看时长", "平均播放时长", "单次播放时长", "watch_sec"]
+    group: quality
+    definition: "总观看时长（毫秒换算为秒）除以总播放次数。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "(SUM(play_duration_ms) / 1000.0) / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: play_duration_sec
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: 秒
+    format: sec
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats:
+      - "单位已由毫秒（ms）换算为秒（s）；循环播放可导致平均观看时长高于视频原时长。"
+
+  avg_play_progress:
+    name: 平均播放进度
+    aliases: ["播放进度", "观看进度", "play_progress"]
+    group: quality
+    definition: "按播放量加权的平均视频观看进度比例（范围0%~100%）。"
+    sources: ["kuairec_real"]
+    formula: "SUM(play_progress * play_cnt) / SUM(play_cnt)"
+    aggregation: weighted_ratio
+    numerator: play_progress_weighted
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "忽略play_progress为NULL的行；有效分母为0返回null"
+    caveats: []
+
+  completion_rate:
+    name: 完播率
+    aliases: ["完整播放率", "播完率", "complete_rate"]
+    group: quality
+    definition: "总完播次数除以总播放次数（先聚合后相除，非每日完播率算术平均）。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(complete_play_cnt) / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: complete_play_cnt
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats: []
+
+  valid_play_rate:
+    name: 有效播放率
+    aliases: ["有效观看率", "valid_rate"]
+    group: quality
+    definition: "总有效播放量除以总播放量。"
+    sources: ["kuairec_real"]
+    formula: "SUM(valid_play_cnt) / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: valid_play_cnt
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats: []
+
+  long_play_rate:
+    name: 长时间播放率
+    aliases: ["长播率", "深看率", "long_time_play_rate"]
+    group: quality
+    definition: "总长时间播放量除以总播放量。"
+    sources: ["kuairec_real"]
+    formula: "SUM(long_time_play_cnt) / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: long_time_play_cnt
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats: []
+
+  short_play_rate:
+    name: 短时间播放率
+    aliases: ["短播率", "秒划率", "3秒划走率", "short_time_play_rate"]
+    group: quality
+    definition: "总短时间播放量（<min(3秒,时长)）除以总播放量，越高表示开篇流失越明显。"
+    sources: ["kuairec_real"]
+    formula: "SUM(short_time_play_cnt) / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: short_time_play_cnt
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats: []
+
+  # === 互动指标 ===
+  likes:
+    name: 点赞量
+    aliases: ["点赞", "点赞数", "like_cnt"]
+    group: engagement
+    definition: "统计窗口内累计点赞次数。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(like_cnt)"
+    aggregation: sum
+    unit: 次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无点赞"
+    caveats: []
+
+  like_rate:
+    name: 点赞率
+    aliases: ["点赞转化率", "播放点赞比"]
+    group: engagement
+    definition: "总点赞量除以总播放量（先聚合后相除）。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(like_cnt) / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: like_cnt
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats: []
+
+  comments:
+    name: 评论量
+    aliases: ["评论", "评论数", "comment_cnt"]
+    group: engagement
+    definition: "统计窗口内累计评论次数。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(comment_cnt)"
+    aggregation: sum
+    unit: 条
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无评论"
+    caveats: []
+
+  comment_rate:
+    name: 评论率
+    aliases: ["播放评论比"]
+    group: engagement
+    definition: "总评论量除以总播放量。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(comment_cnt) / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: comment_cnt
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats: []
+
+  collects:
+    name: 收藏量
+    aliases: ["收藏", "收藏数", "collect_cnt", "favorites"]
+    group: engagement
+    definition: "统计窗口内累计收藏次数（KuaiRec中自2020-07-28起有日志，此前为缺失NULL而非0）。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(collect_cnt)（全为NULL时返回NULL）"
+    aggregation: sum_nullable
+    unit: 次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "2020-07-28之前为缺失（NULL），严禁当0统计"
+    caveats:
+      - "KuaiRec收藏日志始于 2020-07-28，该日期之前缺失而非零值。"
+
+  collect_rate:
+    name: 收藏率
+    aliases: ["播放收藏比", "favorite_rate"]
+    group: engagement
+    definition: "有收藏日志日期内的总收藏量除以对应日期的总播放量（排除collect_cnt为NULL的日期）。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(collect_cnt WHERE collect_cnt IS NOT NULL) / SUM(play_cnt WHERE collect_cnt IS NOT NULL)"
+    aggregation: ratio_of_sums_nullable
+    numerator: collect_cnt
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "剔除collect_cnt为NULL的日期；若全部缺失返回null"
+    caveats:
+      - "仅统计 2020-07-28 及之后有收藏日志的日期，防止缺失期拉低收藏率。"
+
+  shares:
+    name: 分享量
+    aliases: ["分享", "转发量", "share_cnt"]
+    group: engagement
+    definition: "统计窗口内累计分享/转发次数。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(share_cnt)"
+    aggregation: sum
+    unit: 次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无分享"
+    caveats: []
+
+  share_rate:
+    name: 分享率
+    aliases: ["转发率"]
+    group: engagement
+    definition: "总分享量除以总播放量。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(share_cnt) / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: share_cnt
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats: []
+
+  engagement_rate:
+    name: 综合互动率
+    aliases: ["互动率", "总互动率"]
+    group: engagement
+    definition: "（点赞 + 评论 + 分享 + 非空收藏）之和除以总播放量。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "(SUM(like_cnt)+SUM(comment_cnt)+SUM(share_cnt)+SUM(COALESCE(collect_cnt,0))) / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: engagement_actions
+    denominator: play_cnt
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 50
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats:
+      - "2020-07-28 之前不包含收藏数（原日志缺失）。"
+
+  # === 粉丝指标 ===
+  new_follows:
+    name: 视频关联新增关注
+    aliases: ["新增关注", "涨粉量", "涨粉数", "关注量", "follow_cnt", "new_followers"]
+    group: follower
+    definition: "由视频带来的累计新增关注人次。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(follow_cnt)"
+    aggregation: sum
+    unit: 人次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无新增关注"
+    caveats: []
+
+  cancel_follows:
+    name: 视频关联取消关注
+    aliases: ["取关量", "掉粉量", "取消关注", "cancel_follow_cnt", "unfollows"]
+    group: follower
+    definition: "视频关联的累计取消关注人次。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(cancel_follow_cnt)"
+    aggregation: sum
+    unit: 人次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示无取关记录"
+    caveats: []
+
+  net_follows:
+    name: 视频关联净增关注
+    aliases: ["净增关注", "净涨粉", "粉丝净变化"]
+    group: follower
+    definition: "视频关联新增关注减去视频关联取消关注。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(follow_cnt) - SUM(cancel_follow_cnt)"
+    aggregation: sum
+    unit: 人次
+    format: int
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 1
+    zero_denominator: null
+    missing_policy: "0表示净变化为0"
+    caveats: []
+
+  follows_per_1000_plays:
+    name: 每千次播放涨粉数
+    aliases: ["转粉效率", "涨粉效率", "千次播放涨粉", "播放转粉效率", "每千播涨粉"]
+    group: follower
+    definition: "视频关联新增关注数除以总播放量再乘以1000（先聚后除）。反映每千次播放带来的新增关注效率，不等同于非粉丝用户级关注转化率。"
+    sources: ["kuairec_real", "platform_simulated"]
+    formula: "SUM(follow_cnt) * 1000.0 / SUM(play_cnt)"
+    aggregation: ratio_of_sums
+    numerator: follow_cnt
+    denominator: play_cnt
+    multiplier: 1000.0
+    unit: 人次/千次播放
+    format: rate_per_1000
+    dimensions: ["date", "video", "author", "category", "category_l2", "category_l3", "duration_bucket", "upload_date", "lifecycle_stage", "video_type"]
+    time_grains: ["day", "period", "lifecycle"]
+    min_sample_size: 200
+    zero_denominator: null
+    missing_policy: "播放量为0时返回null"
+    caveats:
+      - "该指标为播放次级效率，严禁解释为非粉丝用户级关注转化率。"
+
+  # === 模拟平台扩展专属指标 ===
+  ctr:
+    name: 点击率（CTR）
+    aliases: ["封面点击率", "点击转化率"]
+    group: traffic
+    definition: "点击次数除以曝光次数（仅在具备独立点击日志的模拟平台数据源中可用；KuaiRec 公开数据不含独立点击事件，请改用 play_to_show_ratio）。"
+    sources: ["platform_simulated"]
+    formula: "SUM(clicks) / SUM(impressions)"
+    aggregation: ratio_of_sums
+    numerator: clicks
+    denominator: impressions
+    multiplier: 1.0
+    unit: "%"
+    format: pct
+    dimensions: ["date", "video", "author", "category", "duration_bucket", "upload_date", "lifecycle_stage"]
+    time_grains: ["day", "period"]
+    min_sample_size: 100
+    zero_denominator: null
+    missing_policy: "KuaiRec不支持；曝光为0返回null"
+    caveats:
+      - "仅 platform_simulated 数据源提供独立点击率口径。"

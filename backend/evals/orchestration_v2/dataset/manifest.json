@@ -1,0 +1,36 @@
+{
+  "dev": {
+    "cases": 160,
+    "categories": {
+      "simple": 16,
+      "specialist": 20,
+      "parallel": 24,
+      "dependency": 20,
+      "escalation": 20,
+      "recovery": 16,
+      "memory": 20,
+      "conflict": 12,
+      "isolation": 12
+    },
+    "turns": 185,
+    "references": 294,
+    "digest": "d7b1be185ab61574020dbf2c4b90b1a314162da6881835d1fc64b0feff3d4c14"
+  },
+  "holdout": {
+    "cases": 40,
+    "categories": {
+      "simple": 4,
+      "specialist": 5,
+      "parallel": 6,
+      "dependency": 5,
+      "escalation": 5,
+      "recovery": 4,
+      "memory": 5,
+      "conflict": 3,
+      "isolation": 3
+    },
+    "turns": 53,
+    "references": 85,
+    "digest": "5f06d04335845cad15a8d6b51a465eb097c37d94eb2317f3d223f6f916ba301d"
+  }
+}

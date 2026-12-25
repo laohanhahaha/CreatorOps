@@ -1,0 +1,6 @@
+# Embedded etcd configuration for single-container Milvus Standalone
+listen-client-urls: http://0.0.0.0:2379
+advertise-client-urls: http://0.0.0.0:2379
+quota-backend-bytes: 2147483648
+auto-compaction-mode: revision
+auto-compaction-retention: "1000"

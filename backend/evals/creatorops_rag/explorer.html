@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>CreatorOps · RAG 评估与同题复核</title>
+<style>
+:root{--ink:#1a3040;--muted:#53697a;--bg:#f2f5f8;--line:#dce5eb;--blue:#275a9b;--teal:#006c60;--mint:#dff1eb;--red:#a13426;--rose:#fce8df}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,header>div{width:min(1180px,93vw);margin:auto}header{background:#112f41;color:white;padding:26px 0 24px;border-top:5px solid #2ab79e}header small{color:#a0dcd3;letter-spacing:.12em;font-weight:650}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(24px,3.4vw,34px);margin:7px 0}h2{font-size:20px}h3{font-size:17px}header p{color:#cedce2;margin:0}nav,.controls,.shortcuts,.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}nav{margin:20px 0 12px}a{color:var(--blue);text-underline-offset:3px}button,select,input{font:inherit;color:inherit;background:white;padding:6px 12px;max-width:100%;border-radius:7px;border:1px solid #bdcdd8}button,select,summary{cursor:pointer}button:hover,button:focus-visible,select:hover{border-color:var(--teal)}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}section,.panel,article{border:1px solid var(--line);background:white;border-radius:12px;padding:20px;min-width:0}section{margin:13px 0}section section{background:var(--bg);border:0;padding:14px}p:last-child{margin-bottom:0}.grid,.overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.overview{grid-template-columns:repeat(3,minmax(0,1fr))}.panel b{font-size:25px;color:var(--teal);display:block}.panel span{font-size:13px}.muted,.panel span,.hint{color:var(--muted)}.hint,small,.shortcuts{font-size:13px}.wrap{overflow:auto;max-width:100%;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;white-space:nowrap}th,td{padding:9px 11px;border-bottom:1px solid var(--line)}th{background:#edf3f6;font-weight:600;color:#405968}th:first-child,td:first-child{text-align:left}tbody tr:hover,.focus{background:#f0f9f6}td.bar{background-image:linear-gradient(90deg,#c4e9df var(--val),transparent var(--val));background-size:100% 64%;background-repeat:no-repeat;background-position:0 center;color:#124c49;font-weight:650}.row{justify-content:space-between}.controls{margin-bottom:12px}.controls label{display:grid;gap:4px;font-size:14px;min-width:0}.controls .grow{flex:1;min-width:180px}.shortcuts{margin:10px 0}.shortcuts button{background:#edf4fa;border:0;color:#164e88}.ok,.err,.signal{display:inline-block;font-size:13px;border-radius:5px;padding:2px 7px;font-weight:600}.ok{background:var(--mint);color:var(--teal)}.err{background:var(--rose);color:var(--red)}.signal{background:#e9eff6;color:#3e5976}.note{border-left:3px solid #e9a355;background:#fff6e9;color:#704321;padding:9px 13px;margin:7px 0}.copy{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.refs{padding:8px;background:#f4f7fa;border-radius:7px;margin:7px 0}.refs b{display:block;margin:4px 0}details{margin-top:10px}summary{font-weight:600;color:#25567f}summary:hover{text-decoration:underline}details[open]>summary{margin-bottom:9px}article p{overflow-wrap:anywhere}article .wrap{margin-top:4px}article th,article td{padding:6px 8px}article select{font-weight:600}hr{margin:16px 0;border:0;border-top:1px solid var(--line)}footer{color:var(--muted);font-size:13px;margin:28px 0 36px}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cca455;outline-offset:2px}[hidden]{display:none!important}@media(max-width:820px){.grid{grid-template-columns:1fr}.overview{grid-template-columns:1fr;gap:7px}.panel{padding:12px}.panel b{font-size:21px}section,article{padding:13px}nav button{padding:6px 10px}body{font-size:14px}.controls .grow{flex:1 1 100%}th:first-child,td:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 var(--line)}.row{justify-content:flex-start}}
+.controls label{grid-template-columns:minmax(0,1fr)}.grow select,.grow input{width:100%;min-width:0}
+</style>
+</head>
+<body>
+<header><div><small>CREATOROPS　 /　 RAG 评估</small><h1>从找齐依据到答对问题</h1><p id="lead"></p></div></header>
+<main>
+<nav aria-label="评测内容"><button data-tab="answers">六种回答策略</button><button data-tab="inspect">逐题复核</button><button data-tab="retrieval">九种检索配置</button><button data-tab="video">视频检索</button></nav>
+<div id="answers">
+<div class="overview" id="highlights"></div>
+<section><div class="row"><h2>程序判定与 GPT-6.2 Sol 盲评</h2><a href="blind/combined.csv">逐份数据 CSV</a></div>
+<p>同一批 60 题逐步增加策略，每组 48 道可答题和 12 道无答案题。总分由评委独立给出。各项的分母随可评分内容变化。</p>
+<div id="joint"></div><p class="hint">前三列以 48 道可答题为分母。联合通过要求最终证据齐全、正文包含必要信息、引用有效、条件与可检算式无冲突，且未触发兜底。忠实度括号内为有可核实断言的份数。</p>
+<div class="row"><h3>同题配对变化</h3><label>查看 <select id="axis"></select></label></div><div id="changes"></div><p class="hint">后者减前者。区间来自同题配对重抽 10,000 次，胜平负按后者的分数统计。六项总分与其余 24 项诊断分别做 Holm 校正。</p></section>
+<section><div class="row"><h2>创作者问的是什么</h2><select id="group" aria-label="题型"></select></div><div id="tasks"></div><p class="hint">无答案题只报告曾被检索门控放行、出现明确拒答措辞的次数。拒答措辞不保证整段都没有臆测。</p></section>
+<section><h2>两位评委对同一份回答的看法</h2><p id="carbonNote"></p><div id="cross"></div><p class="hint">首轮只看可答题，忠实度只比较双方都给出分数的答复。不同评委的分数分开保留。</p></section>
+<section><div class="row"><h2>每组 60 份回答的资源消耗</h2><a href="latency_pairs.csv">耗时配对明细 CSV</a></div><div id="cost"></div><h3>原流程到完整策略的时间变化</h3><div id="timeDiff"></div><p class="hint">12 路并发，耗时从服务处理提问到返回完整回答，包含等待、重试和兜底。同题配对重抽 10,000 次，负值表示用时更短。区间跨零时，无法确认该项耗时稳定下降。</p></section>
+</div>
+<div id="inspect" hidden>
+<section><div class="row"><h2>同一道题，两种策略</h2><span id="match" aria-live="polite"></span></div>
+<div class="controls"><label>筛选范围<select id="filter"><option value="all">全部回答</option><option value="failed">程序未通过</option><option value="missing">首轮齐全，终稿漏引</option><option value="calc">有显式算式</option><option value="unknown">无答案题</option><option value="carbon">两位评委都已评分</option><option value="gap">按评委总分差降序</option></select></label><label class="grow">搜索问题或编号<input id="search" type="search" placeholder="如  h044、定时、账单"></label></div>
+<div class="controls"><label class="grow">问题与右侧策略<select id="pick"></select></label><button id="prev">上一份</button><button id="next">下一份</button></div>
+<div class="shortcuts"><span>查看实例</span><button data-key="h044/1">粉丝数算错</button><button data-key="h029/2">双问错引</button><button data-key="h045/4">评委分歧</button><button data-key="h046/4">程序漏检</button></div>
+<div id="question"></div></section><div id="sides" class="grid"></div>
+</div>
+<div id="retrieval" hidden><section><div class="row"><h2>平台知识库 · 仅检索</h2><select id="split" aria-label="检索题集"><option value="m13">开发题 300 道</option><option value="m15">首测题 60 道</option></select></div><p id="rnote"></p><div id="rank"></div><p class="hint">Hit 表示至少命中一条必要依据。Recall 和 nDCG 按题取平均，齐全要求 Top 5 包含全部标注的父块。无答案题只计算误放。未精排组只要返回候选就放行。</p></section><section><h2>检索成本与范围控制</h2><div id="speed"></div><p class="hint">范围外表示至少返回一条对当前账号、日期、版本或客户端不适用的候选。使用本地 Qwen3 模型、精确余弦检索与 SQLite FTS5，关闭缓存。延迟只包含检索。</p></section></div>
+<div id="video" hidden><section><div class="row"><h2>KuaiRec · 用封面找回原视频</h2><select id="subset" aria-label="视频分组"><option value="all">全部样本</option><option value="shared_term">与目标共享词元</option><option value="no_shared_term">未共享词元</option></select></div><p id="vnote"></p><div id="videotable"></div><p class="hint">分组依据目标视频的文本，只能用于离线诊断。双字版本同时改动中英文切词、去重、索引字段组织和查询词上限。精排组在原 RRF 的前 20 条上重排。</p></section><section><h2>全部作者的 Hit@10 配对变化</h2><div id="vpairs"></div><p class="hint">每位作者抽一条，净变化以百分点计。实验衡量原视频 ID 找回能力，不能直接代表相似作品推荐满意度。</p></section></div>
+<footer>离线报告　·　所有分数均保留原始评判　·　<a href="agent_summary.csv">程序判定</a>　<a href="blind/sol_pairs.csv">Sol 分差</a>　<a href="blind/cross.csv">同样本复核</a>　<a href="retrieval_summary.csv">检索配置</a></footer>
+</main>
+<script type="application/json" id="data">__REPORT_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {stats, records, auto, videos, policies, labels}=JSON.parse($('data').textContent);
+const esc = v => String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const fmt=(v,n=2)=> v==null?'—':Number(v).toFixed(n);
+const sign=v=>(v>0?'+':'')+fmt(v);
+const percent=v=>fmt(100*v)+'%';
+const prob=v=>v<0.0001?'&lt;0.0001':fmt(v,4);
+const bar=(value,text)=>`<td class="bar" style="--val:${Math.max(0,Math.min(100,value))}%">${esc(text??fmt(value))}</td>`;
+const option=(k,v)=>`<option value="${esc(k)}">${esc(v)}</option>`;
+const options=map=>Object.entries(map).map(([k,v])=>option(k,v)).join('');
+const table=(heads,rows)=>`<div class="wrap"><table><thead><tr>${heads.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(v=>String(v).startsWith('<td class="bar"')?v:'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+const axes={overall:'总分',context:'首轮材料',relevance:'切题性',faithfulness:'忠实度',completeness:'完整性'};
+const groups={compound:'双问',single:'单问',condition:'资格与时间条件',unknown:'无答案'};
+const arms={bm25:'BM25',dense:'向量',rrf_unscoped:'RRF 放宽范围',rrf:'RRF',rank30:'精排 30 不截低分',fixed30:'固定精排 30',fixed8:'固定精排 8',expand:'扩容与核验',full:'加定向补检'};
+const vids={bm25:'原 BM25',bigram:'双字 BM25',dense:'向量',rrf:'原 RRF',rrf_bigram:'双字 RRF',rerank:'原 RRF + 精排'};
+const agents=auto.agent.filter(a=>a.split==='m15');
+const view=(name)=>{
+  for(const b of document.querySelectorAll('[data-tab]')){
+    const active=b.dataset.tab===name;
+    b.setAttribute('aria-pressed',active);
+    $(b.dataset.tab).hidden=!active;
+  }
+};
+for (const b of document.querySelectorAll('[data-tab]')) b.onclick=()=>view(b.dataset.tab);
+view('answers');
+$('lead').textContent=`离线评估　·　${auto.retrieval.reduce((a,b)=>a+b.n,0).toLocaleString('en')} 次检索　·　${records.length} 份首测回答　·　Sol 评分 ${stats.sol} 份　·　Carbon 同样本复核 ${stats.carbon} 份`;
+const start=agents[0],end=agents.at(-1),finalDiff=stats.diffs.find(x=>x.before_arm===start.arm && x.after_arm===end.arm && x.metric==='overall');
+$('highlights').innerHTML=[['首轮依据齐全',`${start.all5} → ${end.all5} / ${end.answerable}`,`从 E0 到 E5，最终引用齐全 ${start.final_all} → ${end.final_all} 题`],['正文与引用联合通过',`${start.auto_pass} → ${end.auto_pass} / ${end.answerable}`,'只统计可答题，拒答单独验证'],['Sol 配对总分变化',sign(finalDiff.delta)+' 分',`95% 区间　${sign(finalDiff.low)} 至 ${sign(finalDiff.high)}`]].map(([k,x,s])=>`<div class="panel">${k}<b>${x}</b><span>${s}</span></div>`).join('');
+$('joint').innerHTML=table(['累计策略','首轮齐全','最终引用齐全','联合通过',...Object.values(axes)],agents.map(a=>[
+  esc(a.arm),a.all5,a.final_all,a.auto_pass,...Object.keys(axes).map(k=>{
+    const v=stats.summary.find(t=>t.arm===a.arm && t.axis===k && t.scope==='all');
+    return k==='overall'?bar(v.average):fmt(v.average)+(k==='faithfulness'?` (${v.n})`:'');
+  })]));
+$('axis').innerHTML=options(axes);
+function changes(){
+  $('changes').innerHTML=table(['配置变化','配对数','均值差','95% 区间','胜 / 平 / 负','校正后 p'],stats.diffs.filter(d=>d.metric===$('axis').value).map(d=>[
+    esc(d.before_arm.slice(0,2)+' → '+d.after_arm),d.n,sign(d.delta),sign(d.low)+' 至 '+sign(d.high),[d.up,d.tie,d.down].join(' / '),prob(d.holm)]));
+}
+$('axis').onchange=changes;changes();
+$('group').innerHTML=options(groups);
+function tasks(){
+  const key=$('group').value, unknown=key==='unknown';
+  $('tasks').innerHTML=table(['策略','题数',...unknown?['任一轮放行','拒答措辞']:['首轮齐全','最终引用齐全','联合通过'],'平均耗时','Sol 总分'],stats.by_task.filter(t=>t.group===key).map(t=>[esc(t.arm),t.n,...unknown?[t.gate_any,t.refusal_marker]:[t.first_all,t.final_all,t.auto_pass],fmt(t.mean_ms/1000)+' 秒',bar(t.sol_overall)]));
+}
+$('group').onchange=tasks;tasks();
+$('carbonNote').textContent=`Carbon 完成 ${stats.carbon} 份，覆盖 ${stats.carbon_questions} 道题。各策略的样本数不均，只与 Sol 在相同问题和相同策略上复核，不补分、不做 Carbon 全量排名。`;
+$('cross').innerHTML=table(['维度','有效配对','Carbon','Sol','平均绝对差','相关系数 r','相差 ≤ 10 分'],stats.cross.map(d=>[axes[d.axis],d.n,fmt(d.carbon),fmt(d.sol),fmt(d.mad),fmt(d.pearson,3),d.within_10]));
+const secs=ms=>fmt(ms/1000)+' 秒';
+$('cost').innerHTML=table(['策略','检索轮数','精排对数','模型调用','重试','Token 总数','平均耗时','P50','P95'],agents.map(a=>[esc(a.arm),a.searches,a.pairs,a.requests,a.retries,a.tokens.toLocaleString('en'),secs(a.mean_ms),secs(a.p50_ms),secs(a.p95_ms)]));
+const timeStats={mean:'平均耗时',p50:'P50',p95:'P95'};
+$('timeDiff').innerHTML=table(['全量 60 对','E0','E5','时间差','相对变化','差值的 95% 区间'],auto.latency.filter(t=>t.scope==='all').map(t=>[timeStats[t.statistic],secs(t.before_ms),secs(t.after_ms),sign(t.delta_ms/1000)+' 秒',fmt(t.change_pct,1)+'%',sign(t.low_ms/1000)+' 至 '+sign(t.high_ms/1000)+' 秒']));
+function retrieval(){
+  const rows=auto.retrieval.filter(x=>x.split===$('split').value),r=rows[0];
+  $('rnote').textContent=`${r.n} 题 × ${rows.length} 种配置，每种配置含 ${r.answerable} 道可答题、${r.unanswerable} 道无答案题。直接查询原问题，与 Agent 多轮对话分开。`;
+  $('rank').innerHTML=table(['检索配置','Hit@1','Hit@3','Hit@5','MRR@5','Recall@5','nDCG@5','齐全','齐全且放行','误放'],rows.map(x=>[arms[x.arm],x.hit1,x.hit3,x.hit5,fmt(x.mrr5,4),percent(x.recall5),fmt(x.ndcg5,4),x.all5,x.complete_gate,x.false_accept]));
+  $('speed').innerHTML=table(['检索配置','范围外题数','每题精排对数','扩容次数','补检次数','P50 毫秒','P95 毫秒'],rows.map(x=>[arms[x.arm],x.outside,fmt(x.mean_pairs),x.expanded,x.retried,fmt(x.p50_ms),bar(x.p95_ms/7,fmt(x.p95_ms))]));
+}
+$('split').onchange=retrieval;retrieval();
+function showVideos(){
+  const rows=videos.summary.filter(x=>x.subset===$('subset').value);
+  $('vnote').textContent=`从 ${videos.corpus.toLocaleString('en')} 条视频的索引中移除封面文字，以封面文案查询同一视频 ID。每位作者一条，本组 ${rows[0].n.toLocaleString('en')} 条。`;
+  $('videotable').innerHTML=table(['配置','空候选','命中前 1','命中前 5','命中前 10','Hit@10','命中前 20','MRR@10'],rows.map(x=>[vids[x.arm],x.empty,x.hit1,x.hit5,x.hit10,bar(100*x.hit10/x.n,percent(x.hit10/x.n)),x.hit20,fmt(x.mrr10,4)]));
+  $('vpairs').innerHTML=table(['配置变化','新增 / 丢失','净变化','95% 区间','校正后 p'],videos.pairs.map(x=>[vids[x.before_arm]+' → '+vids[x.after_arm],x.up+' / '+x.down,sign(100*x.delta),sign(100*x.low)+' 至 '+sign(100*x.high),prob(x.holm)]));
+}
+if(videos){$('subset').onchange=showVideos;showVideos()}else document.querySelector('[data-tab="video"]').hidden=true;
+const key=r=>r.id+'/'+policies.indexOf(r.policy),gap=r=>r.carbon?Math.abs(r.sol.overall-r.carbon.overall):null;
+const lookup=new Map(records.map(r=>[key(r),r]));
+const tag=(ok,yes,no)=>`<span class="${ok?'ok':'err'}">${ok?yes:no}</span>`;
+const signal=s=>`<span class="signal">${esc(s)}</span>`;
+const note=s=>`<div class="note">${esc(s)}</div>`;
+const reference=(id,r)=>{
+  const t=r.refs[id];
+  return `<div class="refs">${signal(id)} ${signal(t[0])} ${r.submitted_ids.includes(id)?signal('已提交'):''}<b>${esc(t[2])}</b><div class="copy">${esc(t.at(-1))}</div><small>${esc([t[1],t[3],t[5],t[10]].join(' · '))}</small></div>`;
+};
+function card(r,side){
+  const cautions=[];
+  if(r.fallback)cautions.push('使用兜底回答');
+  if(r.final_missing.length)cautions.push('终稿缺少 '+r.final_missing.join('、'));
+  if(r.outside.length)cautions.push('引用超出适用范围 '+r.outside.join('、'));
+  if(r.unsubmitted.length)cautions.push('正文引用未提交 '+r.unsubmitted.join('、'));
+  if(r.patterns_missing?.length)cautions.push('未命中的必答表达式 '+r.patterns_missing.join('、'));
+  if(r.condition?.error)cautions.push(r.condition.error);
+  if(r.refusal?.field_warning)cautions.push('字段冲突提示，需复核。'+r.refusal.field_warning);
+  for(const e of r.equations) if(!e.ok)cautions.push(`算式有误　${e.expression}，正确结果为 ${e.expected}`);
+  const discrepancy=auto.reviewed.mismatches.find(x=>x.task===r.policy+'/'+r.id);
+  const scoreRows=[['Sol',r.sol],['Carbon',r.carbon]].filter(([,s])=>s);
+  const check=r.gold.length?
+    [tag(r.all5,'首轮齐全','首轮缺证'),tag(r.final_all,'终稿齐全','终稿缺证'),tag(r.auto_pass,'联合通过','联合未通过')]:
+    [signal('无答案题'),signal(r.gate_any?'曾放行':'未放行'),signal(r.refusal.marker?'有拒答措辞':'未识别拒答措辞')];
+  const cond=r.condition;
+  return `<article><div class="row"><h3>${side==='left'?'对照':'观察'}　<select aria-label="${side==='left'?'对照':'观察'}策略" id="${side}">${options(labels)}</select></h3>${gap(r)!=null?signal('总分差 '+gap(r)):''}</div>
+    <p>${check.join(' ')}</p><small>耗时 ${secs(r.latency_ms)}　·　检索 ${r.searches} 轮　·　${r.pairs} 对精排　·　${r.tokens.toLocaleString('en')} Token</small>
+    ${cond?`<p>题设 ${cond.input} ${esc(cond.unit)}　门槛 ${esc(cond.operator)} ${cond.threshold}　${cond.meets?'满足':'未满足'}${cond.gap!=null?'　差额 '+cond.gap:''}</p>`:''}
+    ${cautions.map(note).join('')}${discrepancy?note('历史复核意见与程序有分歧。'+discrepancy.reason):''}
+    <hr>${table(['评委','总分','首轮','切题','忠实','完整'],scoreRows.map(([k,s])=>[k,...Object.keys(axes).map(a=>esc(s[a]))]))}
+    ${scoreRows.map(([k,s])=>`<p><b>${k}　</b>${esc(s.reason)}</p>${s.conflict?`<p class="hint">${esc(s.conflict)}</p>`:''}`).join('')}
+    ${r.carbon?'':'<p class="hint">本份未获 Carbon 评分。</p>'}
+    <details open><summary>最终提交的引用（${r.submitted_ids.length}）</summary>${r.submitted_ids.map(id=>reference(id,r)).join('')||'未提交'}</details>
+    <details><summary>首轮材料（${r.first_ids.length}）</summary>${r.first_ids.map(id=>reference(id,r)).join('')||'首轮未检得材料'}</details>
+    <details><summary>原始回答</summary><div class="copy">${esc(r.answer)}</div></details></article>`;
+}
+let control=0;
+function draw(){
+  const r=lookup.get($('pick').value);
+  if(!r){$('question').textContent='没有匹配的回答，请调整搜索或筛选范围。';$('sides').innerHTML='';return}
+  const p=policies.indexOf(r.policy);
+  if(p===control)control=p===0?5:0;
+  const other=lookup.get(r.id+'/'+control);
+  $('question').innerHTML=`<hr><h3>${esc(r.id)}　${esc(r.query)}</h3><p class="hint">${esc([groups[r.group],...r.scope].join('　·　'))}</p>
+    <details><summary>标注依据（${r.gold_docs.length}）</summary>${r.gold_docs.map(t=>`<div class="refs"><b>${esc(t[1])}</b><div class="copy">${esc(t[2])}</div></div>`).join('')||'此范围内无适用答案'}</details>`;
+  $('sides').innerHTML=card(other,'left')+card(r,'right');
+  $('left').value=control;$('right').value=p;
+  $('left').options[p].disabled=true;
+  $('left').onchange=()=>{control=Number($('left').value);draw()};
+  $('right').onchange=()=>jump(r.id+'/'+$('right').value);
+}
+function list(selected){
+  const f=$('filter').value, term=$('search').value.toLowerCase().trim();
+  const items=records.filter(r=>(r.id+' '+r.query).toLowerCase().includes(term) && ({all:true,failed:r.auto_pass===false,missing:r.all5&&!r.final_all,calc:r.equations.length,unknown:!r.gold.length,carbon:r.carbon,gap:r.carbon})[f]);
+  if(f==='gap')items.sort((a,b)=>gap(b)-gap(a));
+  else items.sort((a,b)=>a.id.localeCompare(b.id));
+  $('pick').innerHTML=items.map(r=>option(key(r),`${r.id}　${labels[policies.indexOf(r.policy)]}　${f==='gap'?'相差 '+gap(r)+' 分　':''}${r.query}`)).join('');
+  if(selected&&items.some(r=>key(r)===selected))$('pick').value=selected;
+  $('match').textContent=items.length+' 份 / '+new Set(items.map(r=>r.id)).size+' 题';
+  for(const id of ['prev','next','pick'])$(id).disabled=!items.length;
+  draw();
+}
+function jump(k){$('filter').value='all';$('search').value='';list(k)}
+$('search').oninput=()=>list();$('filter').onchange=()=>list();$('pick').onchange=draw;
+for(const b of document.querySelectorAll('[data-key]')) b.onclick=()=>{control=0;jump(b.dataset.key)};
+for(const [id,step] of [['prev',-1],['next',1]]) $(id).onclick=()=>{
+  const el=$('pick');el.selectedIndex=(el.selectedIndex+step+el.length)%el.length;draw();
+};
+jump('h044/1');
+</script>
+</body>
+</html>

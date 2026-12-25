@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>CreatorOps · 双评委百分制盲评</title>
+<style>
+:root{font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif;--ink:#182d32;--muted:#506669;--border:#d5dfda;--accent:#096451;--pos:#1a806b;--neg:#af442b;--mint:#e6f4ec;--terra:#fff0e4;color:var(--ink);background:#f3f5f1;font-variant-numeric:tabular-nums}*{box-sizing:border-box}body{margin:0}main{max-width:1340px;margin:auto;padding:34px clamp(14px,4vw,56px) 62px}header,nav,.row,.filters,.stats,.head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav,.head,header{justify-content:space-between}header{border-bottom:1px solid #b5c9c0;padding-bottom:13px}header strong{color:var(--accent);font-size:14px;letter-spacing:1.5px}header strong:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#18755f;margin-right:10px}a{color:var(--accent);text-underline-offset:3px}nav{font-size:13px;gap:18px}h1{font-size:clamp(26px,3.8vw,40px);line-height:1.3;letter-spacing:-.04em;margin:23px 0 6px}h2{font-size:20px;line-height:1.4;margin:0}h3{font-size:17px;margin:0}small,.note,summary,footer{font-size:13px;color:var(--muted)}p{margin:8px 0}.note{margin:6px 0}.head{margin:20px 0 12px}.filters{gap:8px}label{font-size:14px;color:var(--muted)}button,select{font:inherit;cursor:pointer;color:inherit;max-width:100%;min-height:35px;border-radius:7px;background:#fff;border:1px solid #b7c8bf;padding:5px 10px}button:hover,select:hover{border-color:var(--pos)}:focus-visible{outline:3px solid #2b9076;outline-offset:1px}button:disabled{opacity:.45;cursor:default}section,article{border-radius:14px;border:1px solid var(--border);background:white;padding:17px 20px}section{margin-bottom:18px}article{min-width:0;overflow-wrap:anywhere}.scroll{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:right}th,td{padding:9px;border-bottom:1px solid #e3e9e6}tr:last-child td{border-bottom:0}th{font-weight:550;font-size:13px;color:var(--muted)}th:first-child,td:first-child{text-align:left;padding-left:6px}td:first-child button{min-height:30px;padding:4px 8px;font-size:14px;font-weight:550;border:1px solid transparent;color:var(--accent);background:transparent}td:first-child button:hover{border-color:var(--pos)}.active{background:#edf6f0}.active button{color:#fff!important;background:var(--accent)!important}.muted{color:var(--muted)}td b{font-size:15px}.pos{color:var(--accent)}.neg{color:var(--neg)}.plot{height:19px;min-width:132px;width:100%;position:relative;background:linear-gradient(90deg,transparent 49.65%,#96a9a2 49.7%,#96a9a2 50.3%,transparent 50.35%)}.plot i{height:3px;border-radius:3px;position:absolute;top:8px;background:#92bfb1}.plot i.neg{background:#e6aa91}.plot em{background:var(--pos);width:10px;height:10px;border-radius:50%;position:absolute;top:4.5px;transform:translateX(-50%)}.plot em.neg{background:var(--neg)}#detail{border-top:1px solid var(--border);padding-top:13px;margin-top:10px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:9px 0;gap:10px}.stat{background:#f3f6f3;border-radius:8px;padding:8px 12px}.stat b{display:block;font-size:19px;line-height:1.45}.tag{padding:3px 7px;font-size:12px;white-space:nowrap;border-radius:5px;background:var(--mint);color:var(--accent)}.warn{background:var(--terra);color:#91371e}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.judges{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.review{padding:10px;background:#f1f6f2;border-radius:8px;font-size:13px}.review+div{background:#f4f3fb}.review b{font-size:18px}.review .head{margin:0 0 4px}.review p{margin-bottom:0}.review .bad{color:#933923}.body{white-space:pre-wrap;font-size:14px;line-height:1.75;border-top:1px solid var(--border);padding-top:12px}details{margin:10px 0}summary{cursor:pointer}#question{max-width:970px}#rules summary{color:var(--accent)}#rubric{background:white;padding:16px 20px;border-radius:10px;margin-top:8px}#rules{margin:6px 0 15px}.review .head{gap:4px}#matrix{margin-top:6px}#matrix .baseline{font-weight:650;background:#f3f6f3}#matrix td,#sql td{padding:7px}#matrix td:nth-child(3),#matrix td:nth-child(4){font-weight:650}#empty{padding:15px 0}#case{min-width:175px}footer{margin-top:22px}.bar-label{display:flex;justify-content:space-between;font-size:12px}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}th,td{padding:7px}main{padding-top:18px}.filters{gap:6px}}@media(max-width:570px){section,article{padding:14px}.judges{grid-template-columns:1fr}.stats{gap:5px}.stat{padding:7px}.stat b{font-size:16px}nav{gap:11px}.head{margin-top:16px}.filters{align-items:stretch}.filters select{font-size:14px}#matrix td:first-child,#comparison td:first-child{position:sticky;left:0;background:#fff;z-index:1}#comparison tr.active td:first-child{background:#edf6f0}.plot{min-width:90px}}
+.agreement{margin:14px 0 8px}.agreement p{margin:5px 0}.agreement-bars{height:8px;display:flex;gap:2px;border-radius:5px;overflow:hidden}.agreement-keys{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:5px}.agreement-keys button{padding:4px 2px;min-height:29px;display:flex;align-items:center;gap:6px;border:0;font-size:13px;background:transparent}.agreement-keys button:not(:disabled):hover{text-decoration:underline}.agreement-keys i{width:9px;height:9px;border-radius:3px}#direct-pair{display:flex;flex-wrap:wrap;gap:5px 16px;margin:10px 0 0;font-size:14px}#direct-pair b{margin-right:5px}#inspect{scroll-margin-top:14px}#rubric{line-height:1.8}#rules[open] summary{margin-bottom:10px}.review strong{font-size:13px}
+</style></head>
+<body><main>
+<header><strong>CREATOROPS　/　策略消融 · 独立盲评</strong><nav><a href="scores.csv">配置分数 CSV</a><a href="differences.csv">配对分差 CSV</a><a href="pairs.csv">逐题记录 CSV</a><a href="reviews.csv">评分与理由 CSV</a></nav></header>
+<h1>哪些策略让创作者更容易做决策？</h1>
+<p class="muted" id="desc"></p>
+<details id="rules"><summary>查看发给两位评委的完整评分规则</summary><div id="rubric" class="body"></div></details>
+<div class="head"><h2>打开一项策略，分数变化多少？</h2><div class="filters"><label for="scope">场景</label><select id="scope"></select><label for="mode">评委</label><select id="mode"><option value="carbon">Carbon Medium</option><option value="sol">GPT-6.2 Sol</option></select></div></div>
+<section><div class="scroll"><table id="comparison"><thead><tr><th>选择策略查看详情</th><th>开启</th><th>关闭</th><th>分差</th><th><div class="bar-label"><span>下降</span><span>0</span><span>提升</span></div></th><th>配对 95% 区间</th><th>胜 / 平 / 负</th><th>校正 p 值</th><th>另一评委分差</th></tr></thead><tbody></tbody></table></div>
+<p class="note">正值表示启用该策略得分更高。分差由未舍入的得分计算。前四行从完整版本移除单项，后两行各给完整版本增加一条要求。横线是按作者分层重抽 10,000 次的区间，六项检验在每位评委内做 Holm 校正。分场景仅作探索。</p>
+<div id="detail" aria-live="polite"></div></section>
+<div class="head"><h2>各配置的百分制评分与成本</h2><span class="note" id="note-axis"></span></div>
+<section><div class="scroll"><table id="matrix"><thead><tr><th>配置</th><th>人数</th><th>Carbon</th><th>6.2 Sol</th><th>判断</th><th>解释</th><th>行动</th><th>边界</th><th>必要数字齐全</th><th>异常 / 兜底</th><th>平均 Token</th><th>P50 秒</th></tr></thead><tbody></tbody></table></div><p class="note">必要数字齐全只检查 SQL 参考数字是否全部出现，不判定数字归属、方向和附加解释。分叉版本计入复用前缀的等效 Token，省略无法直接比较的时间。网关未报告用量的请求按零计入总量。</p><p class="note" id="noise"></p></section>
+<div class="head" id="inspect"><h2>逐题核对</h2><div class="filters"><select aria-label="策略" id="feature"></select><select aria-label="筛选" id="filter"><option value="all">所有问题</option><option value="win">开启后得分更高</option><option value="loss">开启后得分更低</option><option value="bothwin">两位评委均提高</option><option value="bothloss">两位评委均降低</option><option value="split">两位评委方向相反</option><option value="tie">至少一位给出平分</option><option value="changed">答复不同</option><option value="missing">必要数字不齐</option><option value="union">有合并两周证据</option></select></div></div>
+<section><div class="row"><button id="prev" aria-label="上一题">←</button><select id="case" aria-label="作者与问题"></select><button id="next" aria-label="下一题">→</button><span class="note" id="page"></span></div><div id="direct-pair" aria-live="polite"></div><p id="question"></p><p id="truth"></p><details id="source"><summary>展开逐作 SQL 参考</summary><div class="scroll"><table id="sql"></table></div></details></section>
+<div id="answers" class="grid"></div><footer id="foot"></footer></main>
+<script>
+'use strict';
+const [s,cases]=/*DATA*/null;
+const $=q=>document.querySelector(q), el=(tag,t,c)=>{let e=document.createElement(tag);if(t!==undefined)e.textContent=t;if(c)e.className=c;return e};
+const option=(x,k,t)=>x.add(new Option(t,k)),f=(v,n=2)=>v==null?'—':v.toFixed(n),sign=(v,n=2)=>v==null?'—':(v>0?'+':'')+f(v,n),fmt=v=>Math.round(v).toLocaleString('en-US'),tone=v=>v<0?'neg':v>0?'pos':'',pval=v=>v==null?'—':v<.001?'<0.001':f(v,3);
+const axes={decision:'判断',explanation:'解释',action:'行动',limits:'边界'}, names={carbon:'Carbon Medium',sol:'GPT-6.2 Sol'};
+const cell=(tr,t,c)=>{let e=el('td',t,c);tr.append(e);return e};
+const feat=$('#feature'), mode=$('#mode'), scope=$('#scope'), filt=$('#filter'), pick=$('#case');
+option(scope,'all','全部场景');Object.entries(s.tasks).forEach(([k,v])=>option(scope,k,v));Object.entries(s.features).forEach(([k,v])=>option(feat,k,v));feat.value='action';
+const data=()=>s.sections[scope.value],test=()=>data().comparisons[mode.value][feat.value],other=()=>mode.value==='carbon'?'sol':'carbon';
+const delta=(c,m)=>c.answers[test().on_arm][m].overall-c.answers[test().off_arm][m].overall;
+$('#desc').textContent='KuaiRec 历史样本 · '+s.authors+' 位作者 · 3 类任务 · 12 种提问 · 每位评委独立给出 0–100 分的总分。四项诊断分只用于解释。';
+$('#rubric').textContent=s.rubric;
+$('#foot').textContent='同一作者在所有配置中使用相同问题和 SQL 参考。每位评委独立审阅 '+s.unique_reviews+' 份不同材料，同题相同答复共用一次评分。答复由 GPT-6.1 Sol 生成，评委为 Gemini Carbon Medium 和 GPT-6.2 Sol。这些分数衡量离线回答质量，无法推断实际播放或涨粉增量。';
+function overview(){
+ const area=data(), m=mode.value, tests=area.comparisons[m], body=$('#comparison tbody');body.replaceChildren();
+ const scale=Math.max(.05,...Object.entries(tests).filter(([k])=>k!=='repeat').flatMap(([,d])=>[Math.abs(d.low),Math.abs(d.high)]))*1.12;
+ const pct=x=>50+50*x/scale;
+ for(const [k,d] of Object.entries(tests)){
+  if(k==='repeat')continue;
+  const tr=el('tr');if(k===feat.value)tr.className='active';const btn=el('button',s.features[k]);btn.setAttribute('aria-pressed',k===feat.value);btn.onclick=()=>{feat.value=k;refresh();$('#comparison button[aria-pressed=true]').focus({preventScroll:true})};cell(tr).append(btn);
+  cell(tr,f(d.on));cell(tr,f(d.off));cell(tr).append(el('b',sign(d.delta),tone(d.delta)));
+  const plot=el('div',undefined,'plot'),line=el('i',undefined,tone(d.delta)),dot=el('em',undefined,tone(d.delta));line.style.left=pct(d.low)+'%';line.style.width=(pct(d.high)-pct(d.low))+'%';dot.style.left=pct(d.delta)+'%';plot.append(line,dot);cell(tr).append(plot);
+  cell(tr,'['+sign(d.low)+', '+sign(d.high)+']');cell(tr,[d.win,d.tie,d.loss].join(' / '));cell(tr,pval(d.p_holm));cell(tr,sign(area.comparisons[other()][k].delta));body.append(tr);
+ }
+ const d=test(), panel=$('#detail');panel.replaceChildren();
+ const main=el('div',undefined,'row');main.append(el('b',s.features[feat.value]),el('span',s.arm_names[d.on_arm]+' − '+s.arm_names[d.off_arm]+' · '+d.n+' 位作者','note'));
+ if(d.p_holm!=null)main.append(el('span',d.p_holm<.05?'校正后仍有差异':'校正后证据不足','tag'+(d.p_holm<.05?'':' warn')));
+ panel.append(main);const stats=el('div',undefined,'stats');
+ for(const [k,name] of Object.entries(axes)){const x=el('div',undefined,'stat');x.append(el('small',name+'分差'),el('b',sign(d.axes[k]),tone(d.axes[k])));stats.append(x)}panel.append(stats);
+ const clean=d.clean,tag=d.switched?'分叉 '+d.switched.n+' 次，分叉题平均变化 '+sign(d.switched.delta)+' 分。':(['fixed','no_retry'].includes(feat.value)?'该组未触发分叉。':'');
+ panel.append(el('p',tag+' 每题平均 Token 变化 '+(d.token_delta>0?'+':'')+fmt(d.token_delta)+'。'+(clean?'剔除任一侧报错、上游失败或返回零用量的配对后，剩 '+clean.n+' 对，分差 '+sign(clean.delta)+'。':'无可用技术异常排除样本。'),'note'));
+ if(feat.value!=='repeat'){
+  const a=area.arms[d.on_arm],b=area.arms[d.off_arm];
+  const pair=(x,y)=>y+' → '+x;
+  const both=area.consensus[feat.value], box=el('div',undefined,'agreement');
+  const bars=el('div',undefined,'agreement-bars'), legend=el('div',undefined,'agreement-keys');
+  for(const [label,value,color,key] of [
+    ['两位均提高',both.both_up,'#1a806b','bothwin'],['两位均降低',both.both_down,'#c26242','bothloss'],
+    ['方向相反',both.opposite,'#8070b5','split'],['至少一位给出平分',both.either_tied,'#a1afb1','tie']
+  ]){
+   if(value){const segment=el('span');segment.style.background=color;segment.style.flex=String(value);bars.append(segment)}
+   const button=el('button'), icon=el('i');icon.style.background=color;button.append(icon,label+' '+value+' 题');button.disabled=!value;
+   button.onclick=()=>{filt.value=key;list();$('#inspect').scrollIntoView();pick.focus({preventScroll:true})};legend.append(button);
+  }
+  box.append(el('p','两位评委对同一问题的判断 · 点击分类查看评分理由','note'),bars,legend);panel.append(box);
+  panel.append(el('p','从关闭到开启，必要数字齐全的回答数为 '+pair(a.complete,b.complete)+'。出现两周合并比较窗口的题数为 '+pair(a.union,b.union)+'。','note'));
+ }
+ const mb=$('#matrix tbody');mb.replaceChildren();
+ for(const [k,a] of Object.entries(area.arms)){
+  const tr=el('tr');if(k==='full')tr.className='baseline';if(k===feat.value)tr.className='active';cell(tr,s.arm_names[k]);cell(tr,a.n);cell(tr,f(a.carbon.avg));cell(tr,f(a.sol.avg));Object.keys(axes).forEach(axis=>cell(tr,f(a[m].axes[axis])));cell(tr,a.complete+'/'+a.n);cell(tr,a.errors+' / '+a.fallback);cell(tr,fmt(a.mean_tokens));cell(tr,f(a.median_s,1));mb.append(tr);
+ }
+ $('#note-axis').textContent='四项诊断分来自 '+names[m];
+ const r=tests.repeat;$('#noise').textContent='完整版本独立复测 '+r.n+' 位作者。与同一批作者初次运行相比，'+names[m]+' 均分变化 '+sign(r.delta)+'，单题分数平均绝对变化 '+f(r.mad)+'。';
+}
+let visible=[];
+function list(){
+ const prev=pick.value;pick.replaceChildren();
+ visible=cases.filter(c=>{
+  if(scope.value!=='all'&&c.task!==scope.value||!(feat.value in c.answers))return false;
+  const x=c.answers[test().on_arm],y=c.answers[test().off_arm],d=delta(c,mode.value);
+  switch(filt.value){case 'win':return d>0;case 'loss':return d<0;case 'bothwin':return d>0&&delta(c,other())>0;case 'bothloss':return d<0&&delta(c,other())<0;case 'split':return d*delta(c,other())<0;case 'tie':return d===0||delta(c,other())===0;case 'changed':return x.material!==y.material;case 'missing':return x.missing.length+y.missing.length>0;case 'union':return x.union||y.union;default:return true}
+ });
+ visible.sort((a,b)=>Math.abs(delta(b,mode.value))-Math.abs(delta(a,mode.value))||a.id.localeCompare(b.id));
+ visible.forEach(c=>option(pick,c.id,s.tasks[c.task]+' '+c.id.slice(-2)+'　'+sign(delta(c,mode.value),0)));
+ if(visible.some(c=>c.id===prev))pick.value=prev;detail();
+}
+function showAnswer(a,k,title){
+ const box=el('article'),head=el('div',undefined,'head');head.style.margin='0 0 8px';head.append(el('h3',s.arm_names[k]),el('span',title,'tag'));box.append(head);
+ const flags=el('div',undefined,'filters');flags.append(el('small',fmt(a.tokens)+' Token · '+a.calls+' 轮'));
+ if(a.errors)flags.append(el('span','请求异常 '+a.errors,'tag warn'));if(a.fallback)flags.append(el('span','兜底','tag warn'));if(a.zero_usage)flags.append(el('span','零用量','tag warn'));if(a.shared)flags.append(el('span','未分叉','tag'));if(a.replayed)flags.append(el('span','复用前 '+a.replayed+' 轮','tag'));if(a.union)flags.append(el('span','工具有两周合并证据','tag warn'));
+ box.append(flags);if(a.missing.length)box.append(el('p','未匹配数字 · '+a.missing.join('、'),'note neg'));
+ const judges=el('div',undefined,'judges');
+ for(const m of [mode.value,other()]){
+  const rating=a[m],rev=el('div',undefined,'review'),top=el('div',undefined,'head');top.append(el('strong',names[m]),el('b',rating.overall+' 分'));rev.append(top,el('small',Object.entries(axes).map(([axis,t])=>t+' '+rating[axis]).join(' · ')),el('p',rating.reason));if(rating.conflict)rev.append(el('p','评委标记 · '+rating.conflict,'bad'));judges.append(rev);
+ }
+ const more=el('details');more.append(el('summary','调用轨迹与比较日期'),el('p',a.tools.join(' → ')||'无工具调用','note'));a.windows.forEach(w=>more.append(el('p',w.start+' 至 '+w.end+'，共 '+w.count+' 条周期对比或贡献证据','note')));if(a.blocks.length)more.append(el('p',a.blocks.join(' / '),'note'));
+ box.append(judges,more,el('div',a.answer||'请求未生成回答','body'));return box;
+}
+function detail(){
+ const i=pick.selectedIndex,c=visible[i],dest=$('#answers');dest.replaceChildren();$('#prev').disabled=i<1;$('#next').disabled=i>=visible.length-1;pick.disabled=!c;$('#source').hidden=!c;$('#truth').textContent='';$('#page').textContent=c?(i+1)+' / '+visible.length+'　按所选评委的绝对分差排序':'0 / 0';
+ const pair=$('#direct-pair');pair.replaceChildren();
+ if(!c){$('#question').textContent='没有符合当前筛选条件的问题。';return}
+ const selected=test();
+ pair.append(el('span',feat.value==='repeat'?'初次 → 复测':'关闭 → 开启','muted'));
+ for(const m of [mode.value,other()]){
+  const prev=c.answers[selected.off_arm][m].overall,now=c.answers[selected.on_arm][m].overall;
+  const scores=el('span');scores.append(el('b',names[m]),prev+' → '+now+'  ',el('strong','('+sign(now-prev,0)+')',tone(now-prev)));pair.append(scores);
+ }
+ $('#question').textContent=c.question;
+ const keys={weekly:['上周播放','本周播放','上周千播新增关注','本周千播新增关注'],loss:['最大播放损失视频ID','该作品上周播放','该作品本周播放','该作品减少次数'],exclude:['本周最高播放视频ID','本周千播新增关注','剔除后本周千播新增关注']}[c.task];
+ $('#truth').append(el('b','SQL 参考　'),document.createTextNode(keys.map(k=>k+' '+(k.includes('千播')?f(c.truth[k],3):String(c.truth[k]))).join('　')));
+ const sql=$('#sql');sql.replaceChildren();const tr=el('tr');['视频 ID','发布日期','上周播放','本周播放','变化量','上周新增关注','本周新增关注'].forEach(t=>tr.append(el('th',t)));sql.append(tr);
+ for(const v of c.details){const r=el('tr');[v.video_id,v.发布日期,v.p0,v.p1,v.p1-v.p0,v.f0,v.f1].forEach(t=>cell(r,t));sql.append(r)}
+ const d=test(),rep=feat.value==='repeat';dest.append(showAnswer(c.answers[d.on_arm],d.on_arm,rep?'复测':'开启'),showAnswer(c.answers[d.off_arm],d.off_arm,rep?'初次':'关闭'));
+}
+function refresh(){overview();list()}
+for(const e of [mode,scope,feat])e.onchange=refresh;
+filt.onchange=list;pick.onchange=detail;$('#prev').onclick=()=>{pick.selectedIndex--;detail()};$('#next').onclick=()=>{pick.selectedIndex++;detail()};
+const query=new URLSearchParams(location.search);
+for(const [key,select] of Object.entries({strategy:feat,judge:mode,scope:scope})){
+ const val=query.get(key);if(val&&Array.from(select.options).some(x=>x.value===val))select.value=val;
+}
+refresh();
+if(visible.some(c=>c.id===query.get('case'))){pick.value=query.get('case');detail()}
+</script></body></html>

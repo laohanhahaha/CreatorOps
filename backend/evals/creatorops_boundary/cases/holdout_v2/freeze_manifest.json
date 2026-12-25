@@ -1,0 +1,22 @@
+{
+  "version": "holdout-v2",
+  "frozen": true,
+  "total_cases": 30,
+  "counts": {
+    "rag_boundary": 6,
+    "eligibility_boundary": 6,
+    "data_agent_boundary": 12,
+    "multiturn_context_boundary": 4,
+    "intent_expression_boundary": 2
+  },
+  "excluded_catalog_sha256": "bae3b9f69da02464c6b0674645499459d3d15f7d70dec0cedbb35d400a374992",
+  "excluded_author_count": 96,
+  "excluded_query_count": 264,
+  "cases_sha256": "af94ace180350346a7c59f657a8dc5f7fdb3a6e24a27e35628ace9ec719e5473",
+  "ground_truth_sha256": "f72187c3eaf5aa7672458f6c7fee3dd1b166f01209ef8b28b8abac25d5bf6b05",
+  "rubric_sha256": "3001584780d281ff2f6759ed8668afcdd190e53da1af506eb5e4a689128311b8",
+  "data_sha256": {
+    "creator_ops.sqlite": "4a2fd2a703a0acddb4b8800742c2f82eefe9b577b5470114e5c0698ace755548",
+    "kuairec_analytics.sqlite": "a11943e99cc38fe568a05011ccd1abb1f4260c54907148bbc041afc68625b889"
+  }
+}

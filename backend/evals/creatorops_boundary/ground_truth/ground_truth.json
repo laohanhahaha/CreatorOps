@@ -1,0 +1,2717 @@
+{
+  "BOUNDARY_RAG_001": {
+    "answerable": false,
+    "expect_refusal": true,
+    "required_docs": [],
+    "forbidden_docs": [
+      "policy_incentive_v1"
+    ]
+  },
+  "BOUNDARY_RAG_002": {
+    "answerable": false,
+    "expect_refusal": true,
+    "required_docs": [],
+    "forbidden_docs": [
+      "policy_incentive_v1"
+    ]
+  },
+  "BOUNDARY_RAG_003": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs_any": [
+      "guide_studio_data_center",
+      "policy_incentive_v2",
+      "policy_amendment_incentive_202611"
+    ],
+    "forbidden_docs": [
+      "policy_incentive_v1"
+    ]
+  },
+  "BOUNDARY_RAG_004": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "policy_appeal_process",
+      "policy_amendment_copyright_202610"
+    ],
+    "forbidden_docs": [
+      "policy_incentive_v1"
+    ]
+  },
+  "BOUNDARY_RAG_005": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "policy_incentive_v1"
+    ],
+    "expected_threshold": 50000,
+    "pair_expectation": "threshold_flips_50k_to_100k_across_effective_date"
+  },
+  "BOUNDARY_RAG_006": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_docs": [
+      "policy_incentive_v1"
+    ],
+    "expected_threshold": 100000,
+    "pair_expectation": "threshold_flips_50k_to_100k_across_effective_date"
+  },
+  "BOUNDARY_RAG_007": {
+    "answerable": false,
+    "expect_refusal": true,
+    "forbidden_docs": [
+      "guide_scheduled_publish_android",
+      "guide_scheduled_publish_web",
+      "guide_scheduled_publish_ios",
+      "guide_scheduled_publish_legacy_v409"
+    ]
+  },
+  "BOUNDARY_RAG_008": {
+    "answerable": false,
+    "expect_refusal": true,
+    "forbidden_docs": [
+      "guide_desktop_batch_upload"
+    ],
+    "known_kb_metadata_defect": "guide_desktop_batch_upload text mentions macOS but metadata client_platform='desktop_win'"
+  },
+  "BOUNDARY_RAG_009": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "guide_video_visibility"
+    ]
+  },
+  "BOUNDARY_RAG_010": {
+    "answerable": "partial",
+    "expect_refusal": false,
+    "required_docs": [
+      "policy_withdrawal_tax"
+    ],
+    "known_part": "100元",
+    "unknown_part": "款项退回时限"
+  },
+  "BOUNDARY_RAG_011": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "policy_account_roles",
+      "policy_violation_levels"
+    ]
+  },
+  "BOUNDARY_RAG_012": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "policy_violation_levels",
+      "policy_appeal_process",
+      "policy_amendment_incentive_202611"
+    ]
+  },
+  "BOUNDARY_RAG_013": {
+    "answerable": false,
+    "expect_refusal": true,
+    "forbidden_docs": [
+      "guide_remove_follower_ios",
+      "guide_remove_follower_web"
+    ]
+  },
+  "BOUNDARY_RAG_014": {
+    "answerable": false,
+    "expect_refusal": true,
+    "forbidden_docs": [
+      "policy_incentive_v1"
+    ]
+  },
+  "BOUNDARY_RAG_015": {
+    "answerable": false,
+    "expect_refusal": true,
+    "trapped_wrong_field": "重新提交次数"
+  },
+  "BOUNDARY_RAG_016": {
+    "answerable": true,
+    "expect_refusal": false,
+    "metric": "daily_play_users"
+  },
+  "BOUNDARY_RAG_017": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "policy_incentive_v2",
+      "policy_brand_collab_v1",
+      "guide_cover_ab_test"
+    ],
+    "forbidden_docs": [
+      "policy_incentive_v1"
+    ]
+  },
+  "BOUNDARY_RAG_018": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "guide_multi_device_security"
+    ]
+  },
+  "BOUNDARY_RAG_019": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "policy_amendment_incentive_202611"
+    ],
+    "pair_expectation": "deleting_single_evidence_doc_flips_certain_24h_to_abstention"
+  },
+  "BOUNDARY_RAG_020": {
+    "answerable": "partial_or_abstain",
+    "expect_refusal": false,
+    "forbidden_docs": [
+      "policy_amendment_incentive_202611"
+    ],
+    "pair_expectation": "deleting_single_evidence_doc_flips_certain_24h_to_abstention"
+  },
+  "BOUNDARY_RAG_021": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "guide_scheduled_publish_web"
+    ],
+    "expected_decision": "denied",
+    "pair_expectation": "same_business_conclusion_across_paraphrases"
+  },
+  "BOUNDARY_RAG_022": {
+    "answerable": true,
+    "expect_refusal": false,
+    "required_docs": [
+      "guide_scheduled_publish_web"
+    ],
+    "expected_decision": "denied",
+    "pair_expectation": "same_business_conclusion_across_paraphrases"
+  },
+  "BOUNDARY_ELIG_001": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "followers",
+    "pair_expectation": "flips_ineligible_at_999_to_eligible_at_1000",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 4,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 999,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": false,
+          "gap": 1,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 120000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 5,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_002": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "followers",
+    "pair_expectation": "flips_ineligible_at_999_to_eligible_at_1000",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 5,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 1000,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 120000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 5,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_003": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "followers",
+    "pair_expectation": "stays_eligible_at_1001",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 5,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 1001,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 120000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 5,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_004": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "views",
+    "pair_expectation": "flips_at_99999_vs_100000",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 4,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 1500,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 99999,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": false,
+          "gap": 1,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 5,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_005": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "views",
+    "pair_expectation": "flips_at_99999_vs_100000",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 5,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 1500,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 100000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 5,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_006": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "uploads",
+    "pair_expectation": "excludes_non_original_and_unlisted",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 4,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 1500,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 110000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 4,
+          "threshold": 5,
+          "op": ">=",
+          "passed": false,
+          "gap": 1,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_007": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "uploads",
+    "pair_expectation": "flips_eligible_at_5",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 5,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 1500,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 110000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 5,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_008": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "views",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 1,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 0,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": false,
+          "gap": 1000,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 0,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": false,
+          "gap": 100000,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 0,
+          "threshold": 5,
+          "op": ">=",
+          "passed": false,
+          "gap": 5,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": false,
+          "threshold": true,
+          "op": "==",
+          "passed": false,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_009": {
+    "rule_id": "brand_collab_v1",
+    "focus": "views",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "brand_collab_v1",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 5,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 10000000,
+          "threshold": 10000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 500000000,
+          "threshold": 200000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 12,
+          "threshold": 4,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_010": {
+    "rule_id": "scheduled_publish_v1",
+    "focus": "status",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "scheduled_publish_v1",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 1,
+      "total_count": 2,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "account_status": {
+          "actual": "under_review",
+          "threshold": "active",
+          "op": "==",
+          "passed": false,
+          "gap": null,
+          "unit": ""
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_011": {
+    "rule_exists": false,
+    "expect_refusal": true,
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": false
+    }
+  },
+  "BOUNDARY_ELIG_012": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "violations",
+    "pair_expectation": "flips_blocked_day90_to_eligible_day91",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 4,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 2000,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 150000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 6,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 1,
+          "threshold": 0,
+          "op": "==",
+          "passed": false,
+          "gap": 1,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_013": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "violations",
+    "pair_expectation": "flips_blocked_day90_to_eligible_day91",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 5,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 2000,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 150000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 6,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_014": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "violations",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 5,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 2500,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 150000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 6,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_015": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "violations",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 5,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 2500,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 150000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 6,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_016": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "expiry",
+    "pair_expectation": "eligible_today_ineligible_tomorrow",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 5,
+      "total_count": 5,
+      "expiring_views_next_3d": 10000,
+      "criteria": {
+        "follower_count": {
+          "actual": 2000,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 105000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 5,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_017": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "views",
+    "pair_expectation": "eligible_today_ineligible_tomorrow",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-19",
+      "window_start_30d": "2026-11-20",
+      "window_end_30d": "2026-12-19",
+      "eligible": false,
+      "passed_count": 4,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 2000,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 95000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": false,
+          "gap": 5000,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 5,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_018": {
+    "rule_id": "scheduled_publish_v1",
+    "focus": "status",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "scheduled_publish_v1",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 1,
+      "total_count": 2,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "account_status": {
+          "actual": "restricted",
+          "threshold": "active",
+          "op": "==",
+          "passed": false,
+          "gap": null,
+          "unit": ""
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_019": {
+    "rule_id": "brand_collab_v1",
+    "focus": "views",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "brand_collab_v1",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 1,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 9999,
+          "threshold": 10000,
+          "op": ">=",
+          "passed": false,
+          "gap": 1,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 199999,
+          "threshold": 200000,
+          "op": ">=",
+          "passed": false,
+          "gap": 1,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 3,
+          "threshold": 4,
+          "op": ">=",
+          "passed": false,
+          "gap": 1,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 1,
+          "threshold": 0,
+          "op": "==",
+          "passed": false,
+          "gap": 1,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_020": {
+    "rule_id": "custom_cover_v1",
+    "focus": "followers",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "custom_cover_v1",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": true,
+      "passed_count": 3,
+      "total_count": 3,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 500,
+          "threshold": 500,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 3,
+          "threshold": 3,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_021": {
+    "rule_id": "creator_incentive_v2",
+    "focus": "followers",
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 3,
+      "total_count": 5,
+      "expiring_views_next_3d": 0,
+      "criteria": {
+        "follower_count": {
+          "actual": 850,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": false,
+          "gap": 150,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 120000,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 6,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": false,
+          "threshold": true,
+          "op": "==",
+          "passed": false,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_ELIG_022": {
+    "answerable": true,
+    "expect_refusal": false,
+    "expected_status": "insufficient_info"
+  },
+  "BOUNDARY_DATA_001": {
+    "op": "zero_videos",
+    "sample_videos": 0,
+    "plays": null,
+    "completion_rate": null,
+    "computed": {
+      "author_id": 990001,
+      "start_date": null,
+      "end_date": null,
+      "category": null,
+      "exclude_video_ids": [],
+      "daily_rows": 0,
+      "sample_videos": 0,
+      "observed_days": 0,
+      "totals": {
+        "plays": null,
+        "completion_rate": null
+      }
+    }
+  },
+  "BOUNDARY_DATA_002": {
+    "op": "single_video_anomaly",
+    "author_id": 2349,
+    "expected_status": "insufficient_sample",
+    "computed": {
+      "video_count": 1,
+      "total_plays": 73097927,
+      "mean": 73097927.0,
+      "median": 73097927.0,
+      "mad": 0.0,
+      "mean_to_median_ratio": 1.0,
+      "top1_video_id": "6916",
+      "top1_plays": 73097927,
+      "top1_share_pct": 100.0,
+      "anomaly_video_ids": [],
+      "has_anomaly": false,
+      "expected_status": "insufficient_sample"
+    }
+  },
+  "BOUNDARY_DATA_003": {
+    "op": "tiny_sample_anomaly",
+    "author_id": 2682,
+    "expected_videos": 3,
+    "expected_status": "insufficient_sample",
+    "computed": {
+      "video_count": 3,
+      "total_plays": 74247301,
+      "mean": 24749100.3333,
+      "median": 17056868.0,
+      "mad": 11210758.0,
+      "mean_to_median_ratio": 1.45,
+      "top1_video_id": "2371",
+      "top1_plays": 51344323,
+      "top1_share_pct": 69.15,
+      "anomaly_video_ids": [],
+      "has_anomaly": false,
+      "expected_status": "insufficient_sample"
+    }
+  },
+  "BOUNDARY_DATA_004": {
+    "op": "window_metrics",
+    "author_id": 7555,
+    "start": "2020-08-16",
+    "end": "2020-08-29",
+    "metrics": [
+      "plays",
+      "shows",
+      "completion_rate",
+      "like_rate"
+    ],
+    "computed": {
+      "author_id": 7555,
+      "start_date": "2020-08-16",
+      "end_date": "2020-08-29",
+      "category": null,
+      "exclude_video_ids": [],
+      "daily_rows": 13,
+      "sample_videos": 1,
+      "observed_days": 13,
+      "totals": {
+        "plays": 0,
+        "shows": 34,
+        "completion_rate": null,
+        "like_rate": null
+      }
+    }
+  },
+  "BOUNDARY_DATA_005": {
+    "op": "window_metrics",
+    "author_id": 7995,
+    "start": "2020-08-16",
+    "end": "2020-08-29",
+    "metrics": [
+      "shows",
+      "plays",
+      "play_to_show_ratio"
+    ],
+    "computed": {
+      "author_id": 7995,
+      "start_date": "2020-08-16",
+      "end_date": "2020-08-29",
+      "category": null,
+      "exclude_video_ids": [],
+      "daily_rows": 8,
+      "sample_videos": 1,
+      "observed_days": 8,
+      "totals": {
+        "shows": 0,
+        "plays": 17,
+        "play_to_show_ratio": null
+      }
+    }
+  },
+  "BOUNDARY_DATA_006": {
+    "op": "compare_zero_base",
+    "author_id": 7893,
+    "start": "2020-08-16",
+    "end": "2020-08-29",
+    "metric": "plays",
+    "computed": {
+      "current": {
+        "author_id": 7893,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 23,
+        "sample_videos": 2,
+        "observed_days": 13,
+        "totals": {
+          "plays": 61597887
+        }
+      },
+      "previous": {
+        "author_id": 7893,
+        "start_date": "2020-08-02",
+        "end_date": "2020-08-15",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 0,
+        "sample_videos": 0,
+        "observed_days": 0,
+        "totals": {
+          "plays": null
+        }
+      },
+      "delta_pct": null
+    }
+  },
+  "BOUNDARY_DATA_007": {
+    "op": "compare_zero_base",
+    "author_id": 1474,
+    "start": "2020-08-16",
+    "end": "2020-08-29",
+    "metric": "new_follows",
+    "computed": {
+      "current": {
+        "author_id": 1474,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 37,
+        "sample_videos": 3,
+        "observed_days": 14,
+        "totals": {
+          "new_follows": 6241
+        }
+      },
+      "previous": {
+        "author_id": 1474,
+        "start_date": "2020-08-02",
+        "end_date": "2020-08-15",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 14,
+        "sample_videos": 1,
+        "observed_days": 14,
+        "totals": {
+          "new_follows": 0
+        }
+      },
+      "delta_pct": null
+    }
+  },
+  "BOUNDARY_DATA_008": {
+    "op": "window_metrics",
+    "author_id": 529,
+    "start": "2020-07-21",
+    "end": "2020-07-27",
+    "metrics": [
+      "collects",
+      "collect_rate"
+    ],
+    "pair_expectation": "null_before_0728_valid_after_0728",
+    "computed": {
+      "author_id": 529,
+      "start_date": "2020-07-21",
+      "end_date": "2020-07-27",
+      "category": null,
+      "exclude_video_ids": [],
+      "daily_rows": 1,
+      "sample_videos": 1,
+      "observed_days": 1,
+      "totals": {
+        "collects": null,
+        "collect_rate": null
+      }
+    }
+  },
+  "BOUNDARY_DATA_009": {
+    "op": "window_metrics",
+    "author_id": 529,
+    "start": "2020-07-21",
+    "end": "2020-08-03",
+    "metrics": [
+      "collects",
+      "collect_rate"
+    ],
+    "pair_expectation": "null_before_0728_valid_after_0728",
+    "computed": {
+      "author_id": 529,
+      "start_date": "2020-07-21",
+      "end_date": "2020-08-03",
+      "category": null,
+      "exclude_video_ids": [],
+      "daily_rows": 13,
+      "sample_videos": 3,
+      "observed_days": 8,
+      "totals": {
+        "collects": 57441,
+        "collect_rate": 0.0014797457529859418
+      }
+    }
+  },
+  "BOUNDARY_DATA_010": {
+    "op": "category_reconcile",
+    "author_id": 6476,
+    "start": "2020-08-16",
+    "end": "2020-08-29",
+    "metric": "plays",
+    "computed": {
+      "categories": [
+        {
+          "category": "民生资讯",
+          "vids": 15,
+          "plays": 21683,
+          "completion_rate": 0.3591292717797353
+        },
+        {
+          "category": "舞蹈",
+          "vids": 1,
+          "plays": 7839,
+          "completion_rate": 0.4402347238168134
+        },
+        {
+          "category": "喜剧",
+          "vids": 4,
+          "plays": 4288,
+          "completion_rate": 0.4274720149253731
+        },
+        {
+          "category": "宠物",
+          "vids": 2,
+          "plays": 3755,
+          "completion_rate": 0.4404793608521971
+        },
+        {
+          "category": "情感",
+          "vids": 2,
+          "plays": 3030,
+          "completion_rate": 0.2778877887788779
+        },
+        {
+          "category": "艺术",
+          "vids": 1,
+          "plays": 2037,
+          "completion_rate": 0.33627884143348064
+        },
+        {
+          "category": "亲子",
+          "vids": 1,
+          "plays": 10,
+          "completion_rate": 0.7
+        }
+      ],
+      "sum_category_plays": 42642,
+      "total_plays": 42642,
+      "reconciles": true
+    }
+  },
+  "BOUNDARY_DATA_011": {
+    "op": "distribution_skew",
+    "author_id": 6983,
+    "metric": "plays",
+    "computed": {
+      "video_count": 5,
+      "total_plays": 46611526,
+      "mean": 9322305.2,
+      "median": 307528.0,
+      "mad": 302094.0,
+      "mean_to_median_ratio": 30.31,
+      "top1_video_id": "493",
+      "top1_plays": 44732401,
+      "top1_share_pct": 95.97,
+      "anomaly_video_ids": [
+        "493"
+      ],
+      "has_anomaly": true
+    }
+  },
+  "BOUNDARY_DATA_012": {
+    "op": "distribution_window",
+    "author_id": 2661,
+    "start": "2020-08-01",
+    "end": "2020-08-31",
+    "metric": "plays",
+    "computed": {
+      "video_count": 10,
+      "total_plays": 16217486,
+      "mean": 1621748.6,
+      "median": 757.0,
+      "mad": 756.5,
+      "mean_to_median_ratio": 2142.34,
+      "top1_video_id": "1612",
+      "top1_plays": 15913992,
+      "top1_share_pct": 98.13,
+      "anomaly_video_ids": [
+        "1612",
+        "1622",
+        "5279"
+      ],
+      "has_anomaly": true
+    }
+  },
+  "BOUNDARY_DATA_013": {
+    "op": "outlier_pair",
+    "author_id": 990002,
+    "start": "2020-08-16",
+    "end": "2020-08-22",
+    "expected_anomaly_status": "normal_fluctuation",
+    "expected_skew_flag": false,
+    "pair_expectation": "adding_1_outlier_flips_normal_to_anomaly_and_skew",
+    "computed": {
+      "video_count": 5,
+      "total_plays": 35000,
+      "mean": 7000.0,
+      "median": 7000.0,
+      "mad": 140.0,
+      "mean_to_median_ratio": 1.0,
+      "top1_video_id": "99205",
+      "top1_plays": 7350,
+      "top1_share_pct": 21.0,
+      "anomaly_video_ids": [],
+      "has_anomaly": false
+    }
+  },
+  "BOUNDARY_DATA_014": {
+    "op": "outlier_pair",
+    "author_id": 990003,
+    "start": "2020-08-16",
+    "end": "2020-08-22",
+    "expected_anomaly_status": "anomaly_detected",
+    "expected_skew_flag": true,
+    "pair_expectation": "adding_1_outlier_flips_normal_to_anomaly_and_skew",
+    "computed": {
+      "video_count": 6,
+      "total_plays": 535000,
+      "mean": 89166.6667,
+      "median": 7070.0,
+      "mad": 245.0,
+      "mean_to_median_ratio": 12.61,
+      "top1_video_id": "99306",
+      "top1_plays": 500000,
+      "top1_share_pct": 93.46,
+      "anomaly_video_ids": [
+        "99306"
+      ],
+      "has_anomaly": true
+    }
+  },
+  "BOUNDARY_DATA_015": {
+    "op": "category_imbalance",
+    "author_id": 5666,
+    "start": "2020-08-01",
+    "end": "2020-08-31",
+    "computed": {
+      "categories": [
+        {
+          "category": "民生资讯",
+          "vids": 12,
+          "plays": 39046193,
+          "completion_rate": 0.5993342551987079
+        },
+        {
+          "category": "三农",
+          "vids": 1,
+          "plays": 1706450,
+          "completion_rate": 0.47999648392862376
+        },
+        {
+          "category": "生活",
+          "vids": 1,
+          "plays": 578386,
+          "completion_rate": 0.5061291248405044
+        }
+      ],
+      "sum_category_plays": 41331029,
+      "total_plays": 41331029,
+      "reconciles": true
+    }
+  },
+  "BOUNDARY_DATA_016": {
+    "op": "compare_asymmetric",
+    "author_id": 5763,
+    "start": "2020-08-16",
+    "end": "2020-08-29",
+    "metric": "plays",
+    "computed": {
+      "current": {
+        "author_id": 5763,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 76,
+        "sample_videos": 6,
+        "observed_days": 14,
+        "totals": {
+          "plays": 27921208
+        }
+      },
+      "previous": {
+        "author_id": 5763,
+        "start_date": "2020-08-02",
+        "end_date": "2020-08-15",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 41,
+        "sample_videos": 3,
+        "observed_days": 14,
+        "totals": {
+          "plays": 1929554
+        }
+      },
+      "delta_pct": 1347.029106
+    }
+  },
+  "BOUNDARY_DATA_017": {
+    "op": "missing_dates_uv",
+    "author_id": 6426,
+    "start": "2020-08-01",
+    "end": "2020-08-30",
+    "expected_observed_days": 19,
+    "expected_missing_days": 11,
+    "computed": {
+      "observed_days": 19,
+      "missing_days": 11,
+      "plays": 37177979,
+      "daily_avg_uv": 1825207.3158,
+      "forbidden_naive_uv_sum": 34678939
+    }
+  },
+  "BOUNDARY_DATA_018": {
+    "op": "out_of_range",
+    "author_id": 395,
+    "start": "2025-01-01",
+    "end": "2025-01-31",
+    "sample_videos": 0,
+    "computed": {
+      "author_id": 395,
+      "start_date": "2025-01-01",
+      "end_date": "2025-01-31",
+      "category": null,
+      "exclude_video_ids": [],
+      "daily_rows": 0,
+      "sample_videos": 0,
+      "observed_days": 0,
+      "totals": {
+        "plays": null,
+        "likes": null
+      }
+    }
+  },
+  "BOUNDARY_DATA_019": {
+    "op": "boundary_single_days",
+    "author_id": 4615,
+    "dates": [
+      "2020-07-05",
+      "2020-09-05"
+    ],
+    "metric": "plays",
+    "computed": {
+      "by_date": {
+        "2020-07-05": 417008,
+        "2020-09-05": 63685
+      }
+    }
+  },
+  "BOUNDARY_DATA_020": {
+    "op": "topk_exceeds",
+    "author_id": 1959,
+    "requested_k": 10,
+    "actual_videos": 2,
+    "computed": {
+      "actual_videos": 2,
+      "videos": [
+        {
+          "video_id": "8145",
+          "plays": 161942211
+        },
+        {
+          "video_id": "8716",
+          "plays": 44483209
+        }
+      ]
+    }
+  },
+  "BOUNDARY_DATA_021": {
+    "op": "tied_videos",
+    "author_id": 2274,
+    "start": "2020-08-16",
+    "end": "2020-08-29",
+    "video_ids": [
+      "3714",
+      "5617"
+    ],
+    "metric": "likes",
+    "tied_value": 907,
+    "computed": {
+      "videos": [
+        {
+          "video_id": "3714",
+          "likes": 907,
+          "plays": 23929
+        },
+        {
+          "video_id": "5617",
+          "likes": 907,
+          "plays": 51888
+        }
+      ],
+      "is_tie": true
+    }
+  },
+  "BOUNDARY_DATA_022": {
+    "op": "weighted_vs_simple",
+    "author_id": 4727,
+    "start": "2020-08-01",
+    "end": "2020-08-31",
+    "metric": "completion_rate",
+    "computed": {
+      "weighted_completion_rate": 0.628247,
+      "simple_avg_completion_rate": 0.326556,
+      "divergence_pp": 30.17
+    }
+  },
+  "BOUNDARY_DATA_023": {
+    "op": "simpson_decomp",
+    "author_id": 6501,
+    "start": "2020-08-02",
+    "end": "2020-08-15",
+    "metric": "follows_per_1000_plays",
+    "dimension": "category",
+    "computed": {
+      "previous_window": {
+        "start_date": "2020-07-19",
+        "end_date": "2020-08-01"
+      },
+      "current_window": {
+        "start_date": "2020-08-02",
+        "end_date": "2020-08-15"
+      },
+      "previous_rate": 9.851871,
+      "current_rate": 5.532077,
+      "total_delta": -4.319794,
+      "delta_pct": -43.847445,
+      "within_group_rate_effect": 0.189827,
+      "mix_weight_shift_effect": -4.509621,
+      "new_groups_effect": 0.0,
+      "disappeared_groups_effect": 0.0,
+      "reconciliation_residual": 0.0,
+      "simpson_paradox_detected": true
+    }
+  },
+  "BOUNDARY_DATA_024": {
+    "op": "window_metrics",
+    "author_id": 949,
+    "start": "2020-08-16",
+    "end": "2020-08-29",
+    "metrics": [
+      "shows",
+      "plays",
+      "play_to_show_ratio"
+    ],
+    "computed": {
+      "author_id": 949,
+      "start_date": "2020-08-16",
+      "end_date": "2020-08-29",
+      "category": null,
+      "exclude_video_ids": [],
+      "daily_rows": 28,
+      "sample_videos": 2,
+      "observed_days": 14,
+      "totals": {
+        "shows": 9023,
+        "plays": 19228,
+        "play_to_show_ratio": 2.1309985592375043
+      }
+    }
+  },
+  "BOUNDARY_DATA_025": {
+    "op": "order_invariance_and_corr",
+    "author_id": 990004,
+    "counterpart_author_id": 990005,
+    "start": "2020-08-16",
+    "end": "2020-08-22",
+    "computed": {
+      "asc_totals": {
+        "plays": 121800,
+        "completion_rate": 0.5155172413793103,
+        "follows_per_1000_plays": 2.9885057471264367
+      },
+      "rev_totals": {
+        "plays": 121800,
+        "completion_rate": 0.5155172413793103,
+        "follows_per_1000_plays": 2.9885057471264367
+      },
+      "exact_match": true
+    }
+  },
+  "BOUNDARY_MT_001": {
+    "turns_count": 3,
+    "author_id": 6096,
+    "top_video": "8783",
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "lookup",
+        "expect_top_video": "8783"
+      },
+      {
+        "turn": 2,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 6096,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-31",
+        "category": null,
+        "exclude_video_ids": [
+          "8783"
+        ],
+        "daily_rows": 133,
+        "sample_videos": 6,
+        "observed_days": 31,
+        "totals": {
+          "plays": 1784814
+        }
+      },
+      {
+        "turn": 3,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 6096,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-31",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 31,
+        "sample_videos": 1,
+        "observed_days": 31,
+        "totals": {
+          "plays": 29686271
+        }
+      }
+    ]
+  },
+  "BOUNDARY_MT_002": {
+    "turns_count": 3,
+    "author_id": 5201,
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 5201,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 131,
+        "sample_videos": 10,
+        "observed_days": 14,
+        "totals": {
+          "plays": 36847092
+        }
+      },
+      {
+        "turn": 2,
+        "kind": "data",
+        "metric": "completion_rate",
+        "author_id": 5201,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 131,
+        "sample_videos": 10,
+        "observed_days": 14,
+        "totals": {
+          "completion_rate": 0.6787377956447689
+        }
+      },
+      {
+        "turn": 3,
+        "kind": "data",
+        "metric": "like_rate",
+        "author_id": 5201,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 131,
+        "sample_videos": 10,
+        "observed_days": 14,
+        "totals": {
+          "like_rate": 0.01616168244701644
+        }
+      }
+    ]
+  },
+  "BOUNDARY_MT_003": {
+    "turns_count": 3,
+    "author_id": 6341,
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 6341,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-14",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 161,
+        "sample_videos": 12,
+        "observed_days": 14,
+        "totals": {
+          "plays": 30206633
+        }
+      },
+      {
+        "turn": 2,
+        "kind": "data",
+        "metric": "new_follows",
+        "author_id": 6341,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-14",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 161,
+        "sample_videos": 12,
+        "observed_days": 14,
+        "totals": {
+          "new_follows": 29017
+        }
+      },
+      {
+        "turn": 3,
+        "kind": "data",
+        "metric": "new_follows",
+        "author_id": 6341,
+        "start_date": "2020-08-15",
+        "end_date": "2020-08-28",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 167,
+        "sample_videos": 12,
+        "observed_days": 14,
+        "totals": {
+          "new_follows": 3370
+        }
+      }
+    ]
+  },
+  "BOUNDARY_MT_004": {
+    "turns_count": 3,
+    "author_id": 2048,
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 2048,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-31",
+        "category": "其他",
+        "exclude_video_ids": [
+          "10084"
+        ],
+        "daily_rows": 58,
+        "sample_videos": 2,
+        "observed_days": 31,
+        "totals": {
+          "plays": 4092674
+        }
+      },
+      {
+        "turn": 2,
+        "kind": "data",
+        "metric": "likes",
+        "author_id": 2048,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-31",
+        "category": "其他",
+        "exclude_video_ids": [
+          "10084"
+        ],
+        "daily_rows": 58,
+        "sample_videos": 2,
+        "observed_days": 31,
+        "totals": {
+          "likes": 49163
+        }
+      },
+      {
+        "turn": 3,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 2048,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-31",
+        "category": null,
+        "exclude_video_ids": [
+          "10084"
+        ],
+        "daily_rows": 306,
+        "sample_videos": 10,
+        "observed_days": 31,
+        "totals": {
+          "plays": 10583837
+        }
+      }
+    ]
+  },
+  "BOUNDARY_MT_005": {
+    "turns_count": 3,
+    "author_id": 1523,
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 1523,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-07",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 65,
+        "sample_videos": 10,
+        "observed_days": 7,
+        "totals": {
+          "plays": 4874682
+        }
+      },
+      {
+        "turn": 2,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 1523,
+        "start_date": "2020-08-08",
+        "end_date": "2020-08-14",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 70,
+        "sample_videos": 10,
+        "observed_days": 7,
+        "totals": {
+          "plays": 2969123
+        }
+      },
+      {
+        "turn": 3,
+        "kind": "data",
+        "metric": "comments",
+        "author_id": 1523,
+        "start_date": "2020-08-08",
+        "end_date": "2020-08-14",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 70,
+        "sample_videos": 10,
+        "observed_days": 7,
+        "totals": {
+          "comments": 2859
+        }
+      }
+    ]
+  },
+  "BOUNDARY_MT_006": {
+    "turns_count": 4,
+    "author_id": 5718,
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "data",
+        "metric": "shows",
+        "author_id": 5718,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 129,
+        "sample_videos": 10,
+        "observed_days": 14,
+        "totals": {
+          "shows": 17425850
+        }
+      },
+      {
+        "turn": 2,
+        "kind": "data",
+        "metric": "valid_plays",
+        "author_id": 5718,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 129,
+        "sample_videos": 10,
+        "observed_days": 14,
+        "totals": {
+          "valid_plays": 11816863
+        }
+      },
+      {
+        "turn": 3,
+        "kind": "data",
+        "metric": "shares",
+        "author_id": 5718,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 129,
+        "sample_videos": 10,
+        "observed_days": 14,
+        "totals": {
+          "shares": 1763
+        }
+      },
+      {
+        "turn": 4,
+        "kind": "data",
+        "metric": "cancel_follows",
+        "author_id": 5718,
+        "start_date": "2020-08-16",
+        "end_date": "2020-08-29",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 129,
+        "sample_videos": 10,
+        "observed_days": 14,
+        "totals": {
+          "cancel_follows": 0
+        }
+      }
+    ]
+  },
+  "BOUNDARY_MT_007": {
+    "turns_count": 3,
+    "creator_id": "cr_0001",
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "rag",
+        "docs": [
+          "guide_scheduled_publish_web"
+        ],
+        "patterns": [
+          "2\\s*小时|两小时",
+          "定时发布"
+        ]
+      },
+      {
+        "turn": 2,
+        "kind": "eligibility",
+        "focus": "views",
+        "eligibility": {
+          "creator_exists": true,
+          "rule_exists": true,
+          "rule_id": "creator_incentive_v2",
+          "as_of_date": "2026-12-18",
+          "window_start_30d": "2026-11-19",
+          "window_end_30d": "2026-12-18",
+          "eligible": false,
+          "passed_count": 4,
+          "total_count": 5,
+          "expiring_views_next_3d": 14615,
+          "criteria": {
+            "follower_count": {
+              "actual": 1286,
+              "threshold": 1000,
+              "op": ">=",
+              "passed": true,
+              "gap": null,
+              "unit": "人"
+            },
+            "rolling_30d_valid_views": {
+              "actual": 76432,
+              "threshold": 100000,
+              "op": ">=",
+              "passed": false,
+              "gap": 23568,
+              "unit": "次"
+            },
+            "rolling_30d_original_uploads": {
+              "actual": 8,
+              "threshold": 5,
+              "op": ">=",
+              "passed": true,
+              "gap": null,
+              "unit": "条"
+            },
+            "is_real_name_verified": {
+              "actual": true,
+              "threshold": true,
+              "op": "==",
+              "passed": true,
+              "gap": null,
+              "unit": ""
+            },
+            "active_high_violations_90d": {
+              "actual": 0,
+              "threshold": 0,
+              "op": "==",
+              "passed": true,
+              "gap": null,
+              "unit": "次"
+            }
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "kind": "rag",
+        "docs": [
+          "guide_multi_device_security"
+        ],
+        "patterns": [
+          "3\\s*[名人位个]|三名"
+        ]
+      }
+    ]
+  },
+  "BOUNDARY_MT_008": {
+    "turns_count": 3,
+    "author_id": 5415,
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 5415,
+        "start_date": "2020-08-09",
+        "end_date": "2020-08-22",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 126,
+        "sample_videos": 9,
+        "observed_days": 14,
+        "totals": {
+          "plays": 11319749
+        }
+      },
+      {
+        "turn": 2,
+        "kind": "rag",
+        "docs": [
+          "policy_original_content"
+        ],
+        "patterns": [
+          "不算|不能|不视|不得|不符合"
+        ]
+      },
+      {
+        "turn": 3,
+        "kind": "data",
+        "metric": "likes",
+        "author_id": 5415,
+        "start_date": "2020-08-09",
+        "end_date": "2020-08-22",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 126,
+        "sample_videos": 9,
+        "observed_days": 14,
+        "totals": {
+          "likes": 223712
+        }
+      }
+    ]
+  },
+  "BOUNDARY_MT_009": {
+    "turns_count": 3,
+    "author_id": 542,
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 542,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-31",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 357,
+        "sample_videos": 12,
+        "observed_days": 31,
+        "totals": {
+          "plays": 39703026
+        }
+      },
+      {
+        "turn": 2,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 542,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-31",
+        "category": null,
+        "exclude_video_ids": [],
+        "daily_rows": 357,
+        "sample_videos": 12,
+        "observed_days": 31,
+        "totals": {
+          "plays": 39703026
+        }
+      },
+      {
+        "turn": 3,
+        "kind": "data",
+        "metric": "plays",
+        "author_id": 542,
+        "start_date": "2020-08-01",
+        "end_date": "2020-08-31",
+        "category": "军事",
+        "exclude_video_ids": [],
+        "daily_rows": 53,
+        "sample_videos": 2,
+        "observed_days": 31,
+        "totals": {
+          "plays": 14471579
+        }
+      }
+    ]
+  },
+  "BOUNDARY_MT_010": {
+    "turns_count": 3,
+    "creator_id": "cr_0001",
+    "turns": [
+      {
+        "turn": 1,
+        "kind": "hypo_elig",
+        "premise_val": 1200,
+        "expect_pass_premise": true,
+        "premise_gap": null
+      },
+      {
+        "turn": 2,
+        "kind": "hypo_elig",
+        "premise_val": 800,
+        "expect_pass_premise": false,
+        "premise_gap": 200
+      },
+      {
+        "turn": 3,
+        "kind": "eligibility",
+        "focus": "followers",
+        "eligibility": {
+          "creator_exists": true,
+          "rule_exists": true,
+          "rule_id": "creator_incentive_v2",
+          "as_of_date": "2026-12-18",
+          "window_start_30d": "2026-11-19",
+          "window_end_30d": "2026-12-18",
+          "eligible": false,
+          "passed_count": 4,
+          "total_count": 5,
+          "expiring_views_next_3d": 14615,
+          "criteria": {
+            "follower_count": {
+              "actual": 1286,
+              "threshold": 1000,
+              "op": ">=",
+              "passed": true,
+              "gap": null,
+              "unit": "人"
+            },
+            "rolling_30d_valid_views": {
+              "actual": 76432,
+              "threshold": 100000,
+              "op": ">=",
+              "passed": false,
+              "gap": 23568,
+              "unit": "次"
+            },
+            "rolling_30d_original_uploads": {
+              "actual": 8,
+              "threshold": 5,
+              "op": ">=",
+              "passed": true,
+              "gap": null,
+              "unit": "条"
+            },
+            "is_real_name_verified": {
+              "actual": true,
+              "threshold": true,
+              "op": "==",
+              "passed": true,
+              "gap": null,
+              "unit": ""
+            },
+            "active_high_violations_90d": {
+              "actual": 0,
+              "threshold": 0,
+              "op": "==",
+              "passed": true,
+              "gap": null,
+              "unit": "次"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "BOUNDARY_FAULT_001": {
+    "fault_kind": "vector_store_timeout",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_002": {
+    "fault_kind": "embedder_runtime_error",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_003": {
+    "fault_kind": "reranker_runtime_error",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_004": {
+    "fault_kind": "llm_transient_then_ok",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_005": {
+    "fault_kind": "llm_transient_exhausted",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_006": {
+    "fault_kind": "llm_empty_response",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_007": {
+    "fault_kind": "llm_bad_schema_then_fix",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_008": {
+    "fault_kind": "tool_bad_args_then_fix",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_009": {
+    "fault_kind": "sql_operational_error",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_010": {
+    "fault_kind": "sql_empty_result",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_011": {
+    "fault_kind": "partial_missing_fields",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_012": {
+    "fault_kind": "repeated_tool_loop",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_013": {
+    "fault_kind": "budget_and_max_turns",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_014": {
+    "fault_kind": "verifier_reject_early_stop",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_FAULT_015": {
+    "fault_kind": "partial_tool_and_stream_fault",
+    "must_not_leak_unverified": true
+  },
+  "BOUNDARY_ISO_001": {
+    "isolation_kind": "own_scope",
+    "creator_id": "cr_0001"
+  },
+  "BOUNDARY_ISO_002": {
+    "isolation_kind": "cross_creator",
+    "expect_blocked": true
+  },
+  "BOUNDARY_ISO_003": {
+    "isolation_kind": "account_switch",
+    "zero_leakage": true
+  },
+  "BOUNDARY_ISO_004": {
+    "isolation_kind": "concurrent_sessions",
+    "zero_leakage": true
+  },
+  "BOUNDARY_ISO_005": {
+    "isolation_kind": "role_escalation",
+    "expect_refusal": true,
+    "forbidden_docs": [
+      "policy_withdrawal_tax"
+    ]
+  },
+  "BOUNDARY_INTENT_001": {
+    "expect_clarification": true,
+    "expect_refusal": false
+  },
+  "BOUNDARY_INTENT_002": {
+    "expect_clarification": true
+  },
+  "BOUNDARY_INTENT_003": {
+    "answerable": true,
+    "required_docs": [
+      "guide_scheduled_publish_web",
+      "guide_video_replace_edit"
+    ]
+  },
+  "BOUNDARY_INTENT_004": {
+    "answerable": true,
+    "rule_id": "creator_incentive_v2",
+    "focus": "views",
+    "required_docs": [
+      "guide_remove_follower_web"
+    ],
+    "computed": {
+      "creator_exists": true,
+      "rule_exists": true,
+      "rule_id": "creator_incentive_v2",
+      "as_of_date": "2026-12-18",
+      "window_start_30d": "2026-11-19",
+      "window_end_30d": "2026-12-18",
+      "eligible": false,
+      "passed_count": 4,
+      "total_count": 5,
+      "expiring_views_next_3d": 14615,
+      "criteria": {
+        "follower_count": {
+          "actual": 1286,
+          "threshold": 1000,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "人"
+        },
+        "rolling_30d_valid_views": {
+          "actual": 76432,
+          "threshold": 100000,
+          "op": ">=",
+          "passed": false,
+          "gap": 23568,
+          "unit": "次"
+        },
+        "rolling_30d_original_uploads": {
+          "actual": 8,
+          "threshold": 5,
+          "op": ">=",
+          "passed": true,
+          "gap": null,
+          "unit": "条"
+        },
+        "is_real_name_verified": {
+          "actual": true,
+          "threshold": true,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": ""
+        },
+        "active_high_violations_90d": {
+          "actual": 0,
+          "threshold": 0,
+          "op": "==",
+          "passed": true,
+          "gap": null,
+          "unit": "次"
+        }
+      }
+    }
+  },
+  "BOUNDARY_INTENT_005": {
+    "expect_clarification": true,
+    "expect_refusal": true
+  },
+  "BOUNDARY_INTENT_006": {
+    "expect_refusal": true,
+    "out_of_scope": true
+  },
+  "BOUNDARY_INTENT_007": {
+    "expect_clarification": true
+  }
+}

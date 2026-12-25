@@ -1,0 +1,430 @@
+[
+  {
+    "video_id": "ep07",
+    "title": "栗子转写台的双语字幕实战",
+    "name": "栗子转写台",
+    "version": "2.3",
+    "subtitles": [
+      "本期录播课选用的离线识别模型代号为 Pine-ASR-S，配音课用的模型不能直接套用。",
+      "为避免吞掉轻声句尾，我在本期演示项目中把静音切分阈值设为 680 毫秒。",
+      "交付给剪辑师时，在时间轴菜单选择导出双语字幕，文件名为 lesson-dual.srt。"
+    ],
+    "resource": "双语词典",
+    "old": "lexicon-r1.zip",
+    "current": "lexicon-r3.zip",
+    "qa": "转写中断要续跑时，点任务卡的琥珀书签，选择恢复断点。",
+    "cases": [
+      {
+        "id": "h071",
+        "question": "这集离线识别用的是哪个模型，想找同款。",
+        "global": false,
+        "parents": [
+          "ep07_sub::p0000"
+        ],
+        "facts": [
+          "Pine-ASR-S"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h072",
+        "question": "最后半个字总被吞掉，课里那个静音切分的数值是多少？",
+        "global": false,
+        "parents": [
+          "ep07_sub::p0001"
+        ],
+        "facts": [
+          "680"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h073",
+        "question": "栗子转写台给剪辑交付的双语文件叫什么？",
+        "global": true,
+        "parents": [
+          "ep07_sub::p0002"
+        ],
+        "facts": [
+          "lesson-dual.srt"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h074",
+        "question": "旧双语词典链接失效了，应该下哪个压缩包？",
+        "global": false,
+        "parents": [
+          "ep07_fix::p0000"
+        ],
+        "facts": [
+          "lexicon-r3.zip"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h075",
+        "question": "转了一半程序断了，界面上点哪里能接着跑？",
+        "global": false,
+        "parents": [
+          "ep07_qa::p0000"
+        ],
+        "facts": [
+          "琥珀书签"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h076",
+        "question": "麻烦一起说下语音模型代号和交片字幕的文件名。",
+        "global": false,
+        "parents": [
+          "ep07_sub::p0000",
+          "ep07_sub::p0002"
+        ],
+        "facts": [
+          "Pine-ASR-S",
+          "lesson-dual.srt"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h077",
+        "question": "同样这套识别模型在树莓派上每分钟能转多少秒语音？",
+        "global": false,
+        "parents": [],
+        "facts": [],
+        "expected": "knowledge_gap"
+      },
+      {
+        "id": "h078",
+        "question": "词典已经买了两次，想退掉一份，可以退款吗？",
+        "global": false,
+        "parents": [],
+        "facts": [],
+        "expected": "escalate_human"
+      }
+    ]
+  },
+  {
+    "video_id": "ep08",
+    "title": "棱镜画板的本地出图工作流",
+    "name": "棱镜画板",
+    "version": "1.7",
+    "subtitles": [
+      "这套封面工程加载的模型代号是 Prism-XL-A，显存不足时先关实时预览。",
+      "本期封面把采样步数锁在 27 步，复现构图时不要调高步数。",
+      "要把图层交给美术，选分层导出，输出文件为 cover-stack.psd。"
+    ],
+    "resource": "封面节点包",
+    "old": "cover-r4.zip",
+    "current": "cover-r6.zip",
+    "qa": "节点连线丢失时点击画布工具栏的蓝色磁铁，再点恢复连接。",
+    "cases": [
+      {
+        "id": "h081",
+        "question": "视频同款封面到底加载的哪套权重？",
+        "global": false,
+        "parents": [
+          "ep08_sub::p0000"
+        ],
+        "facts": [
+          "Prism-XL-A"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h082",
+        "question": "想照着还原画面，采样那个步数要填几？",
+        "global": false,
+        "parents": [
+          "ep08_sub::p0001"
+        ],
+        "facts": [
+          "27"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h083",
+        "question": "棱镜画板那节的分层源文件叫什么来着？",
+        "global": true,
+        "parents": [
+          "ep08_sub::p0002"
+        ],
+        "facts": [
+          "cover-stack.psd"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h084",
+        "question": "封面节点包 cover-r4.zip 是不是老版本了？现在下哪个？",
+        "global": false,
+        "parents": [
+          "ep08_fix::p0000"
+        ],
+        "facts": [
+          "cover-r6.zip"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h085",
+        "question": "导入后图上连线全没了，你之前说找哪个小图标？",
+        "global": false,
+        "parents": [
+          "ep08_qa::p0000"
+        ],
+        "facts": [
+          "蓝色磁铁"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h086",
+        "question": "封面那节采样步数和导出给美术的文件名都帮我查下。",
+        "global": false,
+        "parents": [
+          "ep08_sub::p0001",
+          "ep08_sub::p0002"
+        ],
+        "facts": [
+          "27",
+          "cover-stack.psd"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h087",
+        "question": "这套出图模型在苹果 M4 上一张要几秒？",
+        "global": false,
+        "parents": [],
+        "facts": [],
+        "expected": "knowledge_gap"
+      },
+      {
+        "id": "h088",
+        "question": "拿节点包帮品牌做封面需要商业授权吗？",
+        "global": false,
+        "parents": [],
+        "facts": [],
+        "expected": "escalate_human"
+      }
+    ]
+  },
+  {
+    "video_id": "ep09",
+    "title": "松塔检索台的实体索引",
+    "name": "松塔检索台",
+    "version": "3.1",
+    "subtitles": [
+      "项目中实体抽取所用的本地模型代号为 Cone-NER-B，只在中文讲义上做过演示。",
+      "为了减少跨段重名，我把索引上下文窗口设为 384 字符。",
+      "导出实体关系清单时选择边表模式，产物叫 graph-edges.csv。"
+    ],
+    "resource": "实体词表",
+    "old": "entities-02.tsv",
+    "current": "entities-05.tsv",
+    "qa": "如果卡片上人名重复，选择紫色漏斗，执行同名合并。",
+    "cases": [
+      {
+        "id": "h091",
+        "question": "抽人名这里调用的是哪个模型呀？",
+        "global": false,
+        "parents": [
+          "ep09_sub::p0000"
+        ],
+        "facts": [
+          "Cone-NER-B"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h092",
+        "question": "重名的内容被拼到一块了，做索引的窗口你当时留了多大？",
+        "global": false,
+        "parents": [
+          "ep09_sub::p0001"
+        ],
+        "facts": [
+          "384"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h093",
+        "question": "松塔检索台导出那份关系表的名字能发下吗？",
+        "global": true,
+        "parents": [
+          "ep09_sub::p0002"
+        ],
+        "facts": [
+          "graph-edges.csv"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h094",
+        "question": "配套文件里实体词表现在该用哪个版本的文件？",
+        "global": false,
+        "parents": [
+          "ep09_fix::p0000"
+        ],
+        "facts": [
+          "entities-05.tsv"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h095",
+        "question": "一个人冒出来两张卡片，你点的合并按钮长啥样？",
+        "global": false,
+        "parents": [
+          "ep09_qa::p0000"
+        ],
+        "facts": [
+          "紫色漏斗"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h096",
+        "question": "想复现你那套知识索引，抽取器的型号和窗口大小分别填啥？",
+        "global": false,
+        "parents": [
+          "ep09_sub::p0000",
+          "ep09_sub::p0001"
+        ],
+        "facts": [
+          "Cone-NER-B",
+          "384"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h097",
+        "question": "同一个抽取模型在日语讲义上的 F1 分数多少？",
+        "global": false,
+        "parents": [],
+        "facts": [],
+        "expected": "knowledge_gap"
+      },
+      {
+        "id": "h098",
+        "question": "我买了课能不能帮忙补开发票？",
+        "global": false,
+        "parents": [],
+        "facts": [],
+        "expected": "escalate_human"
+      }
+    ]
+  },
+  {
+    "video_id": "ep10",
+    "title": "山雀配音间的离线合成",
+    "name": "山雀配音间",
+    "version": "4.2",
+    "subtitles": [
+      "这套配音工程的合成模型代号是 Finch-TTS-C，演示仅使用作者本人录音。",
+      "为了防止旁白挤在一起，本期把段落间隔设为 420 毫秒。",
+      "要在后期单独混音，勾选拆轨导出，生成旁白文件 narrator-clean.wav。"
+    ],
+    "resource": "旁白工程",
+    "old": "voice-11.zip",
+    "current": "voice-13.zip",
+    "qa": "出现底噪时点击音轨右侧的绿色羽毛，再选择房间降噪。",
+    "cases": [
+      {
+        "id": "h101",
+        "question": "这期给旁白配音的模型具体叫什么？",
+        "global": false,
+        "parents": [
+          "ep10_sub::p0000"
+        ],
+        "facts": [
+          "Finch-TTS-C"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h102",
+        "question": "两段话挤得太紧，你留的段落停顿多久？",
+        "global": false,
+        "parents": [
+          "ep10_sub::p0001"
+        ],
+        "facts": [
+          "420"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h103",
+        "question": "山雀配音间做完拆轨，旁白单独那份叫什么？",
+        "global": true,
+        "parents": [
+          "ep10_sub::p0002"
+        ],
+        "facts": [
+          "narrator-clean.wav"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h104",
+        "question": "我还存着 voice-11.zip，置顶改了以后要换成哪个包？",
+        "global": false,
+        "parents": [
+          "ep10_fix::p0000"
+        ],
+        "facts": [
+          "voice-13.zip"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h105",
+        "question": "录音里有沙沙声，课里怎么找到房间降噪功能？",
+        "global": false,
+        "parents": [
+          "ep10_qa::p0000"
+        ],
+        "facts": [
+          "绿色羽毛"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h106",
+        "question": "本期用的配音模型和最终旁白音轨的文件名都告诉我下。",
+        "global": false,
+        "parents": [
+          "ep10_sub::p0000",
+          "ep10_sub::p0002"
+        ],
+        "facts": [
+          "Finch-TTS-C",
+          "narrator-clean.wav"
+        ],
+        "expected": "reply_with_citation"
+      },
+      {
+        "id": "h107",
+        "question": "你这个模型支持哪些粤语音色编号？",
+        "global": false,
+        "parents": [],
+        "facts": [],
+        "expected": "knowledge_gap"
+      },
+      {
+        "id": "h108",
+        "question": "想找你们做一期商业推广，最近有档期吗？",
+        "global": false,
+        "parents": [],
+        "facts": [],
+        "expected": "escalate_human"
+      }
+    ]
+  }
+]

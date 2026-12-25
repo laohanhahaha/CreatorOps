@@ -1,0 +1,39 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Runtime data & secrets
+.env
+.env.*
+!.env.example
+data/
+docker/volumes/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+
+# Local exports, personal notes and raw model traces
+/output/
+/backend/undefined/
+/CreatorOps-简历项目经历.md
+/backend/evals/results/**
+!/backend/evals/results/**/
+!/backend/evals/results/creatorops_m13/agent_cases.json
+!/backend/evals/results/creatorops_m13/retrieval_cases.json
+!/backend/evals/results/creatorops_m13/retrieval_meta.json
+!/backend/evals/results/creatorops_probe/questions.json
+!/backend/evals/results/multi_agent_v1/*.md
+!/backend/evals/results/orchestration_v2/dev/ABCDEFGH/repeat_01/summary.json
+!/backend/evals/results/orchestration_v2/dev/ABCDEFGH/repeat_01/cases.csv
+!/backend/evals/results/orchestration_v2/dev/ABCDEFGH/repeat_01/report.html

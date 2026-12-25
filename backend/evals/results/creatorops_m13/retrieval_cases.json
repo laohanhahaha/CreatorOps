@@ -1,0 +1,5942 @@
+[
+  {
+    "id": "r001",
+    "family": 0,
+    "group": "single",
+    "query": "创作中心首页的播放趋势跨几天？",
+    "expected": {
+      "guide_studio_overview_web": "近 7 日播放趋势"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r002",
+    "family": 0,
+    "group": "single",
+    "query": "工作台首页默认给我看多久的播放走势？",
+    "expected": {
+      "guide_studio_overview_web": "近 7 日播放趋势"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r003",
+    "family": 0,
+    "group": "single",
+    "query": "创作概览里有最近一周的播放曲线吗？",
+    "expected": {
+      "guide_studio_overview_web": "近 7 日播放趋势"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r004",
+    "family": 0,
+    "group": "compound",
+    "query": "工作台首页默认给我看多久的播放走势？一天内反复改标题几次会影响推荐？",
+    "expected": {
+      "guide_studio_overview_web": "近 7 日播放趋势",
+      "guide_video_replace_edit": "24 小时内超过 3 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r005",
+    "family": 1,
+    "group": "single",
+    "query": "工作台能看到未处理的评论量吗？",
+    "expected": {
+      "guide_studio_overview_web": "待处理评论数"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r006",
+    "family": 1,
+    "group": "single",
+    "query": "创作首页是否显示等我处理的留言数？",
+    "expected": {
+      "guide_studio_overview_web": "待处理评论数"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r007",
+    "family": 1,
+    "group": "single",
+    "query": "想从概览看积压评论数量可以吗？",
+    "expected": {
+      "guide_studio_overview_web": "待处理评论数"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r008",
+    "family": 1,
+    "group": "compound",
+    "query": "想从概览看积压评论数量可以吗？广告评论点什么可以帮系统识别垃圾信息？",
+    "expected": {
+      "guide_studio_overview_web": "待处理评论数",
+      "guide_comment_manage": "举报并删除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r009",
+    "family": 2,
+    "group": "single",
+    "query": "数据中心算 CTR 是拿什么除什么？",
+    "expected": {
+      "guide_studio_data_center": "点击量 ÷ 曝光量"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r010",
+    "family": 2,
+    "group": "single",
+    "query": "曝光点击率的分母用播放还是曝光？",
+    "expected": {
+      "guide_studio_data_center": "点击量 ÷ 曝光量"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r011",
+    "family": 2,
+    "group": "single",
+    "query": "怎么从点击和曝光自己算出平台口径的点击率？",
+    "expected": {
+      "guide_studio_data_center": "点击量 ÷ 曝光量"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r012",
+    "family": 2,
+    "group": "compound",
+    "query": "数据中心算 CTR 是拿什么除什么？重复上传自己老视频还给原创标吗？",
+    "expected": {
+      "guide_studio_data_center": "点击量 ÷ 曝光量",
+      "policy_original_content": "重复搬运自身已发旧稿件"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r013",
+    "family": 3,
+    "group": "single",
+    "query": "新访客点击率去哪看？",
+    "expected": {
+      "guide_studio_data_center": "受众分析"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r014",
+    "family": 3,
+    "group": "single",
+    "query": "能单独查推荐页老粉的点击率么？",
+    "expected": {
+      "guide_studio_data_center": "受众分析"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r015",
+    "family": 3,
+    "group": "single",
+    "query": "数据中心哪个菜单能拆新老观众的 CTR？",
+    "expected": {
+      "guide_studio_data_center": "受众分析"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r016",
+    "family": 3,
+    "group": "compound",
+    "query": "能单独查推荐页老粉的点击率么？掉了一些粉会不会是注销账号被清理？",
+    "expected": {
+      "guide_studio_data_center": "受众分析",
+      "faq_follower_drop_reasons": "清理异常/注销账号"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r017",
+    "family": 4,
+    "group": "single",
+    "query": "首日快照按自然日还是从投稿算起？",
+    "expected": {
+      "guide_studio_data_center": "发布时刻起往后满 24 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r018",
+    "family": 4,
+    "group": "single",
+    "query": "数据里 first_24h 到底截的是哪段？",
+    "expected": {
+      "guide_studio_data_center": "发布时刻起往后满 24 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r019",
+    "family": 4,
+    "group": "single",
+    "query": "晚上发稿对比首日成绩会只算到凌晨吗？",
+    "expected": {
+      "guide_studio_data_center": "发布时刻起往后满 24 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r020",
+    "family": 4,
+    "group": "compound",
+    "query": "晚上发稿对比首日成绩会只算到凌晨吗？我删稿何时会影响近一个月激励播放？",
+    "expected": {
+      "guide_studio_data_center": "发布时刻起往后满 24 小时",
+      "guide_video_visibility": "次日统计时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r021",
+    "family": 5,
+    "group": "single",
+    "query": "在线统计和离线对账允许多少误差？",
+    "expected": {
+      "guide_studio_data_center": "1%–3%"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r022",
+    "family": 5,
+    "group": "single",
+    "query": "反作弊会导致分钟数据和次日数据差几个点？",
+    "expected": {
+      "guide_studio_data_center": "1%–3%"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r023",
+    "family": 5,
+    "group": "single",
+    "query": "数据中心实时与次日对账有多大偏差？",
+    "expected": {
+      "guide_studio_data_center": "1%–3%"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r024",
+    "family": 5,
+    "group": "compound",
+    "query": "在线统计和离线对账允许多少误差？现在入驻激励计划累计五万播放够不够？",
+    "expected": {
+      "guide_studio_data_center": "1%–3%",
+      "policy_incentive_v2": "100,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r025",
+    "family": 6,
+    "group": "single",
+    "query": "助手能读友商的后台数字吗？",
+    "expected": {
+      "guide_studio_assistant": "其他创作者的私有后台数据"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r026",
+    "family": 6,
+    "group": "single",
+    "query": "能不能通过智能助手看别人非公开的作品指标？",
+    "expected": {
+      "guide_studio_assistant": "其他创作者的私有后台数据"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r027",
+    "family": 6,
+    "group": "single",
+    "query": "助手查询作品有跨账号的权限吗？",
+    "expected": {
+      "guide_studio_assistant": "其他创作者的私有后台数据"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r028",
+    "family": 6,
+    "group": "compound",
+    "query": "能不能通过智能助手看别人非公开的作品指标？创作者到哪个等级才配专属运营顾问？",
+    "expected": {
+      "guide_studio_assistant": "其他创作者的私有后台数据",
+      "policy_account_roles": "专属运营顾问"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r029",
+    "family": 7,
+    "group": "single",
+    "query": "老安卓的评论管理跑哪去了？",
+    "expected": {
+      "guide_studio_app_legacy": "创作首页 > 评论管理"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.10.2",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r030",
+    "family": 7,
+    "group": "single",
+    "query": "4.10 版去哪里处理留言？",
+    "expected": {
+      "guide_studio_app_legacy": "创作首页 > 评论管理"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.10.2",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r031",
+    "family": 7,
+    "group": "single",
+    "query": "旧版没有创作中心怎么找评论入口？",
+    "expected": {
+      "guide_studio_app_legacy": "创作首页 > 评论管理"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.10.2",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r032",
+    "family": 7,
+    "group": "compound",
+    "query": "旧版没有创作中心怎么找评论入口？只裁剪别人的片段符合原创认定吗？",
+    "expected": {
+      "guide_studio_app_legacy": "创作首页 > 评论管理",
+      "policy_original_content": "简单拼接裁剪"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.10.2",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r033",
+    "family": 8,
+    "group": "single",
+    "query": "在网站上预约投稿最远能排多少天？",
+    "expected": {
+      "guide_scheduled_publish_web": "最长支持提前 30 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r034",
+    "family": 8,
+    "group": "single",
+    "query": "网页定时发送能把作品排到下个月吗？",
+    "expected": {
+      "guide_scheduled_publish_web": "最长支持提前 30 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r035",
+    "family": 8,
+    "group": "single",
+    "query": "Web 稿件预约时间上限是多久？",
+    "expected": {
+      "guide_scheduled_publish_web": "最长支持提前 30 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r036",
+    "family": 8,
+    "group": "compound",
+    "query": "在网站上预约投稿最远能排多少天？引用品牌方片段被误判要怎样比对说明？",
+    "expected": {
+      "guide_scheduled_publish_web": "最长支持提前 30 天",
+      "policy_amendment_copyright_202610": "原视频比对说明"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r037",
+    "family": 9,
+    "group": "single",
+    "query": "网页定时稿想撤销得留多久？",
+    "expected": {
+      "guide_scheduled_publish_web": "超过 30 分钟前"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r038",
+    "family": 9,
+    "group": "single",
+    "query": "网页版稿件开播前还能改约定时间到几点？",
+    "expected": {
+      "guide_scheduled_publish_web": "超过 30 分钟前"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r039",
+    "family": 9,
+    "group": "single",
+    "query": "网站上约好了发布时间最迟啥时可以取消？",
+    "expected": {
+      "guide_scheduled_publish_web": "超过 30 分钟前"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r040",
+    "family": 9,
+    "group": "compound",
+    "query": "网页版稿件开播前还能改约定时间到几点？已经发过的视频改封面复审需要多久？",
+    "expected": {
+      "guide_scheduled_publish_web": "超过 30 分钟前",
+      "guide_video_replace_edit": "5–15 分钟"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r041",
+    "family": 10,
+    "group": "single",
+    "query": "网页发布定时稿最少提前几小时？",
+    "expected": {
+      "guide_scheduled_publish_web": "至少晚于当前时间 2 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r042",
+    "family": 10,
+    "group": "single",
+    "query": "浏览器投稿现在起最快能约什么时候？",
+    "expected": {
+      "guide_scheduled_publish_web": "至少晚于当前时间 2 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r043",
+    "family": 10,
+    "group": "single",
+    "query": "网页能预约一小时后发布吗？",
+    "expected": {
+      "guide_scheduled_publish_web": "至少晚于当前时间 2 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r044",
+    "family": 10,
+    "group": "compound",
+    "query": "网页能预约一小时后发布吗？新增敏感词后新留言去哪了？",
+    "expected": {
+      "guide_scheduled_publish_web": "至少晚于当前时间 2 小时",
+      "guide_comment_manage": "仅作者可见的待审区"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r045",
+    "family": 11,
+    "group": "single",
+    "query": "苹果手机定时稿审核晚了咋办？",
+    "expected": {
+      "guide_scheduled_publish_ios": "审核完成后将立即自动发布"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r046",
+    "family": 11,
+    "group": "single",
+    "query": "iOS 到点没审完会放弃自动发布吗？",
+    "expected": {
+      "guide_scheduled_publish_ios": "审核完成后将立即自动发布"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r047",
+    "family": 11,
+    "group": "single",
+    "query": "苹果端定时投稿错过约定时间还会发出去么？",
+    "expected": {
+      "guide_scheduled_publish_ios": "审核完成后将立即自动发布"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r048",
+    "family": 11,
+    "group": "compound",
+    "query": "苹果手机定时稿审核晚了咋办？转载和异常刷量会计入近三十天考核么？",
+    "expected": {
+      "guide_scheduled_publish_ios": "审核完成后将立即自动发布",
+      "policy_amendment_incentive_202611": "异常刷量播放"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r049",
+    "family": 12,
+    "group": "single",
+    "query": "安卓投稿确认页里定时开关在哪？",
+    "expected": {
+      "guide_scheduled_publish_android": "更多设置"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r050",
+    "family": 12,
+    "group": "single",
+    "query": "手机安卓新版如何选时间发作品？",
+    "expected": {
+      "guide_scheduled_publish_android": "更多设置"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r051",
+    "family": 12,
+    "group": "single",
+    "query": "Android 定时发布从编辑页怎么走？",
+    "expected": {
+      "guide_scheduled_publish_android": "更多设置"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r052",
+    "family": 12,
+    "group": "compound",
+    "query": "手机安卓新版如何选时间发作品？严重违规记录多久失效？",
+    "expected": {
+      "guide_scheduled_publish_android": "更多设置",
+      "policy_violation_levels": "记录有效期 90 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r053",
+    "family": 13,
+    "group": "single",
+    "query": "一次封面实验可上传几套？",
+    "expected": {
+      "guide_cover_ab_test": "2–3 套"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r054",
+    "family": 13,
+    "group": "single",
+    "query": "一条片子可以同时比较四种封面么？",
+    "expected": {
+      "guide_cover_ab_test": "2–3 套"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r055",
+    "family": 13,
+    "group": "single",
+    "query": "做封面分流能放几张候选图？",
+    "expected": {
+      "guide_cover_ab_test": "2–3 套"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r056",
+    "family": 13,
+    "group": "compound",
+    "query": "做封面分流能放几张候选图？曝光点击率的分母用播放还是曝光？",
+    "expected": {
+      "guide_cover_ab_test": "2–3 套",
+      "guide_studio_data_center": "点击量 ÷ 曝光量"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r057",
+    "family": 14,
+    "group": "single",
+    "query": "封面测试分流多久？",
+    "expected": {
+      "guide_cover_ab_test": "6–12 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r058",
+    "family": 14,
+    "group": "single",
+    "query": "推荐页新观众会被随机分配封面几个小时？",
+    "expected": {
+      "guide_cover_ab_test": "6–12 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r059",
+    "family": 14,
+    "group": "single",
+    "query": "封面实验的曝光平分阶段持续多长时间？",
+    "expected": {
+      "guide_cover_ab_test": "6–12 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r060",
+    "family": 14,
+    "group": "compound",
+    "query": "封面测试分流多久？一个稿件的视频替换次数限制是多少？",
+    "expected": {
+      "guide_cover_ab_test": "6–12 小时",
+      "guide_video_replace_edit": "最多替换 1 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r061",
+    "family": 15,
+    "group": "single",
+    "query": "封面优选还看不看观看时长？",
+    "expected": {
+      "guide_cover_ab_test": "平均观看时长"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r062",
+    "family": 15,
+    "group": "single",
+    "query": "不只看点击率的话平台怎么选封面？",
+    "expected": {
+      "guide_cover_ab_test": "平均观看时长"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r063",
+    "family": 15,
+    "group": "single",
+    "query": "封面实验如何评出首选图片？",
+    "expected": {
+      "guide_cover_ab_test": "平均观看时长"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r064",
+    "family": 15,
+    "group": "compound",
+    "query": "不只看点击率的话平台怎么选封面？实名失败了同一天有几次再试机会？",
+    "expected": {
+      "guide_cover_ab_test": "平均观看时长",
+      "guide_real_name_auth_mobile": "重新提交 5 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r065",
+    "family": 16,
+    "group": "single",
+    "query": "启动封面分流测试需要多少粉？",
+    "expected": {
+      "guide_cover_ab_test": "500 人"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r066",
+    "family": 16,
+    "group": "single",
+    "query": "封面 AB 功能的粉丝门槛有多高？",
+    "expected": {
+      "guide_cover_ab_test": "500 人"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r067",
+    "family": 16,
+    "group": "single",
+    "query": "粉丝只有四百能开封面实验吗？",
+    "expected": {
+      "guide_cover_ab_test": "500 人"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r068",
+    "family": 16,
+    "group": "compound",
+    "query": "粉丝只有四百能开封面实验吗？官方托管订单客户验收打款用几天？",
+    "expected": {
+      "guide_cover_ab_test": "500 人",
+      "policy_brand_collab_v1": "7 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r069",
+    "family": 17,
+    "group": "single",
+    "query": "已经发过的视频改封面复审需要多久？",
+    "expected": {
+      "guide_video_replace_edit": "5–15 分钟"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r070",
+    "family": 17,
+    "group": "single",
+    "query": "修改标签以后会再审几分钟？",
+    "expected": {
+      "guide_video_replace_edit": "5–15 分钟"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r071",
+    "family": 17,
+    "group": "single",
+    "query": "只改简介的快审通常多快能完？",
+    "expected": {
+      "guide_video_replace_edit": "5–15 分钟"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r072",
+    "family": 17,
+    "group": "compound",
+    "query": "已经发过的视频改封面复审需要多久？现在入驻激励计划累计五万播放够不够？",
+    "expected": {
+      "guide_video_replace_edit": "5–15 分钟",
+      "policy_incentive_v2": "100,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r073",
+    "family": 18,
+    "group": "single",
+    "query": "一天内反复改标题几次会影响推荐？",
+    "expected": {
+      "guide_video_replace_edit": "24 小时内超过 3 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r074",
+    "family": 18,
+    "group": "single",
+    "query": "标题改得太勤会暂停冷启动吗？",
+    "expected": {
+      "guide_video_replace_edit": "24 小时内超过 3 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r075",
+    "family": 18,
+    "group": "single",
+    "query": "发布后一天把标题换四次有什么风险？",
+    "expected": {
+      "guide_video_replace_edit": "24 小时内超过 3 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r076",
+    "family": 18,
+    "group": "compound",
+    "query": "标题改得太勤会暂停冷启动吗？旧作原样重新投稿符合原创标准么？",
+    "expected": {
+      "guide_video_replace_edit": "24 小时内超过 3 次",
+      "policy_original_content": "重复搬运自身已发旧稿件"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r077",
+    "family": 19,
+    "group": "single",
+    "query": "替换文件还剩不剩下过去的评论和播放？",
+    "expected": {
+      "guide_video_replace_edit": "保留原有播放与评论数据"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r078",
+    "family": 19,
+    "group": "single",
+    "query": "不要损失互动怎么把视频文件换掉？",
+    "expected": {
+      "guide_video_replace_edit": "保留原有播放与评论数据"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r079",
+    "family": 19,
+    "group": "single",
+    "query": "想保留旧播放数能否换成片？",
+    "expected": {
+      "guide_video_replace_edit": "保留原有播放与评论数据"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r080",
+    "family": 19,
+    "group": "compound",
+    "query": "想保留旧播放数能否换成片？粉丝列表某天少了点跟异常号有关系吗？",
+    "expected": {
+      "guide_video_replace_edit": "保留原有播放与评论数据",
+      "faq_follower_drop_reasons": "清理异常/注销账号"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r081",
+    "family": 20,
+    "group": "single",
+    "query": "能重复替换同一作品几次？",
+    "expected": {
+      "guide_video_replace_edit": "最多替换 1 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r082",
+    "family": 20,
+    "group": "single",
+    "query": "已经换过一回源文件了还能换吗？",
+    "expected": {
+      "guide_video_replace_edit": "最多替换 1 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r083",
+    "family": 20,
+    "group": "single",
+    "query": "一个稿件的视频替换次数限制是多少？",
+    "expected": {
+      "guide_video_replace_edit": "最多替换 1 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r084",
+    "family": 20,
+    "group": "compound",
+    "query": "能重复替换同一作品几次？公开原创建了私密后哪天扣资格播放？",
+    "expected": {
+      "guide_video_replace_edit": "最多替换 1 次",
+      "guide_video_visibility": "次日统计时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r085",
+    "family": 21,
+    "group": "single",
+    "query": "仅通过链接可见是否会进搜索？",
+    "expected": {
+      "guide_video_visibility": "不进入推荐流和搜索"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r086",
+    "family": 21,
+    "group": "single",
+    "query": "只发链接给好友会不会被推荐？",
+    "expected": {
+      "guide_video_visibility": "不进入推荐流和搜索"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r087",
+    "family": 21,
+    "group": "single",
+    "query": "视频改成链接分享后陌生人还能搜到吗？",
+    "expected": {
+      "guide_video_visibility": "不进入推荐流和搜索"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r088",
+    "family": 21,
+    "group": "compound",
+    "query": "只发链接给好友会不会被推荐？首日快照按自然日还是从投稿算起？",
+    "expected": {
+      "guide_video_visibility": "不进入推荐流和搜索",
+      "guide_studio_data_center": "发布时刻起往后满 24 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r089",
+    "family": 22,
+    "group": "single",
+    "query": "公开改成仅自己可见多久减掉有效播放？",
+    "expected": {
+      "guide_video_visibility": "次日统计时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r090",
+    "family": 22,
+    "group": "single",
+    "query": "我删稿何时会影响近一个月激励播放？",
+    "expected": {
+      "guide_video_visibility": "次日统计时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r091",
+    "family": 22,
+    "group": "single",
+    "query": "公开原创建了私密后哪天扣资格播放？",
+    "expected": {
+      "guide_video_visibility": "次日统计时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r092",
+    "family": 22,
+    "group": "compound",
+    "query": "公开原创建了私密后哪天扣资格播放？新增敏感词后新留言去哪了？",
+    "expected": {
+      "guide_video_visibility": "次日统计时",
+      "guide_comment_manage": "仅作者可见的待审区"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r093",
+    "family": 23,
+    "group": "single",
+    "query": "客户端一次上传多少条 4K 视频？",
+    "expected": {
+      "guide_desktop_batch_upload": "20 条"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "desktop_win",
+      "client_version": "3.28.1",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r094",
+    "family": 23,
+    "group": "single",
+    "query": "Windows 最多可以一次拖几个视频？",
+    "expected": {
+      "guide_desktop_batch_upload": "20 条"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "desktop_win",
+      "client_version": "3.28.1",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r095",
+    "family": 23,
+    "group": "single",
+    "query": "电脑软件批量投稿二十份能一起传吗？",
+    "expected": {
+      "guide_desktop_batch_upload": "20 条"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "desktop_win",
+      "client_version": "3.28.1",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r096",
+    "family": 23,
+    "group": "compound",
+    "query": "客户端一次上传多少条 4K 视频？想保留旧播放数能否换成片？",
+    "expected": {
+      "guide_desktop_batch_upload": "20 条",
+      "guide_video_replace_edit": "保留原有播放与评论数据"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "desktop_win",
+      "client_version": "3.28.1",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r097",
+    "family": 24,
+    "group": "single",
+    "query": "电脑客户端断网还得从头传吗？",
+    "expected": {
+      "guide_desktop_batch_upload": "自动断点续传"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "desktop_win",
+      "client_version": "3.28.1",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r098",
+    "family": 24,
+    "group": "single",
+    "query": "桌面投稿能自动续传未传完的片子吗？",
+    "expected": {
+      "guide_desktop_batch_upload": "自动断点续传"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "desktop_win",
+      "client_version": "3.28.1",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r099",
+    "family": 24,
+    "group": "single",
+    "query": "Win 客户端上传被打断会保留进度吗？",
+    "expected": {
+      "guide_desktop_batch_upload": "自动断点续传"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "desktop_win",
+      "client_version": "3.28.1",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r100",
+    "family": 24,
+    "group": "compound",
+    "query": "桌面投稿能自动续传未传完的片子吗？实名活体核验结果通常多久能出？",
+    "expected": {
+      "guide_desktop_batch_upload": "自动断点续传",
+      "guide_real_name_auth_mobile": "5–30 分钟"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "desktop_win",
+      "client_version": "3.28.1",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r101",
+    "family": 25,
+    "group": "single",
+    "query": "电脑网页的粉丝移除支持用 ID 查找么？",
+    "expected": {
+      "guide_remove_follower_web": "昵称或 ID"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r102",
+    "family": 25,
+    "group": "single",
+    "query": "网页版想移除粉丝怎么精确搜索？",
+    "expected": {
+      "guide_remove_follower_web": "昵称或 ID"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r103",
+    "family": 25,
+    "group": "single",
+    "query": "在粉丝列表用什么字段定位要删的人？",
+    "expected": {
+      "guide_remove_follower_web": "昵称或 ID"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r104",
+    "family": 25,
+    "group": "compound",
+    "query": "在粉丝列表用什么字段定位要删的人？接星火订单的有效播放门槛是多少？",
+    "expected": {
+      "guide_remove_follower_web": "昵称或 ID",
+      "policy_brand_collab_v1": "200,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r105",
+    "family": 26,
+    "group": "single",
+    "query": "网站移掉的粉丝还能回来关注吗？",
+    "expected": {
+      "guide_remove_follower_web": "仍可再次关注"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r106",
+    "family": 26,
+    "group": "single",
+    "query": "把粉丝从列表里移除后是不是不能再关注了？",
+    "expected": {
+      "guide_remove_follower_web": "仍可再次关注"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r107",
+    "family": 26,
+    "group": "single",
+    "query": "想防止粉丝重新关注只移除行不行？",
+    "expected": {
+      "guide_remove_follower_web": "仍可再次关注"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r108",
+    "family": 26,
+    "group": "compound",
+    "query": "网站移掉的粉丝还能回来关注吗？判罚复核通常多快有结论？",
+    "expected": {
+      "guide_remove_follower_web": "仍可再次关注",
+      "policy_appeal_process": "1–3 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r109",
+    "family": 27,
+    "group": "single",
+    "query": "苹果的移粉操作往哪边滑？",
+    "expected": {
+      "guide_remove_follower_ios": "向左滑动"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r110",
+    "family": 27,
+    "group": "single",
+    "query": "iPhone 删除一个粉丝有没有手势操作？",
+    "expected": {
+      "guide_remove_follower_ios": "向左滑动"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r111",
+    "family": 27,
+    "group": "single",
+    "query": "iOS 粉丝管理左划是移除吗？",
+    "expected": {
+      "guide_remove_follower_ios": "向左滑动"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r112",
+    "family": 27,
+    "group": "compound",
+    "query": "iPhone 删除一个粉丝有没有手势操作？首日快照按自然日还是从投稿算起？",
+    "expected": {
+      "guide_remove_follower_ios": "向左滑动",
+      "guide_studio_data_center": "发布时刻起往后满 24 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r113",
+    "family": 28,
+    "group": "single",
+    "query": "安卓新版想按关注时间查找粉丝怎么做？",
+    "expected": {
+      "guide_remove_follower_android_v412": "关注时间筛选"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r114",
+    "family": 28,
+    "group": "single",
+    "query": "Android 粉丝列表能按关注先后筛选吗？",
+    "expected": {
+      "guide_remove_follower_android_v412": "关注时间筛选"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r115",
+    "family": 28,
+    "group": "single",
+    "query": "新安卓怎么找某段时间关注我的人？",
+    "expected": {
+      "guide_remove_follower_android_v412": "关注时间筛选"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r116",
+    "family": 28,
+    "group": "compound",
+    "query": "新安卓怎么找某段时间关注我的人？我删稿何时会影响近一个月激励播放？",
+    "expected": {
+      "guide_remove_follower_android_v412": "关注时间筛选",
+      "guide_video_visibility": "次日统计时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r117",
+    "family": 29,
+    "group": "single",
+    "query": "老安卓列表里搜粉丝名没反应是为什么？",
+    "expected": {
+      "guide_remove_follower_android_legacy": "不支持在列表页直接搜索"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.10.2",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r118",
+    "family": 29,
+    "group": "single",
+    "query": "Android 4.10 支持用昵称找粉丝移除吗？",
+    "expected": {
+      "guide_remove_follower_android_legacy": "不支持在列表页直接搜索"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.10.2",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r119",
+    "family": 29,
+    "group": "single",
+    "query": "旧版粉丝管理可以直接打名字搜索吗？",
+    "expected": {
+      "guide_remove_follower_android_legacy": "不支持在列表页直接搜索"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.10.2",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r120",
+    "family": 29,
+    "group": "compound",
+    "query": "老安卓列表里搜粉丝名没反应是为什么？现在入驻激励计划累计五万播放够不够？",
+    "expected": {
+      "guide_remove_follower_android_legacy": "不支持在列表页直接搜索",
+      "policy_incentive_v2": "100,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.10.2",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r121",
+    "family": 30,
+    "group": "single",
+    "query": "一个视频允许几条评论置顶？",
+    "expected": {
+      "guide_comment_manage": "最多置顶 1 条"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r122",
+    "family": 30,
+    "group": "single",
+    "query": "想置顶两条不同的留言能不能做到？",
+    "expected": {
+      "guide_comment_manage": "最多置顶 1 条"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r123",
+    "family": 30,
+    "group": "single",
+    "query": "评论区能同时放几个置顶？",
+    "expected": {
+      "guide_comment_manage": "最多置顶 1 条"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r124",
+    "family": 30,
+    "group": "compound",
+    "query": "想置顶两条不同的留言能不能做到？创作者到哪个等级才配专属运营顾问？",
+    "expected": {
+      "guide_comment_manage": "最多置顶 1 条",
+      "policy_account_roles": "专属运营顾问"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r125",
+    "family": 31,
+    "group": "single",
+    "query": "评论命中屏蔽词还对观众显示吗？",
+    "expected": {
+      "guide_comment_manage": "仅作者可见的待审区"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r126",
+    "family": 31,
+    "group": "single",
+    "query": "新增敏感词后新留言去哪了？",
+    "expected": {
+      "guide_comment_manage": "仅作者可见的待审区"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r127",
+    "family": 31,
+    "group": "single",
+    "query": "设置关键词以后符合的评论谁能看到？",
+    "expected": {
+      "guide_comment_manage": "仅作者可见的待审区"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r128",
+    "family": 31,
+    "group": "compound",
+    "query": "设置关键词以后符合的评论谁能看到？只裁剪别人的片段符合原创认定吗？",
+    "expected": {
+      "guide_comment_manage": "仅作者可见的待审区",
+      "policy_original_content": "简单拼接裁剪"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r129",
+    "family": 32,
+    "group": "single",
+    "query": "有人留言引流怎样一并投诉和清理？",
+    "expected": {
+      "guide_comment_manage": "举报并删除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r130",
+    "family": 32,
+    "group": "single",
+    "query": "广告评论点什么可以帮系统识别垃圾信息？",
+    "expected": {
+      "guide_comment_manage": "举报并删除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r131",
+    "family": 32,
+    "group": "single",
+    "query": "留言恶意辱骂如何举报后移除？",
+    "expected": {
+      "guide_comment_manage": "举报并删除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r132",
+    "family": 32,
+    "group": "compound",
+    "query": "有人留言引流怎样一并投诉和清理？引用品牌方片段被误判要怎样比对说明？",
+    "expected": {
+      "guide_comment_manage": "举报并删除",
+      "policy_amendment_copyright_202610": "原视频比对说明"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r133",
+    "family": 33,
+    "group": "single",
+    "query": "网页导入字幕接受哪两种扩展名？",
+    "expected": {
+      "guide_subtitle_correction": ".vtt"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r134",
+    "family": 33,
+    "group": "single",
+    "query": "vtt 文件能当作外挂字幕导入吗？",
+    "expected": {
+      "guide_subtitle_correction": ".vtt"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r135",
+    "family": 33,
+    "group": "single",
+    "query": "除了 SRT 能不能传其他字幕格式？",
+    "expected": {
+      "guide_subtitle_correction": ".vtt"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r136",
+    "family": 33,
+    "group": "compound",
+    "query": "vtt 文件能当作外挂字幕导入吗？有人留言引流怎样一并投诉和清理？",
+    "expected": {
+      "guide_subtitle_correction": ".vtt",
+      "guide_comment_manage": "举报并删除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r137",
+    "family": 34,
+    "group": "single",
+    "query": "我能改机器转写的默认字幕吗？",
+    "expected": {
+      "guide_subtitle_correction": "在线校对"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r138",
+    "family": 34,
+    "group": "single",
+    "query": "自动识别字幕有错误怎么在线修正？",
+    "expected": {
+      "guide_subtitle_correction": "在线校对"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r139",
+    "family": 34,
+    "group": "single",
+    "query": "AI 字幕可以自己校对好再用作默认吗？",
+    "expected": {
+      "guide_subtitle_correction": "在线校对"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r140",
+    "family": 34,
+    "group": "compound",
+    "query": "AI 字幕可以自己校对好再用作默认吗？判罚申诉成功恢复激励资格要等几小时？",
+    "expected": {
+      "guide_subtitle_correction": "在线校对",
+      "policy_amendment_incentive_202611": "24 小时内自动解除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r141",
+    "family": 35,
+    "group": "single",
+    "query": "实名活体核验结果通常多久能出？",
+    "expected": {
+      "guide_real_name_auth_mobile": "5–30 分钟"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r142",
+    "family": 35,
+    "group": "single",
+    "query": "提交身份证以后审核要等几分钟？",
+    "expected": {
+      "guide_real_name_auth_mobile": "5–30 分钟"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r143",
+    "family": 35,
+    "group": "single",
+    "query": "个人实名申请有没有常规等待时长？",
+    "expected": {
+      "guide_real_name_auth_mobile": "5–30 分钟"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r144",
+    "family": 35,
+    "group": "compound",
+    "query": "实名活体核验结果通常多久能出？评论区能同时放几个置顶？",
+    "expected": {
+      "guide_real_name_auth_mobile": "5–30 分钟",
+      "guide_comment_manage": "最多置顶 1 条"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r145",
+    "family": 36,
+    "group": "single",
+    "query": "实名失败了同一天有几次再试机会？",
+    "expected": {
+      "guide_real_name_auth_mobile": "重新提交 5 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r146",
+    "family": 36,
+    "group": "single",
+    "query": "自然日内身份证认证被退能重传多少次？",
+    "expected": {
+      "guide_real_name_auth_mobile": "重新提交 5 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r147",
+    "family": 36,
+    "group": "single",
+    "query": "实名每天允许重新提交多少回？",
+    "expected": {
+      "guide_real_name_auth_mobile": "重新提交 5 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r148",
+    "family": 36,
+    "group": "compound",
+    "query": "自然日内身份证认证被退能重传多少次？严重违规被撤销多久解除激励限制？",
+    "expected": {
+      "guide_real_name_auth_mobile": "重新提交 5 次",
+      "policy_amendment_incentive_202611": "24 小时内自动解除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r149",
+    "family": 37,
+    "group": "single",
+    "query": "实名可以只用网页摄像头搞定吗？",
+    "expected": {
+      "guide_real_name_auth_web": "纯浏览器摄像头"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r150",
+    "family": 37,
+    "group": "single",
+    "query": "我在电脑前能不扫码直接核验人脸吗？",
+    "expected": {
+      "guide_real_name_auth_web": "纯浏览器摄像头"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r151",
+    "family": 37,
+    "group": "single",
+    "query": "桌面浏览器能否独立做完活体实名？",
+    "expected": {
+      "guide_real_name_auth_web": "纯浏览器摄像头"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r152",
+    "family": 37,
+    "group": "compound",
+    "query": "桌面浏览器能否独立做完活体实名？只发链接给好友会不会被推荐？",
+    "expected": {
+      "guide_real_name_auth_web": "纯浏览器摄像头",
+      "guide_video_visibility": "不进入推荐流和搜索"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r153",
+    "family": 38,
+    "group": "single",
+    "query": "创作者到哪个等级才配专属运营顾问？",
+    "expected": {
+      "policy_account_roles": "专属运营顾问"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r154",
+    "family": 38,
+    "group": "single",
+    "query": "优先审核通道归哪一类账号？",
+    "expected": {
+      "policy_account_roles": "专属运营顾问"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r155",
+    "family": 38,
+    "group": "single",
+    "query": "星火合作账号有哪些特权？",
+    "expected": {
+      "policy_account_roles": "专属运营顾问"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r156",
+    "family": 38,
+    "group": "compound",
+    "query": "创作者到哪个等级才配专属运营顾问？中等违规对推荐影响多久？",
+    "expected": {
+      "policy_account_roles": "专属运营顾问",
+      "policy_violation_levels": "限制单稿件推荐 7 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r157",
+    "family": 39,
+    "group": "single",
+    "query": "团队后台能给多少人协作者权限？",
+    "expected": {
+      "guide_multi_device_security": "最多 3 名"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r158",
+    "family": 39,
+    "group": "single",
+    "query": "实名后的账号可以添加几名协作者？",
+    "expected": {
+      "guide_multi_device_security": "最多 3 名"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r159",
+    "family": 39,
+    "group": "single",
+    "query": "剪辑助手同时能加四个吗？",
+    "expected": {
+      "guide_multi_device_security": "最多 3 名"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r160",
+    "family": 39,
+    "group": "compound",
+    "query": "实名后的账号可以添加几名协作者？混剪没有额外解说可以标原创吗？",
+    "expected": {
+      "guide_multi_device_security": "最多 3 名",
+      "policy_original_content": "简单拼接裁剪"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r161",
+    "family": 40,
+    "group": "single",
+    "query": "团队协作者权限能碰以前的作品删除吗？",
+    "expected": {
+      "guide_multi_device_security": "删除主账号历史作品"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r162",
+    "family": 40,
+    "group": "single",
+    "query": "给别人协作角色能删掉我发过的视频么？",
+    "expected": {
+      "guide_multi_device_security": "删除主账号历史作品"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r163",
+    "family": 40,
+    "group": "single",
+    "query": "主账号的老投稿是否能被协作者删除？",
+    "expected": {
+      "guide_multi_device_security": "删除主账号历史作品"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r164",
+    "family": 40,
+    "group": "compound",
+    "query": "主账号的老投稿是否能被协作者删除？开源素材误判申诉除时间戳还要补什么？",
+    "expected": {
+      "guide_multi_device_security": "删除主账号历史作品",
+      "policy_amendment_copyright_202610": "原视频比对说明"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r165",
+    "family": 41,
+    "group": "single",
+    "query": "新版激励一个月播放线是多少？",
+    "expected": {
+      "policy_incentive_v2": "100,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r166",
+    "family": 41,
+    "group": "single",
+    "query": "现行创作激励需要多少有效播放量？",
+    "expected": {
+      "policy_incentive_v2": "100,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r167",
+    "family": 41,
+    "group": "single",
+    "query": "现在入驻激励计划累计五万播放够不够？",
+    "expected": {
+      "policy_incentive_v2": "100,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r168",
+    "family": 41,
+    "group": "compound",
+    "query": "新版激励一个月播放线是多少？中等违规对推荐影响多久？",
+    "expected": {
+      "policy_incentive_v2": "100,000 次",
+      "policy_violation_levels": "限制单稿件推荐 7 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r169",
+    "family": 42,
+    "group": "single",
+    "query": "激励资格刚批下来会不会把过去收入补给我？",
+    "expected": {
+      "policy_incentive_v2": "历史播放量不补发"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r170",
+    "family": 42,
+    "group": "single",
+    "query": "开通创作分成前的视频会补结算吗？",
+    "expected": {
+      "policy_incentive_v2": "历史播放量不补发"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r171",
+    "family": 42,
+    "group": "single",
+    "query": "审批通过以前累积的播放有没有激励补贴？",
+    "expected": {
+      "policy_incentive_v2": "历史播放量不补发"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r172",
+    "family": 42,
+    "group": "compound",
+    "query": "开通创作分成前的视频会补结算吗？诊断中段流失最好查视频哪个区间？",
+    "expected": {
+      "policy_incentive_v2": "历史播放量不补发",
+      "guide_data_diagnosis_methodology": "30%–50%"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r173",
+    "family": 43,
+    "group": "single",
+    "query": "新版补充条款刷出来的播放会剔除吗？",
+    "expected": {
+      "policy_amendment_incentive_202611": "异常刷量播放"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r174",
+    "family": 43,
+    "group": "single",
+    "query": "刷量算入激励的有效播放吗？",
+    "expected": {
+      "policy_amendment_incentive_202611": "异常刷量播放"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r175",
+    "family": 43,
+    "group": "single",
+    "query": "转载和异常刷量会计入近三十天考核么？",
+    "expected": {
+      "policy_amendment_incentive_202611": "异常刷量播放"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r176",
+    "family": 43,
+    "group": "compound",
+    "query": "转载和异常刷量会计入近三十天考核么？不要损失互动怎么把视频文件换掉？",
+    "expected": {
+      "policy_amendment_incentive_202611": "异常刷量播放",
+      "guide_video_replace_edit": "保留原有播放与评论数据"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r177",
+    "family": 44,
+    "group": "single",
+    "query": "严重违规被撤销多久解除激励限制？",
+    "expected": {
+      "policy_amendment_incentive_202611": "24 小时内自动解除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r178",
+    "family": 44,
+    "group": "single",
+    "query": "判罚申诉成功恢复激励资格要等几小时？",
+    "expected": {
+      "policy_amendment_incentive_202611": "24 小时内自动解除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r179",
+    "family": 44,
+    "group": "single",
+    "query": "申诉过了还需等九十天才能进激励吗？",
+    "expected": {
+      "policy_amendment_incentive_202611": "24 小时内自动解除"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r180",
+    "family": 44,
+    "group": "compound",
+    "query": "严重违规被撤销多久解除激励限制？个人实名申请有没有常规等待时长？",
+    "expected": {
+      "policy_amendment_incentive_202611": "24 小时内自动解除",
+      "guide_real_name_auth_mobile": "5–30 分钟"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r181",
+    "family": 45,
+    "group": "single",
+    "query": "星火商单最近三十天要求多少播放？",
+    "expected": {
+      "policy_brand_collab_v1": "200,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r182",
+    "family": 45,
+    "group": "single",
+    "query": "接星火订单的有效播放门槛是多少？",
+    "expected": {
+      "policy_brand_collab_v1": "200,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r183",
+    "family": 45,
+    "group": "single",
+    "query": "品牌合作中心要二十万有效播放吗？",
+    "expected": {
+      "policy_brand_collab_v1": "200,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r184",
+    "family": 45,
+    "group": "compound",
+    "query": "接星火订单的有效播放门槛是多少？混剪没有额外解说可以标原创吗？",
+    "expected": {
+      "policy_brand_collab_v1": "200,000 次",
+      "policy_original_content": "简单拼接裁剪"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r185",
+    "family": 46,
+    "group": "single",
+    "query": "星火合作验收后多久钱会到钱包？",
+    "expected": {
+      "policy_brand_collab_v1": "7 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r186",
+    "family": 46,
+    "group": "single",
+    "query": "官方托管订单客户验收打款用几天？",
+    "expected": {
+      "policy_brand_collab_v1": "7 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r187",
+    "family": 46,
+    "group": "single",
+    "query": "商单验收以后一般等几个工作日能收款？",
+    "expected": {
+      "policy_brand_collab_v1": "7 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r188",
+    "family": 46,
+    "group": "compound",
+    "query": "商单验收以后一般等几个工作日能收款？开源素材误判申诉除时间戳还要补什么？",
+    "expected": {
+      "policy_brand_collab_v1": "7 个工作日",
+      "policy_amendment_copyright_202610": "原视频比对说明"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r189",
+    "family": 47,
+    "group": "single",
+    "query": "创作激励提现要求一类卡么？",
+    "expected": {
+      "policy_withdrawal_tax": "一类储蓄卡"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r190",
+    "family": 47,
+    "group": "single",
+    "query": "收益钱包可以绑定信用卡提现吗？",
+    "expected": {
+      "policy_withdrawal_tax": "一类储蓄卡"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r191",
+    "family": 47,
+    "group": "single",
+    "query": "领分成能不能填亲属的银行卡？",
+    "expected": {
+      "policy_withdrawal_tax": "一类储蓄卡"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r192",
+    "family": 47,
+    "group": "compound",
+    "query": "创作激励提现要求一类卡么？实名每天允许重新提交多少回？",
+    "expected": {
+      "policy_withdrawal_tax": "一类储蓄卡",
+      "guide_real_name_auth_mobile": "重新提交 5 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r193",
+    "family": 48,
+    "group": "single",
+    "query": "每月提现申请几点开始？",
+    "expected": {
+      "policy_withdrawal_tax": "10 日 10:00"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r194",
+    "family": 48,
+    "group": "single",
+    "query": "激励收益每月几号能提到卡里？",
+    "expected": {
+      "policy_withdrawal_tax": "10 日 10:00"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r195",
+    "family": 48,
+    "group": "single",
+    "query": "每月十号一早就可以申请提现吗？",
+    "expected": {
+      "policy_withdrawal_tax": "10 日 10:00"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r196",
+    "family": 48,
+    "group": "compound",
+    "query": "激励收益每月几号能提到卡里？星火合作验收后多久钱会到钱包？",
+    "expected": {
+      "policy_withdrawal_tax": "10 日 10:00",
+      "policy_brand_collab_v1": "7 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r197",
+    "family": 49,
+    "group": "single",
+    "query": "企业账号公对公结算需要开什么发票？",
+    "expected": {
+      "policy_withdrawal_tax": "增值税专用发票"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r198",
+    "family": 49,
+    "group": "single",
+    "query": "MCN 申请结算可以用普票吗？",
+    "expected": {
+      "policy_withdrawal_tax": "增值税专用发票"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r199",
+    "family": 49,
+    "group": "single",
+    "query": "收益对公打款要求的票据类型是什么？",
+    "expected": {
+      "policy_withdrawal_tax": "增值税专用发票"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r200",
+    "family": 49,
+    "group": "compound",
+    "query": "收益对公打款要求的票据类型是什么？开源内容白名单支持传什么链接？",
+    "expected": {
+      "policy_withdrawal_tax": "增值税专用发票",
+      "policy_amendment_copyright_202610": "开源协议链接"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r201",
+    "family": 50,
+    "group": "single",
+    "query": "混剪没有额外解说可以标原创吗？",
+    "expected": {
+      "policy_original_content": "简单拼接裁剪"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r202",
+    "family": 50,
+    "group": "single",
+    "query": "只裁剪别人的片段符合原创认定吗？",
+    "expected": {
+      "policy_original_content": "简单拼接裁剪"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r203",
+    "family": 50,
+    "group": "single",
+    "query": "没有实质解读的拼接片能勾原创不？",
+    "expected": {
+      "policy_original_content": "简单拼接裁剪"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r204",
+    "family": 50,
+    "group": "compound",
+    "query": "混剪没有额外解说可以标原创吗？判罚复核通常多快有结论？",
+    "expected": {
+      "policy_original_content": "简单拼接裁剪",
+      "policy_appeal_process": "1–3 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r205",
+    "family": 51,
+    "group": "single",
+    "query": "旧作原样重新投稿符合原创标准么？",
+    "expected": {
+      "policy_original_content": "重复搬运自身已发旧稿件"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r206",
+    "family": 51,
+    "group": "single",
+    "query": "以前发过的作品可以重复上传当成原创吗？",
+    "expected": {
+      "policy_original_content": "重复搬运自身已发旧稿件"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r207",
+    "family": 51,
+    "group": "single",
+    "query": "重复上传自己老视频还给原创标吗？",
+    "expected": {
+      "policy_original_content": "重复搬运自身已发旧稿件"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r208",
+    "family": 51,
+    "group": "compound",
+    "query": "以前发过的作品可以重复上传当成原创吗？首日快照按自然日还是从投稿算起？",
+    "expected": {
+      "policy_original_content": "重复搬运自身已发旧稿件",
+      "guide_studio_data_center": "发布时刻起往后满 24 小时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r209",
+    "family": 52,
+    "group": "single",
+    "query": "一般警告具体限制几天？",
+    "expected": {
+      "policy_violation_levels": "限制单稿件推荐 7 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r210",
+    "family": 52,
+    "group": "single",
+    "query": "普通违规警告是单稿受限还是账号受限？",
+    "expected": {
+      "policy_violation_levels": "限制单稿件推荐 7 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r211",
+    "family": 52,
+    "group": "single",
+    "query": "中等违规对推荐影响多久？",
+    "expected": {
+      "policy_violation_levels": "限制单稿件推荐 7 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r212",
+    "family": 52,
+    "group": "compound",
+    "query": "中等违规对推荐影响多久？我删稿何时会影响近一个月激励播放？",
+    "expected": {
+      "policy_violation_levels": "限制单稿件推荐 7 天",
+      "guide_video_visibility": "次日统计时"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r213",
+    "family": 53,
+    "group": "single",
+    "query": "严重违规记录多久失效？",
+    "expected": {
+      "policy_violation_levels": "记录有效期 90 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r214",
+    "family": 53,
+    "group": "single",
+    "query": "账号进了受限状态有效期多少天？",
+    "expected": {
+      "policy_violation_levels": "记录有效期 90 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r215",
+    "family": 53,
+    "group": "single",
+    "query": "high 级别的违规影响创作资格多久？",
+    "expected": {
+      "policy_violation_levels": "记录有效期 90 天"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r216",
+    "family": 53,
+    "group": "compound",
+    "query": "严重违规记录多久失效？现在入驻激励计划累计五万播放够不够？",
+    "expected": {
+      "policy_violation_levels": "记录有效期 90 天",
+      "policy_incentive_v2": "100,000 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r217",
+    "family": 54,
+    "group": "single",
+    "query": "违规判罚下来后最多几日可以申诉？",
+    "expected": {
+      "policy_appeal_process": "15 个自然日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r218",
+    "family": 54,
+    "group": "single",
+    "query": "提交违规异议的期限按工作日计算吗？",
+    "expected": {
+      "policy_appeal_process": "15 个自然日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r219",
+    "family": 54,
+    "group": "single",
+    "query": "收到处罚拖两周是否还在申诉期内？",
+    "expected": {
+      "policy_appeal_process": "15 个自然日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r220",
+    "family": 54,
+    "group": "compound",
+    "query": "提交违规异议的期限按工作日计算吗？旧作原样重新投稿符合原创标准么？",
+    "expected": {
+      "policy_appeal_process": "15 个自然日",
+      "policy_original_content": "重复搬运自身已发旧稿件"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r221",
+    "family": 55,
+    "group": "single",
+    "query": "人工处理普通申诉一般需要多久？",
+    "expected": {
+      "policy_appeal_process": "1–3 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r222",
+    "family": 55,
+    "group": "single",
+    "query": "违规申诉提交成功要等几个工作日？",
+    "expected": {
+      "policy_appeal_process": "1–3 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r223",
+    "family": 55,
+    "group": "single",
+    "query": "判罚复核通常多快有结论？",
+    "expected": {
+      "policy_appeal_process": "1–3 个工作日"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r224",
+    "family": 55,
+    "group": "compound",
+    "query": "判罚复核通常多快有结论？曝光点击率的分母用播放还是曝光？",
+    "expected": {
+      "policy_appeal_process": "1–3 个工作日",
+      "guide_studio_data_center": "点击量 ÷ 曝光量"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r225",
+    "family": 56,
+    "group": "single",
+    "query": "引用开源演示时授权证明怎么填？",
+    "expected": {
+      "policy_amendment_copyright_202610": "开源协议链接"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r226",
+    "family": 56,
+    "group": "single",
+    "query": "开源内容白名单支持传什么链接？",
+    "expected": {
+      "policy_amendment_copyright_202610": "开源协议链接"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r227",
+    "family": 56,
+    "group": "single",
+    "query": "开源项目的宣传片如何降低被判搬运风险？",
+    "expected": {
+      "policy_amendment_copyright_202610": "开源协议链接"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r228",
+    "family": 56,
+    "group": "compound",
+    "query": "引用开源演示时授权证明怎么填？一个稿件的视频替换次数限制是多少？",
+    "expected": {
+      "policy_amendment_copyright_202610": "开源协议链接",
+      "guide_video_replace_edit": "最多替换 1 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r229",
+    "family": 57,
+    "group": "single",
+    "query": "授权素材被判搬运如何补证加快复核？",
+    "expected": {
+      "policy_amendment_copyright_202610": "原视频比对说明"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r230",
+    "family": 57,
+    "group": "single",
+    "query": "开源素材误判申诉除时间戳还要补什么？",
+    "expected": {
+      "policy_amendment_copyright_202610": "原视频比对说明"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r231",
+    "family": 57,
+    "group": "single",
+    "query": "引用品牌方片段被误判要怎样比对说明？",
+    "expected": {
+      "policy_amendment_copyright_202610": "原视频比对说明"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r232",
+    "family": 57,
+    "group": "compound",
+    "query": "开源素材误判申诉除时间戳还要补什么？实名失败了同一天有几次再试机会？",
+    "expected": {
+      "policy_amendment_copyright_202610": "原视频比对说明",
+      "guide_real_name_auth_mobile": "重新提交 5 次"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r233",
+    "family": 58,
+    "group": "single",
+    "query": "掉了一些粉会不会是注销账号被清理？",
+    "expected": {
+      "faq_follower_drop_reasons": "清理异常/注销账号"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r234",
+    "family": 58,
+    "group": "single",
+    "query": "粉丝列表某天少了点跟异常号有关系吗？",
+    "expected": {
+      "faq_follower_drop_reasons": "清理异常/注销账号"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r235",
+    "family": 58,
+    "group": "single",
+    "query": "少量集中掉关注有可能是平台清理么？",
+    "expected": {
+      "faq_follower_drop_reasons": "清理异常/注销账号"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r236",
+    "family": 58,
+    "group": "compound",
+    "query": "少量集中掉关注有可能是平台清理么？只发链接给好友会不会被推荐？",
+    "expected": {
+      "faq_follower_drop_reasons": "清理异常/注销账号",
+      "guide_video_visibility": "不进入推荐流和搜索"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r237",
+    "family": 59,
+    "group": "single",
+    "query": "诊断中段流失最好查视频哪个区间？",
+    "expected": {
+      "guide_data_diagnosis_methodology": "30%–50%"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r238",
+    "family": 59,
+    "group": "single",
+    "query": "留存漏斗里中间掉人关注百分之几的位置？",
+    "expected": {
+      "guide_data_diagnosis_methodology": "30%–50%"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r239",
+    "family": 59,
+    "group": "single",
+    "query": "中段断崖式留存要看哪个进度范围？",
+    "expected": {
+      "guide_data_diagnosis_methodology": "30%–50%"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r240",
+    "family": 59,
+    "group": "compound",
+    "query": "诊断中段流失最好查视频哪个区间？星火合作账号有哪些特权？",
+    "expected": {
+      "guide_data_diagnosis_methodology": "30%–50%",
+      "policy_account_roles": "专属运营顾问"
+    },
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r241",
+    "family": 60,
+    "group": "unknown",
+    "query": "封面分流实验最少的样本量是多少？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r242",
+    "family": 60,
+    "group": "unknown",
+    "query": "封面实验每一组要凑多少个用户才有效？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r243",
+    "family": 61,
+    "group": "unknown",
+    "query": "封面图上传体积最大几 MB？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r244",
+    "family": 61,
+    "group": "unknown",
+    "query": "封面测试每张图片限制多少兆？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r245",
+    "family": 62,
+    "group": "unknown",
+    "query": "封面测试胜出后几天可以重开？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r246",
+    "family": 62,
+    "group": "unknown",
+    "query": "相同稿件的封面 A/B 冷却期是多久？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r247",
+    "family": 63,
+    "group": "unknown",
+    "query": "邀请协作者有没有每日次数上限？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r248",
+    "family": 63,
+    "group": "unknown",
+    "query": "协作者一天最多可以替换几次？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r249",
+    "family": 64,
+    "group": "unknown",
+    "query": "给协作者开账号一个月多少钱？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r250",
+    "family": 64,
+    "group": "unknown",
+    "query": "团队协作每个席位按月收几元？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r251",
+    "family": 65,
+    "group": "unknown",
+    "query": "字幕导入后最长支持多少行？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r252",
+    "family": 65,
+    "group": "unknown",
+    "query": "每份外挂字幕文件最多容纳多少个字？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r253",
+    "family": 66,
+    "group": "unknown",
+    "query": "字幕默认字号是多少像素？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r254",
+    "family": 66,
+    "group": "unknown",
+    "query": "自动生成字幕具体使用什么字体？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r255",
+    "family": 67,
+    "group": "unknown",
+    "query": "评论屏蔽词每个允许写多长？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r256",
+    "family": 67,
+    "group": "unknown",
+    "query": "一条敏感词的字数最多是几个字？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r257",
+    "family": 68,
+    "group": "unknown",
+    "query": "置顶评论允许编辑多少回？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r258",
+    "family": 68,
+    "group": "unknown",
+    "query": "置顶评论正文限制多少个汉字？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r259",
+    "family": 69,
+    "group": "unknown",
+    "query": "精选留言最多可收录几条？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r260",
+    "family": 69,
+    "group": "unknown",
+    "query": "单视频作者精选评论名额是多少？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r261",
+    "family": 70,
+    "group": "unknown",
+    "query": "移除粉丝的每日配额是几人？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r262",
+    "family": 70,
+    "group": "unknown",
+    "query": "一天可以解除多少位粉丝的关注？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r263",
+    "family": 71,
+    "group": "unknown",
+    "query": "黑名单的容量上限是几位？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r264",
+    "family": 71,
+    "group": "unknown",
+    "query": "拉黑数量最多能到多少人？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r265",
+    "family": 72,
+    "group": "unknown",
+    "query": "实名上传照片最多多少 MB？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r266",
+    "family": 72,
+    "group": "unknown",
+    "query": "身份证正面照片传多少兆才不会超限？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r267",
+    "family": 73,
+    "group": "unknown",
+    "query": "实名认证拍摄证件要几像素？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r268",
+    "family": 73,
+    "group": "unknown",
+    "query": "证件上传最低分辨率是多少？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r269",
+    "family": 74,
+    "group": "unknown",
+    "query": "违规申诉说明限多少字？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r270",
+    "family": 74,
+    "group": "unknown",
+    "query": "申诉理由最多可以输入几个字？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r271",
+    "family": 75,
+    "group": "unknown",
+    "query": "申诉撤回后一天能再提几次？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r272",
+    "family": 75,
+    "group": "unknown",
+    "query": "同一条处罚最多能申诉几次？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r273",
+    "family": 76,
+    "group": "unknown",
+    "query": "版权白名单最多能备案多少个链接？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r274",
+    "family": 76,
+    "group": "unknown",
+    "query": "引用授权素材允许同时添加几份邮件？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r275",
+    "family": 77,
+    "group": "unknown",
+    "query": "创作激励每天收益封顶几元？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r276",
+    "family": 77,
+    "group": "unknown",
+    "query": "原创激励的单稿收益上限是多少钱？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r277",
+    "family": 78,
+    "group": "unknown",
+    "query": "提现单次最高能提几元？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r278",
+    "family": 78,
+    "group": "unknown",
+    "query": "收益账户每日可提金额上限多少元？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r279",
+    "family": 79,
+    "group": "unknown",
+    "query": "提现手续费收百分之几？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r280",
+    "family": 79,
+    "group": "unknown",
+    "query": "个人钱包出金的手续费率是多少？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "incentive_enabled",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r281",
+    "family": 80,
+    "group": "unknown",
+    "query": "星火商单平台抽成多少个点？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r282",
+    "family": 80,
+    "group": "unknown",
+    "query": "星火接单服务费按百分之几收取？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r283",
+    "family": 81,
+    "group": "unknown",
+    "query": "星火合作取消订单的违约金几元？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r284",
+    "family": 81,
+    "group": "unknown",
+    "query": "星火订单逾期交片一天要扣多少钱？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r285",
+    "family": 82,
+    "group": "unknown",
+    "query": "定时发布每天可以撤回几次？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r286",
+    "family": 82,
+    "group": "unknown",
+    "query": "预约稿件可以修改发布时间多少次？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r287",
+    "family": 83,
+    "group": "unknown",
+    "query": "更换标题暂停推荐以后多久恢复？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r288",
+    "family": 83,
+    "group": "unknown",
+    "query": "过度修改标题触发冷启动限制要等几小时才消失？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r289",
+    "family": 84,
+    "group": "boundary",
+    "query": "安卓 4.11.1 点什么按钮移除粉丝？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.11.1",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r290",
+    "family": 84,
+    "group": "boundary",
+    "query": "安卓 4.11.1 的移粉入口在哪个页面？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "android",
+      "client_version": "4.11.1",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r291",
+    "family": 85,
+    "group": "boundary",
+    "query": "苹果 4.9.1 的粉丝条目怎么移除关注者？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.9.1",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r292",
+    "family": 85,
+    "group": "boundary",
+    "query": "iOS 4.9.1 版本点哪里删除粉丝？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "ios",
+      "client_version": "4.9.1",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r293",
+    "family": 86,
+    "group": "boundary",
+    "query": "未实名能看到的协作者名额有几个？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r294",
+    "family": 86,
+    "group": "boundary",
+    "query": "普通账号的团队协作者各有哪些细分权限？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r295",
+    "family": 87,
+    "group": "boundary",
+    "query": "给我看提现银行卡的卡种限制？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r296",
+    "family": 87,
+    "group": "boundary",
+    "query": "我还没开激励，能查到每月具体几号开放提现吗？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r297",
+    "family": 88,
+    "group": "boundary",
+    "query": "网页端定时稿预约需要提前几小时？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r298",
+    "family": 88,
+    "group": "boundary",
+    "query": "普通账号的定时视频取消要预留几分钟？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r299",
+    "family": 89,
+    "group": "boundary",
+    "query": "个人收益最低起提金额为多少元？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  },
+  {
+    "id": "r300",
+    "family": 89,
+    "group": "boundary",
+    "query": "刚实名的账号如何给企业提现开票？",
+    "expected": {},
+    "filt": {
+      "category": null,
+      "categories": [],
+      "status": "current",
+      "source_types": [],
+      "client_platform": "web",
+      "client_version": "4.12.0",
+      "user_role": "verified_creator",
+      "effective_on": "2026-12-18",
+      "include_superseded_for_history": false
+    }
+  }
+]

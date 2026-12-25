@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>CreatorOps-Bench · 会话评估</title>
+<style>
+:root{--ink:#132c3e;--teal:#00725e;--muted:#556d7e;--line:#dbe4e9;--red:#ac4524;--paper:#fff}
+*{box-sizing:border-box}body{background:#f4f7f8;color:var(--ink);margin:0;font:15px/1.65 'Segoe UI','Microsoft YaHei',sans-serif}main{max-width:1440px;margin:auto;padding:24px 4vw}button,select,input{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#edf7f5;border-color:var(--teal)}:focus-visible{outline:3px solid #309ead}input{cursor:text;min-width:130px;flex:1}.hero{background:var(--ink);color:#fff;padding:26px 30px;border-radius:16px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px}.hero>div:first-child{flex:1;min-width:250px}.hero small{color:#a8d9d3;letter-spacing:.08em}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.02em}h2{font-size:19px}h3{font-size:15px;margin-top:15px}.hero strong{font-size:29px;display:block;font-variant-numeric:tabular-nums}.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px;margin:18px 0}.groups button{text-align:left}.groups b{display:block;font-size:18px}.bar{display:block;background:#e7edef;height:5px;margin:5px 0;border-radius:8px}.bar i{display:block;background:var(--teal);height:100%;border-radius:8px}.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}.muted,#count{color:var(--muted);font-size:13px}.split{display:grid;grid-template-columns:minmax(300px,35%) minmax(0,1fr);gap:16px}.panel{background:white;border:1px solid var(--line);border-radius:12px;height:clamp(500px,66vh,1050px);overflow:auto}#list{padding:6px}#list button{border-radius:8px;display:block;width:100%;border:1px solid transparent;text-align:left;margin-bottom:4px;padding:12px}#list button[aria-pressed=true]{border-color:var(--teal)}.preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;margin-top:4px}.ok,.bad{display:inline-block;background:#e2f4ec;color:var(--teal);border-radius:5px;padding:2px 7px;margin:0 6px 4px 0;font-size:13px}.bad{background:#fff0e8;color:var(--red)}.right{float:right}article{padding:19px 24px;overflow-wrap:anywhere}article h2{margin-bottom:3px}article section{border-top:1px solid var(--line);padding:15px 0;margin-top:12px}section>p{font-weight:600;font-size:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;font:14px/1.7 'Consolas','Microsoft YaHei',monospace;background:#f5f8fa;padding:12px;border-radius:8px;max-height:335px;overflow-y:auto}summary{cursor:pointer;color:#085e72;font-weight:600}details{padding:8px 0}footer{margin:14px 0 0;color:var(--muted);font-size:13px}@media(max-width:830px){.split{display:block}.panel{height:auto}#list{max-height:270px;margin-bottom:12px}.hero{gap:10px 18px;padding:18px}.hero strong{font-size:22px}article{padding:14px}.groups{grid-template-columns:repeat(3,1fr)}.filters input{width:100%;flex:auto}}
+
+#probe{background:white;border:1px solid var(--line);border-radius:12px;padding:13px 18px;margin:15px 0 8px}#probe strong{color:var(--teal)}#probe p{font-size:14px;margin-top:3px}.toggle{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}.toggle button{padding:5px 12px;font-size:14px}.toggle button[aria-pressed=true]{color:var(--teal);font-weight:600}.route{margin:7px 0 0;color:var(--teal);font-size:14px}#list small{color:var(--muted);display:block;margin-top:5px}article .muted{font-weight:400} @media(max-width:560px){.hero>div:first-child{min-width:100%}main{padding:12px}.groups button{padding:6px 9px}#probe{padding:12px}}
+</style></head>
+<body><main>
+<header class="hero"><div><small>CREATOROPS / BENCH</small><h1>会话评估</h1><small id="version"></small></div></header>
+<nav class="groups" aria-label="按业务筛选"></nav>
+<section id="probe" hidden></section>
+<div class="filters"><input type="search" id="query" placeholder="搜索题号、账号、问题或拦截规则" aria-label="搜索题目"><select id="status" aria-label="按结果筛选"><option value="all">全部结果</option><option value="fail">未通过</option><option value="fallback">触发兜底</option><option value="pass">通过</option><option value="plan">有自主分析计划</option><option value="recovered">核验后补救</option><option value="repeat">重复运行</option></select><button id="reset">重置</button><span id="count" role="status"></span></div>
+<div class="split"><div id="list" class="panel" aria-label="题目列表"></div><article class="panel" aria-live="polite"></article></div>
+<footer>展示完整配置下的首次任务。多轮要求每轮通过。点击业务卡片筛选，点击题目核对交付文本与评分项。顶部数据为整批汇总。规则检查无法覆盖所有语义错误。</footer>
+</main>
+<script type="application/json" id="dataset">__BENCHMARK__</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),d=JSON.parse($('#dataset').textContent);
+const add=(parent,tag,txt='',cls='')=>{let node=document.createElement(tag);node.textContent=txt;node.className=cls;parent.append(node);return node};
+const fmt=r=>r.n?r.success+' / '+r.n:'未测';
+if(d.rephrased)$('h1').textContent='同题改写实验';
+$('#version').textContent=d.model+' · '+(d.mode==='exact'?'本地混合检索':'BM25')+' · '+d.service.slice(0,10)+(d.complete?'':' · 运行未完成');
+for(const [label,value] of [['首次通过',fmt(d.primary.pass_at_1)],['三次全过',fmt(d.stable['pass^3'])],['会话 P95',d.primary.timing.session.n?(d.primary.timing.session.p95_ms/1000).toFixed(1)+' s':'—'],['兜底会话',d.primary.fallback_sessions]]){const box=add($('.hero'),'div');add(box,'small',label);add(box,'strong',value)}
+const checks={delivery:'有效交付',stream:'流式一致',identity:'账号与日期',facts:'必答要点',no_forbidden_claim:'无禁止断言',required_docs:'指定文档',authorized:'访问范围',rule_scope:'目标规则',sql_criteria:'逐条件验算',actual:'当前值',gap:'缺口',expiry:'即将滚出',eligibility_decision:'资格结论',query_scope:'查询范围',binding:'引用绑定',sql_evidence:'SQL 复算',relative_change:'带方向的变化率',within:'组内效应',mix:'结构效应',stored_scope:'多轮状态',exact_total:'精确总数',correct_field:'答复对象'};
+if(d.wording_pairs){
+ const panel=$('#probe'); panel.hidden=false;
+ add(panel,'strong','同一问题换个问法，工具选择和交付结果会变吗？');
+ for(const [k,p] of Object.entries(d.wording_pairs)){
+  const pair=m=>m.original+' → '+m.rewritten;
+  add(panel,'p',d.groups[k]+' · '+p.n+' 对　生成计划 '+pair(p.planned)+'　通过 '+pair(p.passed)+'　其中 '+p.passed.only_original.length+' 题仅原题通过，'+p.passed.only_rewritten.length+' 题仅改写通过');
+ }
+ add(panel,'p','箭头从原题指向改写题。顶部成绩与业务筛选只统计原题，在详情中可以切换两种问法。','muted');
+ for(const [key,label] of [['paired','同题改写'],['route_change','改写后计划有无变化'],['flipped','改写后正误变化']]){add($('#status'),'option',label).value=key}
+}
+let group='',chosen='';
+function details(parent,title,value,open=false){const block=add(parent,'details');block.open=open;add(block,'summary',title);add(block,'pre',typeof value==='string'?value:JSON.stringify(value,null,2))}
+function show(row,alt=false){const x=alt?row.rewrite:row;const a=$('article');a.replaceChildren();a.scrollTop=0;chosen=x?x.id:'';for(const n of $('#list').children)n.setAttribute('aria-pressed',String(n.dataset.id===chosen));if(!x){add(a,'p','没有符合筛选条件的记录。');return}
+add(a,'h2',x.id+'　'+d.groups[x.id[0]]+'　'+x.creator);
+if(row.rewrite){
+ const nav=add(a,'div','','toggle');
+ for(const [r,flag] of [[row,false],[row.rewrite,true]]){
+   const btn=add(nav,'button',(flag?'改写':'原题')+' · '+(r.passed?'通过':'未通过'));
+   btn.setAttribute('aria-pressed',String(alt===flag));btn.onclick=()=>show(row,flag);
+ }
+}
+if('AD'.includes(x.id[0]))add(a,'p',x.planned?(x.replanned?'自主分析 · 已追加规划':'自主分析 · 仅首轮计划'):'未生成自主分析计划','route');
+if(x.recovered)add(a,'p','规则摘要经核验后交付','route');
+add(a,'p',(x.ms/1000).toFixed(1)+' 秒　'+x.tokens.toLocaleString()+' tokens　'+x.repeats.map(([n,p])=>'第 '+n+' 次'+(p?'通过':'未通过')).join(' · '),'muted');
+x.turns.forEach((t,i)=>{const s=add(a,'section');add(s,'p',(x.turns.length>1?'第 '+(i+1)+' 轮　':'')+t.question);add(s,'h3','评分项');for(const [k,v] of Object.entries(t.checks))add(s,'span',(v?'✓ ':'× ')+(checks[k]||k),v?'ok':'bad');if(t.blocks.length)add(s,'p',t.blocks.join(' → '),'muted');add(s,'h3','用户收到的答复');add(s,'pre',t.answer);details(s,'参考值与必答要点',t.ref,!x.passed);if(t.docs.length)add(s,'p','引用文档　'+t.docs.join(' · '),'muted');if(t.scope!==undefined&&t.scope!==null)add(s,'p','保存的排除项　'+(t.scope.join('、')||'无'),'muted');if(t.data.length)details(s,'数据证据与范围',t.data);details(s,'工具轨迹（× 表示调用失败或被拦）',t.tools.join(' → '))})}
+function filter(){const search=$('#query').value.trim().toLowerCase(),status=$('#status').value;const filtered=d.items.filter(x=>x.id.startsWith(group)&&({all:true,pass:x.passed,fail:!x.passed,fallback:x.fallback,plan:x.planned,recovered:x.recovered,paired:!!x.rewrite,flipped:x.rewrite&&x.passed!==x.rewrite.passed,route_change:x.rewrite&&x.planned!==x.rewrite.planned,repeat:x.repeats.length>1})[status]&&[x.id,x.creator,x.rewrite?.turns[0]?.question,...x.turns.flatMap(t=>[t.question,...t.blocks])].join(' ').toLowerCase().includes(search));const list=$('#list');list.replaceChildren();list.scrollTop=0;$('#count').textContent=filtered.length+' 道题';for(const n of $('.groups').children)n.setAttribute('aria-pressed',String(group===n.dataset.key));for(const x of filtered){const btn=add(list,'button');btn.dataset.id=x.id;add(btn,'span',x.error?'异常':x.recovered&&x.passed?'补救通过':x.passed?'通过':x.fallback?'兜底':'未通过',x.passed?'ok':'bad');add(btn,'b',x.id);add(btn,'span',x.creator,'muted right');add(btn,'span',x.turns[0].question,'preview');if(x.rewrite)add(btn,'small','改写后'+(x.rewrite.passed?'通过':'未通过')+(x.rewrite.planned!==x.planned?' · 工具选择有变化':''));btn.onclick=()=>show(x)}show(filtered[0])}
+for(const [k,label] of Object.entries(d.groups)){const items=d.items.filter(x=>x.id[0]===k);const passed=items.filter(x=>x.passed).length;const btn=add($('.groups'),'button',label);btn.dataset.key=k;add(btn,'b',passed+' / '+items.length);add(add(btn,'span','','bar'),'i').style.width=(100*passed/(items.length||1))+'%';btn.onclick=()=>{group=group===k?'':k;filter()}}
+$('#query').oninput=filter;$('#status').onchange=filter;$('#reset').onclick=()=>{group='';$('#query').value='';$('#status').value='all';filter()};filter();
+</script></body></html>

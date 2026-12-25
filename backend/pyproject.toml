@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "creator-ops"
+version = "0.1.0"
+description = "CreatorOps Agentic RAG platform built on LangGraph, Milvus, and local Qwen3 models"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "httpx>=0.28.0",
+    "langgraph>=1.0.0",
+    "langchain-core>=1.0.0",
+    "pymilvus>=2.5.0",
+    "transformers>=4.51.0",
+    "safetensors>=0.4.5",
+    "huggingface-hub>=0.29.0",
+    "numpy>=2.0.0",
+    "pandas>=2.0.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.9.0",
+    "pyright>=1.1.390",
+]
+
+[project.scripts]
+creator-ops-api = "creator_ops.api.main:run"
+creator-ops-doctor = "creator_ops.doctor:main"
+creator-ops-seed-platform = "creator_ops.platform.seed:main"
+creator-ops-seed-platform-kb = "creator_ops.platform_kb.seed:main"
+creator-ops-kuairec-download = "creator_ops.data_sources.kuairec_download:main"
+creator-ops-kuairec-etl = "creator_ops.data_sources.kuairec_etl:main"
+creator-ops-kuairec-index-videos = "creator_ops.video_index.indexer:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/creator_ops"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "evals"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["creator_ops", "evals", "tests"]
+
+[tool.pyright]
+pythonVersion = "3.12"
+venvPath = ".."
+venv = ".venv"
+typeCheckingMode = "standard"
+include = ["src", "tests", "evals"]
+exclude = ["evals/results", "**/__pycache__"]
+extraPaths = ["src", "."]

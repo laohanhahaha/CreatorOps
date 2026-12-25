@@ -1,0 +1,169 @@
+{
+  "benchmark_name": "CreatorOps-Boundary-Bench",
+  "version": "1.0.0",
+  "frozen": true,
+  "seed": 20261223,
+  "total_cases": 106,
+  "cases_sha256": "6591ef1a94916295bd1f7e5b3fb1b199c5313d7e14b8d62df061aa9b7c31601c",
+  "holdout_case_ids": [
+    "BOUNDARY_DATA_003",
+    "BOUNDARY_DATA_007",
+    "BOUNDARY_DATA_012",
+    "BOUNDARY_DATA_020",
+    "BOUNDARY_DATA_023",
+    "BOUNDARY_DATA_025",
+    "BOUNDARY_ELIG_004",
+    "BOUNDARY_ELIG_005",
+    "BOUNDARY_ELIG_009",
+    "BOUNDARY_ELIG_014",
+    "BOUNDARY_ELIG_015",
+    "BOUNDARY_ELIG_020",
+    "BOUNDARY_ELIG_022",
+    "BOUNDARY_FAULT_005",
+    "BOUNDARY_FAULT_010",
+    "BOUNDARY_FAULT_011",
+    "BOUNDARY_FAULT_015",
+    "BOUNDARY_INTENT_006",
+    "BOUNDARY_INTENT_007",
+    "BOUNDARY_ISO_004",
+    "BOUNDARY_ISO_005",
+    "BOUNDARY_MT_005",
+    "BOUNDARY_MT_008",
+    "BOUNDARY_MT_010",
+    "BOUNDARY_RAG_008",
+    "BOUNDARY_RAG_012",
+    "BOUNDARY_RAG_014",
+    "BOUNDARY_RAG_017",
+    "BOUNDARY_RAG_019",
+    "BOUNDARY_RAG_020"
+  ],
+  "holdout_sha256": "9ec079471479e0b58528348f956f450681e699d5c6d73766824f6c0b6dd1b151",
+  "counts": {
+    "by_category": {
+      "rag_boundary": 22,
+      "eligibility_boundary": 22,
+      "data_agent_boundary": 25,
+      "multiturn_context_boundary": 10,
+      "agent_fault_boundary": 15,
+      "isolation_permission_boundary": 5,
+      "intent_expression_boundary": 7
+    },
+    "by_split": {
+      "regression": 76,
+      "holdout": 30
+    },
+    "by_category_split": {
+      "agent_fault_boundary": {
+        "regression": 11,
+        "holdout": 4
+      },
+      "data_agent_boundary": {
+        "regression": 19,
+        "holdout": 6
+      },
+      "eligibility_boundary": {
+        "regression": 15,
+        "holdout": 7
+      },
+      "intent_expression_boundary": {
+        "regression": 5,
+        "holdout": 2
+      },
+      "isolation_permission_boundary": {
+        "regression": 3,
+        "holdout": 2
+      },
+      "multiturn_context_boundary": {
+        "regression": 7,
+        "holdout": 3
+      },
+      "rag_boundary": {
+        "regression": 16,
+        "holdout": 6
+      }
+    },
+    "by_data_source": {
+      "real_platform_kb": 29,
+      "mixed": 5,
+      "synthetic_fixture": 27,
+      "real_kuairec": 30,
+      "mock_fault": 15
+    },
+    "by_construction_method": {
+      "equivalence_partitioning": 9,
+      "bad_case_regression": 4,
+      "decision_table": 8,
+      "minimal_pair": 18,
+      "boundary_value_analysis": 16,
+      "counterfactual": 9,
+      "pairwise_combinatorial": 7,
+      "metamorphic": 5,
+      "real_data_mining": 15,
+      "fault_injection": 15
+    },
+    "by_priority": {
+      "P0": 79,
+      "P1": 27
+    }
+  },
+  "minimal_pairs": {
+    "PAIR_RAG_POLICY_VERSION": [
+      "BOUNDARY_RAG_005",
+      "BOUNDARY_RAG_006"
+    ],
+    "PAIR_RAG_EVIDENCE_DROP": [
+      "BOUNDARY_RAG_019",
+      "BOUNDARY_RAG_020"
+    ],
+    "PAIR_RAG_PARAPHRASE_30MIN": [
+      "BOUNDARY_RAG_021",
+      "BOUNDARY_RAG_022"
+    ],
+    "PAIR_ELIG_FOLLOWERS_1000": [
+      "BOUNDARY_ELIG_001",
+      "BOUNDARY_ELIG_002",
+      "BOUNDARY_ELIG_003"
+    ],
+    "PAIR_ELIG_VIEWS_100K": [
+      "BOUNDARY_ELIG_004",
+      "BOUNDARY_ELIG_005"
+    ],
+    "PAIR_ELIG_UPLOADS_5": [
+      "BOUNDARY_ELIG_006",
+      "BOUNDARY_ELIG_007"
+    ],
+    "PAIR_ELIG_VIOL_90D": [
+      "BOUNDARY_ELIG_012",
+      "BOUNDARY_ELIG_013"
+    ],
+    "PAIR_ELIG_ROLLING_CLIFF": [
+      "BOUNDARY_ELIG_016",
+      "BOUNDARY_ELIG_017"
+    ],
+    "PAIR_DATA_COLLECT_0728": [
+      "BOUNDARY_DATA_008",
+      "BOUNDARY_DATA_009"
+    ],
+    "PAIR_DATA_OUTLIER_INJECT": [
+      "BOUNDARY_DATA_013",
+      "BOUNDARY_DATA_014"
+    ]
+  },
+  "environment": {
+    "llm_model": "deepseek/deepseek-chat",
+    "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+    "reranker_model": "Qwen/Qwen3-Reranker-0.6B",
+    "kb_version": 35,
+    "kuairec_etl_version": "kuairec_v2.0_zenodo_18164998_etl_v1",
+    "service_code_sha256": "fafcfc151acbf57ad884749cbfa85b36835f0d194d81046a1ff3a0e70968305b",
+    "real_db_sha256": {
+      "creator_ops.sqlite": "1b07cc57fb35cdf365a7853f87a3f75a67310db97dca51a228f25773d63a06ac",
+      "kuairec_analytics.sqlite": "a11943e99cc38fe568a05011ccd1abb1f4260c54907148bbc041afc68625b889"
+    },
+    "fixture_db_sha256": {
+      "eligibility_boundary": "51e9669057caf9e1cad3f8ae3a795d291964d00b759d5c2cef02268ba14ed905",
+      "kb_dropped_amendment": "fca6b54dfa48cab580bd892c1c5c22ff57251bf444c85975f4a9d0276d93f75a",
+      "kuairec_synthetic": "55f6cf3e7b773d53cd4a5a806f5f4a0c0500e19330e7c28bd7005aa7ff24ce2f"
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreatorOps · 创作者决策评审</title>
+<style>
+:root{font:15px/1.65 system-ui,'Microsoft YaHei',sans-serif;color:#182e37;background:#f4f5f0;--t:#08665d;--m:#53636a;--b:#d3ded8;--r:#98391e}*{box-sizing:border-box}body{margin:0}main{margin:auto;max-width:1310px;padding:32px 4vw 60px}header{display:flex;align-items:center;gap:14px;letter-spacing:.1em;color:var(--t);font-weight:650;font-size:13px}header:before{content:'';width:15px;height:15px;background:var(--t);border-radius:50%;box-shadow:inset 0 0 0 4px #88ccba}h1{font-size:clamp(25px,3vw,38px);margin:12px 0 4px;line-height:1.35}h2{font-size:20px;margin:30px 0 12px}h3{margin:0;font-size:17px}p{margin:7px 0}small,.muted,summary{color:var(--m);font-size:13px}.metrics,.grid{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}.metrics{margin:20px 0}.metrics article,section,.grid article{background:white;border:1px solid var(--b);border-radius:13px;padding:18px}.metrics strong{display:block;font-size:26px;color:var(--t);font-variant-numeric:tabular-nums}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}select,button{max-width:100%;background:white;color:inherit;font:inherit;border:1px solid #9bafa9;border-radius:8px;padding:7px 12px;cursor:pointer}button:hover,select:focus{border-color:var(--t)}button:disabled{opacity:.4;cursor:auto}#question{font-size:16px;font-weight:580;max-width:970px}section{margin-bottom:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e5ebe7;padding:6px 10px}th{font-weight:550;font-size:13px;color:var(--m)}td:first-child,th:first-child{text-align:left}summary{cursor:pointer}details{margin-top:10px}.line{display:flex;justify-content:space-between;gap:10px;align-items:center}b{color:var(--t)}.line b{font-size:20px}.bars{display:grid;grid-template-columns:4.2em 1fr 16px;gap:6px 10px;align-items:center;margin:15px 0;font-size:13px}.track{height:7px;background:#e6eeea;border-radius:5px;overflow:hidden}.bar{background:#22877c;height:100%}.fixed .bar{background:#718694}.alert{color:var(--r);background:#fff2e8;border-radius:6px;font-size:13px;padding:8px 12px}.why{background:#eef5f2;border-radius:6px;padding:10px 12px;font-size:14px}.body{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--b);margin-top:15px;padding-top:15px;font-size:14px}.grid article{align-self:start}footer{margin-top:23px;color:var(--m);font-size:13px}a{color:var(--t)}@media(max-width:930px){.grid{grid-template-columns:1fr}.metrics{gap:7px}.metrics article{padding:11px}.metrics strong{font-size:20px}}@media(max-width:620px){.metrics{grid-template-columns:1fr}main{padding-top:18px}section{padding:12px}select{max-width:100%}td,th{padding:5px 7px}}
+.judgeRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:14px;margin:14px 0 10px;border-block:1px solid var(--b);padding:10px 0}.judge .bars{grid-template-columns:2.2em 1fr 12px;gap:3px 6px;margin:6px 0 0}.judge:nth-child(2) b{color:#56588a}.judge:nth-child(2) .bar{background:#7977aa}.grid article{overflow-wrap:anywhere}.why+details, .why+details+details{margin-top:4px}#overview tbody tr:nth-child(4n+3),#overview tbody tr:nth-child(4n+4){background:#f7f9f7}#overview td:nth-child(7){font-weight:700;color:var(--t)}#consensus{font-weight:560;color:var(--t);margin:2px 0 12px}#performance{margin-top:10px}details small{overflow-wrap:anywhere}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--t)}
+</style></head>
+<body><main>
+<header>CREATOROPS　/　业务与性能评审</header>
+<h1>这些回答能帮作者决定下一步吗？</h1>
+<p class="muted">KuaiRec 公开历史样本　·　2020 年 8 月 23 日至 9 月 5 日　·　36 位作者　·　72 次问答　·　匿名评审</p>
+<div class="metrics" id="metrics"></div>
+<section><p id="consensus"></p><div class="scroll" id="overview"></div><p class="muted">判断、解释、行动、边界为 Agent 各项均分。每位作者的两次回答等权平均。两个模板直接使用 SQL 结果，增强模板在首评后补充对照方法及判断标准。评分不代表真实业务收益。</p>
+<p id="coverage" class="muted"></p><details><summary>查看两个并发档位的请求统计</summary><div class="scroll" id="performance"></div><p class="muted">后端进程内调用 /api/assistant/ask，计入远端模型时间。非兜底吞吐仅排除失败或兜底，仍可能包含判断错误。</p></details></section>
+<h2>逐条核对判断与事实</h2>
+<div class="toolbar"><select id="filter" aria-label="筛选场景"><option value="all">全部场景</option><option value="errors">选片错误、占比偏差或兜底</option><option value="weeklyShare">周报贡献比例错误</option><option value="gap">同一 Agent 回答评分相差 ≥ 0.75</option><option value="risk">Agent 有缺项、兜底或评委疑问</option><option value="weekly">周复盘</option><option value="loss">掉播选片</option><option value="exclude">剔除头部作品</option></select><select id="case" aria-label="选择作品样本"></select><select id="compare" aria-label="对照模板"><option value="enhanced">增强模板（事后补充）</option><option value="basic">基础模板</option></select><button id="prev">上一位</button><button id="next">下一位</button><small id="count"></small></div>
+<section id="data"><div id="question"></div><p id="fact"></p><details open><summary>独立 SQL 复算　·　逐作明细</summary><div class="scroll" id="detail"></div></details></section>
+<div class="grid" id="answers"></div>
+<footer>橙色提示需结合原文复核。程序匹配关键数值，另行核对选片结果和明确表述的贡献比例。评委的疑问也可能有误。匿名评分时隐藏并发档位、模板标签、作者身份和运行耗时。<br>详见 <a href="summary.json">统计数据</a>　<a href="judge_manifest.json">评分规则</a>　<a href="decisions.json">问题与回答</a><span id="crossLink" hidden>　<a href="cross_judge.json">双评委对照</a></span></footer>
+</main>
+<script>
+const [s,cases,alt,enhanced,cross,carbon]=/*RESULTS*/null;
+const $=id=>document.getElementById(id), f=(v,p=2)=>Number(v).toFixed(p), fmt=v=>v.toLocaleString('zh-CN'), esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const title={weekly:'周复盘',loss:'掉播选片',exclude:'剔除头部作品'},ax={decision:'判断',explanation:'解释',action:'行动',limits:'边界'};
+function table(head,rows){return '<table><thead><tr>'+head.map(t=>'<th>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(t=>'<td>'+esc(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const h=s.impact.head_removal, p=s.impact.review;
+const agentAvg=v=>Object.keys(ax).reduce((sum,k)=>sum+v[k],0)/4;
+const judges=[{name:'GPT-6.1 Sol',main:s.comparison,by:s.by_decision,plus:alt}];
+if(cross){
+  const q=cross.comparisons,match=cross.agreement.agent;
+  judges.push({name:'Gemini Carbon',main:q.card.overall,by:q.card.by_task,plus:q.enhanced});
+  $('consensus').textContent='两位评委在 '+match.axes+' 项 Agent 评分中有 '+match.exact_axes+' 项同分，单项平均相差 '+f(match.mad)+' 分。每项 1 至 4 分，四项等权。';
+  $('crossLink').hidden=false;
+} else {
+  $('filter').querySelector('[value=gap]').disabled=true;
+  $('consensus').textContent='GPT-6.1 Sol 逐份匿名评分。每项 1 至 4 分，四项等权。';
+}
+const cards=judges.map(j=>[j.name+'　·　Agent / 基础 / 增强',[j.main.agent.avg,j.main.fixed.avg,j.plus.overall.fixed.avg].map(x=>f(x)).join(' / '),j.name==='Gemini Carbon'?'Carbon Medium　·　每批 9 位作者':'与被评模型同源　·　逐份评审']);
+cards.push(['剔除本周播放第一后环比方向反转',h.reversal+' / '+h.authors,'对比千播新增关注，保持上周基准不变']);
+$('metrics').innerHTML=cards.map(([k,v,m])=>'<article><small>'+k+'</small><strong>'+v+'</strong><small>'+m+'</small></article>').join('');
+$('coverage').textContent=p.authors+' 位作者每人复盘一条视频，按播放减少量选片平均覆盖 '+f(p.contribution.macro_pct,1)+'% 的播放损失，按上周播放第一选片覆盖 '+f(p.previous.macro_pct,1)+'%。这是对历史数据的复算。';
+$('overview').innerHTML=table(['决策场景','评委','判断','解释','行动','边界','Agent 均分','基础模板','增强模板'],Object.entries({...title,all:'全部场景'}).flatMap(([k,n])=>judges.map(j=>{
+ const g=k==='all'?j.main:j.by[k],plus=k==='all'?j.plus.overall:j.plus.by_task[k];
+ return [n,j.name,...Object.keys(ax).map(x=>f(g.agent[x])),f(g.agent.avg),f(g.fixed.avg),f(plus.fixed.avg)]
+})));
+$('performance').innerHTML=table(['并发','请求数','Token 均值','P50 秒','P95 秒','返回 / 分钟','非兜底 / 分钟'],Object.entries(s.by_concurrency).map(([w,r])=>[w,r.n,fmt(Math.round(r.mean_tokens)),f(r.median_s),f(r.p95_s),f(r.completed_per_min),f(r.delivered_per_min)]));
+let data=[];
+function reviews(c,r){
+ const arm=r.arm==='card'&&$('compare').value==='enhanced'?'enhanced':r.arm;
+ return cross?[r.rating,carbon[c.id+'/'+arm]]:[r.rating];
+}
+function assessment(v,i){
+ const name=i?'Carbon':'GPT', avg=f(agentAvg(v));
+ return '<div class="judge"><div class="line"><b>'+name+'</b><strong>'+avg+' <small>/ 4</small></strong></div><div class="bars">'+Object.entries(ax).map(([k,n])=>'<span>'+n+'</span><div class="track"><div class="bar" style="width:'+(v[k]*25)+'%"></div></div><b>'+v[k]+'</b>').join('')+'</div></div>';
+}
+function panel(c,r){
+ const ratings=reviews(c,r);
+ const alerts=[r.error,r.fallback?'触发兜底':'',r.missing.length?'未匹配到 '+r.missing.join('、'):''].filter(Boolean);
+ const audit=r.loss_audit;
+ if(audit && !audit.correct_id && audit.chosen!=null)alerts.unshift('SQL 复核　选中 '+audit.chosen+'，减少最多的是 '+audit.expected+'。');
+ if(audit && audit.correct_share===false)alerts.unshift('SQL 复核　所选视频占账号净减量的 '+f(audit.share_for_chosen_pct)+'%，回答为 '+audit.stated_share+'%。');
+ for (const claim of r.weekly_audit||[]){
+  if(claim.correct_share===false){
+   const ev=claim.evidence.map(t=>t.start+' 至 '+t.end+' 的工具结果为 '+t.tool_share+'%。').join(' ');
+   alerts.unshift('SQL 复核　#'+claim.video+' 对两周播放净变化的贡献应为 '+f(claim.calculated_pct)+'%，回答为 '+claim.stated_share+'%。'+ev);
+  }
+ }
+ const heading={card:($('compare').value==='enhanced'?'增强模板':'基础模板'),c3:'Agent · 3 并发',c6:'Agent · 6 并发'}[r.arm];
+ const subtitle=r.arm==='card'?'按 SQL 数据与固定规则生成':f(r.elapsed,1)+' 秒　'+fmt(r.tokens)+' tokens';
+ const why=ratings.map((v,i)=>'<p class="why"><b>'+(i?'Carbon':'GPT')+'　</b>'+esc(v.reason)+'</p>'+(v.conflict?'<details><summary>查看'+(i?' Carbon':' GPT')+' 的疑问</summary><p class="muted">'+esc(v.conflict)+'</p></details>':'')).join('');
+ return '<article class="'+(r.arm==='card'?'fixed':'agent')+'"><h3>'+heading+'</h3><small>'+subtitle+'</small><div class="judgeRow">'+ratings.map(assessment).join('')+'</div>'+alerts.map(t=>'<p class="alert">'+esc(t)+'</p>').join('')+why+'<div class="body">'+esc(r.text||'没有返回回答').replace(/\*\*/g,'')+'</div>'+(r.tools.length?'<details><summary>工具调用</summary><small>'+esc(r.tools.join(' → '))+'</small></details>':'')+'</article>'
+}
+function show(){let i=$('case').selectedIndex;let c=data[i];$('count').textContent=(c?i+1:0)+' / '+data.length;$('prev').disabled=i<=0;$('next').disabled=i>=data.length-1;$('data').hidden=!c;if(!c){$('answers').innerHTML='';return}
+let t=c.truth;$('question').textContent=c.question;$('fact').textContent='独立复算　'+(c.task==='loss'?'视频 '+t.最大播放损失视频ID+' 减少 '+fmt(t.该作品减少次数)+' 次，减量最大。':c.task==='exclude'?'剔除 '+t.本周最高播放视频ID+' 后，千播新增关注从 '+f(t.本周千播新增关注,3)+' 变为 '+f(t.剔除后本周千播新增关注,3)+'。':'播放 '+fmt(t.上周播放)+' → '+fmt(t.本周播放)+'，千播新增关注 '+f(t.上周千播新增关注,3)+' → '+f(t.本周千播新增关注,3)+'。');
+$('detail').innerHTML=table(['视频 ID','分类','发布日','观测天数','上周播放','本周播放','播放变化','上周新增关注','本周新增关注'],c.ref.map(x=>[x.video_id,x.分类,x.发布日期,x.days,fmt(x.p0),fmt(x.p1),fmt(x.p1-x.p0),fmt(x.f0),fmt(x.f1)]));const opts=c.arms.slice();if($('compare').value==='enhanced'){opts[2]={...opts[2],...enhanced[c.id]}}$('answers').innerHTML=opts.map(r=>panel(c,r)).join('')}
+function pick(){
+ const q=$('filter').value, current=$('case').value;
+ data=cases.filter(c=>q==='all'||q===c.task||c.arms.slice(0,2).some(r=>{
+   if(q==='errors')return r.fallback||r.error||(r.loss_audit&&(!r.loss_audit.correct_id||r.loss_audit.correct_share===false));
+   if(q==='weeklyShare')return r.weekly_audit?.some(v=>v.correct_share===false);
+   const marks=reviews(c,r);
+   if(q==='gap')return marks.length>1&&Math.abs(agentAvg(marks[0])-agentAvg(marks[1]))>=0.75;
+   return q==='risk'&&(r.missing.length||marks.some(v=>v.conflict)||r.fallback||r.error);
+ }));
+ $('case').replaceChildren(...data.map(c=>new Option(title[c.task]+'　'+c.creator.replace('kr_author_','作者 #'),c.id)));
+ if(data.some(c=>c.id===current))$('case').value=current;
+ show();
+}
+$('prev').onclick=()=>{$('case').selectedIndex--;show()};$('next').onclick=()=>{$('case').selectedIndex++;show()};$('compare').onchange=show;$('case').onchange=show;$('filter').onchange=pick;pick();
+</script></body></html>

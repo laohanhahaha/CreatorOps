@@ -1,0 +1,34 @@
+{
+  "device": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "embedding": "cuda",
+  "reranker": "cuda",
+  "milvus": "2.5.14",
+  "models": [
+    "Qwen/Qwen3-Embedding-0.6B",
+    "Qwen/Qwen3-Reranker-0.6B"
+  ],
+  "children": 51,
+  "children_sha256": "82dde5705bc5f80789780f8642ed6bf4770f8d82b44896d07f1632f3f2c9d3bb",
+  "cases": "cb487f52e9911cfbf731491b9ce4407a3bef8d6204c5b48d11cf3863995f6d6e",
+  "config": {
+    "enable_dense": true,
+    "enable_sparse": true,
+    "enable_rerank": true,
+    "enable_governance": true,
+    "dense_top_k": 50,
+    "sparse_top_k": 50,
+    "rrf_k": 60,
+    "rrf_top_k": 30,
+    "dense_weight": 1.0,
+    "sparse_weight": 1.0,
+    "rerank_top_k": 8,
+    "final_top_k": 5,
+    "min_rerank_score": 0.05,
+    "sufficient_score_threshold": 0.2,
+    "authority_boost_alpha": 0.15,
+    "max_context_chars": 6000,
+    "milvus_consistency_level": null,
+    "use_cache": false
+  },
+  "order_seed": 1312
+}

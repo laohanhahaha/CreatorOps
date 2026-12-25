@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CreatorOps · 统一评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#172e43;font:15px/1.65 system-ui,'Microsoft Yahei',sans-serif}main{max-width:1170px;margin:auto;padding:38px 24px 80px}h1{font-size:31px;letter-spacing:-.7px;margin:4px 0 16px}h2{margin:32px 0 8px;font-size:20px}small,.muted{color:#50647a}small{font-size:13px}p{margin:8px 0}header{border-top:4px solid #146861;padding-top:16px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}.card,.panel,details{background:white;border:1px solid #dce3eb;border-radius:11px}.card{padding:16px 18px}.card b{display:block;font-size:27px;letter-spacing:-.7px;font-variant-numeric:tabular-nums}.panel{overflow:auto;margin:12px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 15px;border-bottom:1px solid #e5eaf0}th:first-child,td:first-child{text-align:left}th{background:#eaf0f5;color:#324e68;font-size:13px}tr:last-child td{border:none}tr:hover{background:#f3faf9}.hot{background:#e4f4f1}summary{cursor:pointer;padding:13px 16px;display:flex;gap:13px;align-items:center}summary span:nth-child(3){flex:1}details{margin:7px 0}article{padding:0 18px 14px;border-top:1px solid #e5eaf0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.72 inherit;font-family:inherit;background:#f6f8fa;padding:14px;border-radius:6px}select,input,button{font:inherit;border:1px solid #b7c6d4;padding:7px 12px;border-radius:6px;background:white;color:inherit}button{cursor:pointer}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}input{flex:1;min-width:180px}.bad{color:#a23320}.good{color:#076559}.warn{background:#fff3e6;color:#81401d;padding:13px 17px;border-radius:8px}.label{font-size:12px;color:#116962;font-weight:700;letter-spacing:1.2px}.q{font-weight:600;margin:15px 0 6px}footer{margin-top:24px} @media(max-width:660px){main{padding:16px 10px}summary{flex-wrap:wrap}summary span:nth-child(3){min-width:100%;order:4}.cards{grid-template-columns:1fr 1fr}.card{padding:12px}h1{font-size:24px}}
+</style>
+<main><header><div class="label">CREATOROPS　/　评测记录</div><h1>统一题库与编排消融</h1><div id="intro"></div></header>
+<section id="cards" class="cards"></section>
+<h2>原题库回归</h2><p class="muted" id="base"></p><div class="panel" id="suites"></div>
+<p id="dups"></p><div id="issues"></div>
+<h2>新增 20 题 · 八组配对实验</h2><div id="exp"></div><div class="panel" id="arms"></div><p id="notes"></p>
+<h2>同题对照</h2><p class="muted">点击题号对比八组回答。✓ 通过　× 未通过　— 暂无有效结果</p><div class="panel" id="grid"></div>
+<h2 id="list">逐题核对</h2><p class="muted">展开记录查看回答、工具与失败项。原编排专项和验收保留前 600 字。</p>
+<div class="filters"><select id="filter" aria-label="评测组"><option value="">全部评测组</option></select><select id="verdict" aria-label="结果"><option value="">全部结果</option><option>未通过</option><option>通过</option><option>中断</option></select><input type="search" id="search" placeholder="搜索题号、问题或失败项" aria-label="搜索"><button id="reset">重置</button></div>
+<div id="count"></div><div id="rows"></div><footer class="muted">每个多轮会话计一道题。SQL 数值匹配、文档 ID 和文本断言只评价预先指定的条件，不能代替逐句事实核验。原专项沿用旧评分器，业务题和边界题各用原有断言。计时受服务负载、并发和缓存影响。</footer></main>
+<script>
+const {report:r,entries,names,arms}=/*PAYLOAD*/;
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const ratio=s=>s.count?s.passed+'/'+s.count:'—',pct=s=>s.count?(100*s.passed/s.count).toFixed(1)+'%':'—';
+$('intro').textContent='原题库使用 '+r.base_model+'，配对实验使用 '+r.experiment_model+'。两批成绩分开统计。';
+$('cards').innerHTML=[['原题去重后通过',ratio(r.base)],['业务题通过',ratio(r.suites.bench)],['边界问答通过',ratio(r.suites.boundary)],['八组均完成的题',r.matched_ids.length+'/20']].map(([a,b])=>'<div class="card"><small>'+a+'</small><b>'+b+'</b></div>').join('');
+function table(data,labels,arm=false){return '<table><thead><tr><th>分组</th><th>通过 / 完成</th><th>通过率</th><th>有委派</th><th>有并行</th><th>触发兜底</th><th>中位秒数</th><th>平均 Token</th></tr></thead><tbody>'+Object.entries(data).map(([k,s])=>'<tr class="'+(k==='F'?'hot':'')+'"><td>'+esc((arm?k+'　':'')+labels[k])+'</td><td>'+ratio(s)+'</td><td>'+pct(s)+'</td>'+[s.delegated,s.parallel,s.fallback,s.p50_seconds,s.mean_tokens?.toLocaleString()].map(v=>'<td>'+(k==='controls'?'—':v??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+$('base').textContent='按账号、日期、前置条件和整段问题去重。核心验收与编排专项重复的 '+Object.keys(r.duplicates).length+' 题优先计入专项。同题改写和离线故障、隔离测试单列。';
+$('suites').innerHTML=table(r.suites,names);
+$('dups').textContent='边界最小对照组一致性通过 '+r.contrast_pairs.filter(x=>x.consistent).length+'/'+r.contrast_pairs.filter(x=>x.evaluated).length+' 组。';
+const w=r.rewrite_pairs;
+$('dups').textContent+=' 同题改写中，原题和改写都通过 '+w.both+' 对，仅原题通过 '+w.only_original+' 对，仅改写通过 '+w.only_rewrite+' 对，两者都未通过 '+w.neither+' 对。';
+const issues=entries.filter(e=>e.group==='controls'&&e.status!=='通过');if(issues.length){$('issues').className='warn';$('issues').textContent='需复核的专项检查　'+issues.map(x=>x.id+' · '+x.failed.join(' / ')).join('，')}
+$('exp').textContent='每组使用相同题目、独立会话和相同核验流程。表中只比较八组都有有效结果的 '+r.matched_ids.length+' 题，待补 '+r.paired_pending.length+' 次。委派和并行均按出现过该行为的任务数统计。';
+$('arms').innerHTML=table(r.matched_stats,arms,true);
+$('notes').textContent='B 固定先后委派两个专家，C 首步仅允许专业委派。G 限制并行宽度为 1，H 只限制同轮显式计划更新。完整组记录显式重规划 '+r.by_arm.F.plan_updates+' 次。每组每题只测一次，1 题对应 5 个百分点。';
+$('notes').textContent+=' 仅取首次有效执行。排除连接或接口中断 '+Object.entries(r.invalid_attempts).filter(([k])=>k!=='assignment_not_applied').reduce((n,[,v])=>n+v,0)+' 条、委派约束未生效 '+(r.invalid_attempts.assignment_not_applied||0)+' 条。';
+for(const [k,label] of Object.entries({...names,...arms}))$('filter').add(new Option((arms[k]?k+' · ':'')+label,k));
+entries.sort((a,b)=>a.id.localeCompare(b.id)||a.group.localeCompare(b.group));
+function draw(){const sel=entries.filter(e=>(!$('filter').value||e.group===$('filter').value)&&(!$('verdict').value||e.status===$('verdict').value)&&[e.id,e.failed,...e.turns.map(t=>t.question)].join(' ').toLowerCase().includes($('search').value.toLowerCase().trim()));$('count').textContent=sel.length+' 条记录';$('rows').innerHTML=sel.map(e=>'<details><summary><b class="'+(e.status==='通过'?'good':'bad')+'">'+e.status+'</b><small>'+esc(e.name)+' · '+esc(e.id)+'</small><span>'+esc(e.turns[0]?.question.slice(0,50))+'</span><small>'+e.seconds+' s</small></summary><article>'+(e.alias?'<p>同题　'+esc(e.alias)+'</p>':'')+(e.failed.length?'<p class="bad">'+esc(e.failed.join(' · '))+'</p>':'')+e.turns.map(t=>'<p class="q">'+esc(t.question)+'</p><small>'+esc([t.mode,...t.tools].filter(Boolean).join(' → '))+'</small>'+(t.sql.length?'<p class="good">SQL　'+esc(t.sql.join(' ｜ '))+'</p>':'')+(t.answer?'<pre>'+esc(t.answer)+'</pre>':'')).join('')+'</article></details>').join('')}
+const groupNames=['简单查询','简单查询','简单查询','跨领域并行','跨领域并行','跨领域并行','多需求','条件分支','条件分支','条件分支','视频下钻','视频下钻','替代查询','替代查询','替代查询','多轮记忆','多轮记忆','跨会话偏好','冲突核验','冲突核验'];
+const armKeys=Object.keys(arms);
+$('grid').innerHTML='<table><thead><tr><th>题号与能力</th>'+armKeys.map(a=>'<th>'+a+'</th>').join('')+'</tr></thead><tbody>'+groupNames.map((label,i)=>{
+ const id='ORC_'+String(i+1).padStart(2,'0');return '<tr><td><button data-case="'+id+'">'+id+'</button>　'+label+'</td>'+armKeys.map(a=>{const row=entries.find(e=>e.id===id&&e.group===a);return '<td class="'+(row?.status==='通过'?'good':'bad')+'">'+(row?.status==='通过'?'✓':row?.status==='未通过'?'×':'—')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+for(const k of ['filter','verdict','search'])$(k).oninput=draw;
+function selectCase(id){$('filter').value='';$('verdict').value='';$('search').value=id;draw()}
+$('reset').onclick=()=>selectCase('');$('grid').onclick=ev=>{const id=ev.target.dataset.case;if(id){selectCase(id);$('list').scrollIntoView()}};draw();
+</script></html>

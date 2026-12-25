@@ -1,0 +1,234 @@
+[
+  {
+    "id": "test01",
+    "query": "我把人从关注我的名单里请出去，他那边会弹提醒吗？",
+    "client": "android",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "guide_remove_follower_android_v412": "对方不会收到通知"
+    }
+  },
+  {
+    "id": "test02",
+    "query": "片子换了个名字又进审核，一般要等几分钟？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "guide_video_replace_edit": "5–15 分钟"
+    }
+  },
+  {
+    "id": "test03",
+    "query": "画面剪完还想换源文件，原来那批留言能留几次？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "guide_video_replace_edit": "最多替换 1 次"
+    }
+  },
+  {
+    "id": "test04",
+    "query": "把自己以前的稿子原封不动再传一遍，还能打原创标吗？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "policy_original_content": "重复搬运自身已发旧稿件"
+    }
+  },
+  {
+    "id": "test05",
+    "query": "把爆款藏起来以后，冲门槛的播放数是哪天扣？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "guide_video_visibility": "次日统计"
+    }
+  },
+  {
+    "id": "test06",
+    "query": "昨天拿到创作激励资格，早先攒的那些播放会追补吗？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "policy_incentive_v2": "历史播放量不补发"
+    }
+  },
+  {
+    "id": "test07",
+    "query": "粉丝列表一天少一小截，会不会是系统清掉了销号的人？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "faq_follower_drop_reasons": "平台清理异常"
+    }
+  },
+  {
+    "id": "test08",
+    "query": "宣传图文案夸张收到轻微提醒，会影响接商单吗？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "policy_violation_levels": "不影响激励与商单资格"
+    }
+  },
+  {
+    "id": "test09",
+    "query": "定时稿最少提前多久交？同一视频能同时测几张封面？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "guide_scheduled_publish_web": "2 小时",
+      "guide_cover_ab_test": "2–3 套"
+    }
+  },
+  {
+    "id": "test10",
+    "query": "能给几个同事开协作者？每条片子能置顶几条留言？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "guide_multi_device_security": "3 名协作者",
+      "guide_comment_manage": "置顶 1 条评论"
+    }
+  },
+  {
+    "id": "test11",
+    "query": "判搬运后最迟多久能申诉？申诉成功后创作激励限制什么时候解除？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "policy_appeal_process": "15 个自然日",
+      "policy_amendment_incentive_202611": "24 小时内自动解除"
+    }
+  },
+  {
+    "id": "test12",
+    "query": "新开创作激励要多少粉？星火商单需要几条原创投稿？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "policy_incentive_v2": "1,000 人",
+      "policy_brand_collab_v1": "4 条"
+    }
+  },
+  {
+    "id": "test13",
+    "query": "机器识别的字幕能自己校对吗？能不能把带广告词的评论先扣下？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "guide_subtitle_correction": "在线校对",
+      "guide_comment_manage": "待审区"
+    }
+  },
+  {
+    "id": "test14",
+    "query": "发完还能改简介吗？公开视频改私密后有效播放哪天扣？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "guide_video_replace_edit": "简介",
+      "guide_video_visibility": "次日统计"
+    }
+  },
+  {
+    "id": "test15",
+    "query": "收到一般警告要少推几天？封面测试对粉丝数量有啥要求？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "policy_violation_levels": "推荐 7 天",
+      "guide_cover_ab_test": "500 人"
+    }
+  },
+  {
+    "id": "test16",
+    "query": "电脑实名认证能直接用摄像头吗？在网页端最远能把定时稿排到多少天以后？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {
+      "guide_real_name_auth_web": "纯浏览器摄像头",
+      "guide_scheduled_publish_web": "30 天预约"
+    }
+  },
+  {
+    "id": "test17",
+    "query": "我用安卓 4.11.0，点哪里移除一个粉丝？",
+    "client": "android",
+    "version": "4.11.0",
+    "role": "verified_creator",
+    "expected": {}
+  },
+  {
+    "id": "test18",
+    "query": "字幕文件单个不能超过多少 MB？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {}
+  },
+  {
+    "id": "test19",
+    "query": "封面测试会按百分之几的统计置信度选出赢家？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {}
+  },
+  {
+    "id": "test20",
+    "query": "评论屏蔽词最多可以塞几个？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {}
+  },
+  {
+    "id": "test21",
+    "query": "协作者邀请链接多长时间过期？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {}
+  },
+  {
+    "id": "test22",
+    "query": "申诉附件单次最大能传几张图？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {}
+  },
+  {
+    "id": "test23",
+    "query": "创作激励有效播放每千次固定结算几元？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {}
+  },
+  {
+    "id": "test24",
+    "query": "定时发布队列一天最多能排多少条？",
+    "client": "web",
+    "version": "4.12.0",
+    "role": "verified_creator",
+    "expected": {}
+  }
+]

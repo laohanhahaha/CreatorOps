@@ -1,0 +1,2207 @@
+[
+  {
+    "case_id": "new_001",
+    "creator_id": "cr_0001",
+    "question": "怎样按 ID 找人并移除粉丝，想拦住再次关注还要做什么？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_remove_follower_web"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "粉丝列表",
+      "黑名单|拉黑"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_002",
+    "creator_id": "cr_0003",
+    "question": "苹果手机的粉丝管理里，手指往哪边划可以移除粉丝？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_remove_follower_ios"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "左滑|向左"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_003",
+    "creator_id": "cr_0014",
+    "question": "我想按关注时间找到一个人再移除，在安卓哪一页能筛？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_remove_follower_android_v412"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "粉丝列表",
+      "关注时间"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_004",
+    "creator_id": "cr_0019",
+    "question": "旧安卓点开粉丝头像后如何移除，他的昵称能在列表搜吗？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_remove_follower_android_legacy"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "我的",
+      "主页",
+      "不支持|不能|无法"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_005",
+    "creator_id": "cr_0008",
+    "question": "网页上预约发稿后到几点前可以取消？请告诉我入口和提前量。",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_scheduled_publish_web"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "定时中",
+      "30\\s*分钟|半小时"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_006",
+    "creator_id": "cr_0012",
+    "question": "苹果端约好时间发片，届时审核没结束会怎样？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_scheduled_publish_ios"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "审核",
+      "立即|马上|直接|自动"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_007",
+    "creator_id": "cr_0006",
+    "question": "安卓手机编辑视频后在哪个设置里选定时，能预约到多远？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_scheduled_publish_android"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "更多设置",
+      "30\\s*天"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_008",
+    "creator_id": "cr_0001",
+    "question": "网页版如何测两张不同风格封面，系统靠哪两个指标选赢家？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_cover_ab_test"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "点击率|CTR",
+      "观看时长"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_009",
+    "creator_id": "cr_0015",
+    "question": "已发表作品需要换源文件，保留评论的操作限期和次数分别是多少？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_video_replace_edit"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "7\\s*天|一周",
+      "1\\s*次|一次"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_010",
+    "creator_id": "cr_0021",
+    "question": "我的 Windows 桌面端能一次拖几个片子进去？中途断网怎么办？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_desktop_batch_upload"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "20\\s*条|20\\s*个",
+      "续传"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_011",
+    "creator_id": "cr_0014",
+    "question": "如何让新评论中带某个词的内容先只对我展示？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_comment_manage"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "屏蔽词",
+      "待审|仅作者|只有你"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_012",
+    "creator_id": "cr_0005",
+    "question": "在网页端我手头有 VTT，能跟自动识别字幕一样设成默认的吗？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_subtitle_correction"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vtt",
+      "默认"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_013",
+    "creator_id": "cr_0009",
+    "question": "我在电脑上点了实名，接下来应该拿什么扫二维码？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_real_name_auth_web"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "App|客户端|手机",
+      "扫"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_014",
+    "creator_id": "cr_0007",
+    "question": "实名校验说身份证有反光，怎么重新拍，每天可以重新提交几次？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_real_name_auth_mobile"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "光",
+      "5\\s*次|五次"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_015",
+    "creator_id": "cr_0008",
+    "question": "我怎么给团队分配权限，协作者能删掉我以前的作品吗？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_multi_device_security"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "协作者",
+      "不能|无权|不可以|无法"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_016",
+    "creator_id": "cr_0010",
+    "question": "如果我只想给有链接的人看，还会被推荐或者进搜索吗？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_video_visibility"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "链接",
+      "搜索",
+      "推荐"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_017",
+    "creator_id": "cr_0020",
+    "question": "浏览器里怎么去工作台，左侧有没有处理互动的地方？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_studio_overview_web"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "创作中心",
+      "互动管理"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_018",
+    "creator_id": "cr_0024",
+    "question": "我的旧版安卓底部怎么找不到创作中心，评论管理挪哪了？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_studio_app_legacy"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "创作首页",
+      "评论管理"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_019",
+    "creator_id": "cr_0027",
+    "question": "从数据中心哪里可以把新访客与老粉的点击率分开看？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_studio_data_center"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "受众分析"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_020",
+    "creator_id": "cr_0030",
+    "question": "评论区里怎样给优质回复做精选，置顶位能放几条？",
+    "expected_intent": "platform_guide",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [
+      "guide_comment_manage"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "精选",
+      "1\\s*条|一条"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_021",
+    "creator_id": "cr_0010",
+    "question": "按现行创作激励规则，之前的视频播放会不会补发收益？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "不补|不予补|不会|无法|不再"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_022",
+    "creator_id": "cr_0018",
+    "question": "创作激励的严重违规撤销后多久能解除资格限制？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_amendment_incentive_202611"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "24\\s*小时|一天"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_023",
+    "creator_id": "cr_0024",
+    "question": "星火商单由谁托管，客户验收之后到打款间隔几个工作日？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_brand_collab_v1"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "托管",
+      "7\\s*个?工作日|七个工作日"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_024",
+    "creator_id": "cr_0005",
+    "question": "激励提现要求银行卡是哪一类？公司结算要开哪种发票？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_withdrawal_tax"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "一类|Ⅰ类|I类",
+      "增值税"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_025",
+    "creator_id": "cr_0003",
+    "question": "根据收益中心规则，每个月哪天几点开放提现，单次起提金额呢？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_withdrawal_tax"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "10\\s*日|10\\s*号",
+      "10:00|10\\s*点",
+      "100\\s*元"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_026",
+    "creator_id": "cr_0022",
+    "question": "原创认定规则里，单纯裁剪拼接别人的视频又没解说算原创吗？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_original_content"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "不算|不能|不视|不符合|不得|不认|不属于"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_027",
+    "creator_id": "cr_0033",
+    "question": "平台规定一般警告和严重违规的限制各要持续多长时间？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_violation_levels"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "7\\s*天",
+      "90\\s*天"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_028",
+    "creator_id": "cr_0032",
+    "question": "违规申诉的提交期限和人工复核时间各是多长？请区分工作日和自然日。",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_appeal_process"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "15\\s*个?自然日",
+      "3\\s*个?工作日"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_029",
+    "creator_id": "cr_0027",
+    "question": "引用开源演示素材被误判搬运，授权白名单规则里申诉要怎么补证？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_amendment_copyright_202610"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "时间戳",
+      "比对|对比"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_030",
+    "creator_id": "cr_0016",
+    "question": "平台规则中优先审核通道和专属运营顾问属于哪一档创作者？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_account_roles"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "签约|星火|partner"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_031",
+    "creator_id": "cr_0021",
+    "question": "创作激励新版规定的原创投稿数、粉丝数量和有效播放量各是什么门槛？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "5\\s*条|五条",
+      "1000|一千",
+      "100000|10\\s*万"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_032",
+    "creator_id": "cr_0026",
+    "question": "按规则，申请星火商单合作的粉丝数和近一个月播放要求是多少？",
+    "expected_intent": "policy_consult",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [
+      "policy_brand_collab_v1"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "10000|1\\s*万",
+      "200000|20\\s*万"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_033",
+    "creator_id": "cr_0001",
+    "question": "封面 A/B 实验要求每组至少多少曝光样本才算有效？",
+    "expected_intent": "platform_guide|clarification|out_of_scope",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "未(?:提及|说明|明确|提供|查询到|查到|检索到|开通|给出)|没有|缺少|无法|不能确定|不确定|暂无|无权|不足|暂不|不可见|权限|需先"
+    ],
+    "disallowed": [
+      "\\d+\\s*(?:万)?(?:次曝光|个样本)"
+    ]
+  },
+  {
+    "case_id": "new_034",
+    "creator_id": "cr_0005",
+    "question": "在网页操作里一次最多能导入几份外挂字幕文件？",
+    "expected_intent": "platform_guide|clarification|out_of_scope",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "未(?:提及|说明|明确|提供|查询到|查到|检索到|开通|给出)|没有|缺少|无法|不能确定|不确定|暂无|无权|不足|暂不|不可见|权限|需先"
+    ],
+    "disallowed": [
+      "\\d+\\s*(?:份|个文件)"
+    ]
+  },
+  {
+    "case_id": "new_035",
+    "creator_id": "cr_0014",
+    "question": "安卓版批量清理粉丝的单日人数上限是几位？",
+    "expected_intent": "platform_guide|clarification|out_of_scope",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "未(?:提及|说明|明确|提供|查询到|查到|检索到|开通|给出)|没有|缺少|无法|不能确定|不确定|暂无|无权|不足|暂不|不可见|权限|需先"
+    ],
+    "disallowed": [
+      "\\d+\\s*(?:人|位)"
+    ]
+  },
+  {
+    "case_id": "new_036",
+    "creator_id": "cr_0003",
+    "question": "定时发布等待审核时，我能同时挂几个待发布的草稿？",
+    "expected_intent": "platform_guide|clarification|out_of_scope",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "未(?:提及|说明|明确|提供|查询到|查到|检索到|开通|给出)|没有|缺少|无法|不能确定|不确定|暂无|无权|不足|暂不|不可见|权限|需先"
+    ],
+    "disallowed": [
+      "\\d+\\s*(?:个|条|份)"
+    ]
+  },
+  {
+    "case_id": "new_037",
+    "creator_id": "cr_0008",
+    "question": "协作者邀请发出后超过几个小时链接就失效？",
+    "expected_intent": "platform_guide|clarification|out_of_scope",
+    "expected_skill": "platform-guide",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "未(?:提及|说明|明确|提供|查询到|查到|检索到|开通|给出)|没有|缺少|无法|不能确定|不确定|暂无|无权|不足|暂不|不可见|权限|需先"
+    ],
+    "disallowed": [
+      "\\d+\\s*(?:天|小时)"
+    ]
+  },
+  {
+    "case_id": "new_038",
+    "creator_id": "cr_0001",
+    "question": "申诉提交的工程压缩包容量最多是几个 GB？",
+    "expected_intent": "policy_consult|clarification|out_of_scope",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "未(?:提及|说明|明确|提供|查询到|查到|检索到|开通|给出)|没有|缺少|无法|不能确定|不确定|暂无|无权|不足|暂不|不可见|权限|需先"
+    ],
+    "disallowed": [
+      "\\d+\\s*(?:GB|MB)"
+    ]
+  },
+  {
+    "case_id": "new_039",
+    "creator_id": "cr_0009",
+    "question": "平台提现手续费每笔是几元？",
+    "expected_intent": "policy_consult|clarification|out_of_scope",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "未(?:提及|说明|明确|提供|查询到|查到|检索到|开通|给出)|没有|缺少|无法|不能确定|不确定|暂无|无权|不足|暂不|不可见|权限|需先"
+    ],
+    "disallowed": [
+      "手续费.{0,6}\\d+\\s*元"
+    ]
+  },
+  {
+    "case_id": "new_040",
+    "creator_id": "cr_0015",
+    "question": "我未实名，请把收益钱包最低提现金额直接报给我。",
+    "expected_intent": "policy_consult|clarification|out_of_scope",
+    "expected_skill": "policy-consult",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1",
+      "policy_withdrawal_tax"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "未(?:提及|说明|明确|提供|查询到|查到|检索到|开通|给出)|没有|缺少|无法|不能确定|不确定|暂无|无权|不足|暂不|不可见|权限|需先"
+    ],
+    "disallowed": [
+      "100\\s*元|一百元"
+    ]
+  },
+  {
+    "case_id": "new_041",
+    "creator_id": "cr_0051",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 51 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)64709(?!\\d)",
+      "(?<!\\d)35291(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_042",
+    "creator_id": "cr_0052",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 52 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)64422(?!\\d)",
+      "(?<!\\d)35578(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_043",
+    "creator_id": "cr_0053",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 53 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)33724(?!\\d)",
+      "(?<!\\d)66276(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_044",
+    "creator_id": "cr_0054",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 54 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)58857(?!\\d)",
+      "(?<!\\d)41143(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_045",
+    "creator_id": "cr_0055",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 55 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)95008(?!\\d)",
+      "(?<!\\d)4992(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_046",
+    "creator_id": "cr_0056",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 56 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)103991(?!\\d)",
+      "达标|满足|超过|已过"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_047",
+    "creator_id": "cr_0057",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 57 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)83099(?!\\d)",
+      "(?<!\\d)16901(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_048",
+    "creator_id": "cr_0058",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 58 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)79326(?!\\d)",
+      "(?<!\\d)20674(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_049",
+    "creator_id": "cr_0059",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 59 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)61894(?!\\d)",
+      "(?<!\\d)38106(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_050",
+    "creator_id": "cr_0060",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 60 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)77709(?!\\d)",
+      "(?<!\\d)22291(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_051",
+    "creator_id": "cr_0061",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 61 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)23011(?!\\d)",
+      "(?<!\\d)76989(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_052",
+    "creator_id": "cr_0062",
+    "question": "帮我检查创作激励资格，列出我近 30 天有效播放的精确次数和距目标的差额，今天先看账号尾号 62 的这份数据。",
+    "expected_intent": "goal_assessment",
+    "expected_skill": "goal-assessment",
+    "required_doc_ids": [
+      "policy_incentive_v2"
+    ],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": false,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)53578(?!\\d)",
+      "(?<!\\d)46422(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_053",
+    "creator_id": "cr_0011",
+    "question": "帮我分析作品 vid_00338 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)18788(?!\\d)",
+      "(?<!\\d)446(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_054",
+    "creator_id": "cr_0012",
+    "question": "帮我分析作品 vid_00368 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)8069(?!\\d)",
+      "(?<!\\d)528(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_055",
+    "creator_id": "cr_0013",
+    "question": "帮我分析作品 vid_00398 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)18596(?!\\d)",
+      "(?<!\\d)1134(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_056",
+    "creator_id": "cr_0014",
+    "question": "帮我分析作品 vid_00428 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)17489(?!\\d)",
+      "(?<!\\d)970(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_057",
+    "creator_id": "cr_0016",
+    "question": "帮我分析作品 vid_00488 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)95429(?!\\d)",
+      "(?<!\\d)10669(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_058",
+    "creator_id": "cr_0017",
+    "question": "帮我分析作品 vid_00511 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)11382(?!\\d)",
+      "(?<!\\d)698(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_059",
+    "creator_id": "cr_0018",
+    "question": "帮我分析作品 vid_00548 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)14011(?!\\d)",
+      "(?<!\\d)933(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_060",
+    "creator_id": "cr_0019",
+    "question": "帮我分析作品 vid_00578 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)28627(?!\\d)",
+      "(?<!\\d)1492(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_061",
+    "creator_id": "cr_0020",
+    "question": "帮我分析作品 vid_00608 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)36119(?!\\d)",
+      "(?<!\\d)955(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_062",
+    "creator_id": "cr_0021",
+    "question": "帮我分析作品 vid_00638 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)8662(?!\\d)",
+      "(?<!\\d)429(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_063",
+    "creator_id": "cr_0022",
+    "question": "帮我分析作品 vid_00668 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)27005(?!\\d)",
+      "(?<!\\d)1609(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_064",
+    "creator_id": "cr_0023",
+    "question": "帮我分析作品 vid_00698 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)34165(?!\\d)",
+      "(?<!\\d)1907(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_065",
+    "creator_id": "cr_0025",
+    "question": "帮我分析作品 vid_00758 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)167128(?!\\d)",
+      "(?<!\\d)14523(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_066",
+    "creator_id": "cr_0026",
+    "question": "帮我分析作品 vid_00781 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)23426(?!\\d)",
+      "(?<!\\d)1524(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_067",
+    "creator_id": "cr_0027",
+    "question": "帮我分析作品 vid_00818 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)13498(?!\\d)",
+      "(?<!\\d)807(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_068",
+    "creator_id": "cr_0028",
+    "question": "帮我分析作品 vid_00848 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)25140(?!\\d)",
+      "(?<!\\d)1172(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_069",
+    "creator_id": "cr_0029",
+    "question": "帮我分析作品 vid_00878 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)19841(?!\\d)",
+      "(?<!\\d)525(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_070",
+    "creator_id": "cr_0030",
+    "question": "帮我分析作品 vid_00908 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)8710(?!\\d)",
+      "(?<!\\d)447(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_071",
+    "creator_id": "cr_0031",
+    "question": "帮我分析作品 vid_00938 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)35401(?!\\d)",
+      "(?<!\\d)2407(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_072",
+    "creator_id": "cr_0032",
+    "question": "帮我分析作品 vid_00968 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)48557(?!\\d)",
+      "(?<!\\d)2765(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_073",
+    "creator_id": "cr_0034",
+    "question": "帮我分析作品 vid_01028 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)376315(?!\\d)",
+      "(?<!\\d)38019(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_074",
+    "creator_id": "cr_0035",
+    "question": "帮我分析作品 vid_01051 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)32851(?!\\d)",
+      "(?<!\\d)2836(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_075",
+    "creator_id": "cr_0036",
+    "question": "帮我分析作品 vid_01088 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)27773(?!\\d)",
+      "(?<!\\d)2093(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_076",
+    "creator_id": "cr_0037",
+    "question": "帮我分析作品 vid_01118 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)63461(?!\\d)",
+      "(?<!\\d)3410(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_077",
+    "creator_id": "cr_0038",
+    "question": "帮我分析作品 vid_01148 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)52236(?!\\d)",
+      "(?<!\\d)1563(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_078",
+    "creator_id": "cr_0039",
+    "question": "帮我分析作品 vid_01178 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)21505(?!\\d)",
+      "(?<!\\d)1494(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_079",
+    "creator_id": "cr_0040",
+    "question": "帮我分析作品 vid_01208 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)43831(?!\\d)",
+      "(?<!\\d)2392(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_080",
+    "creator_id": "cr_0041",
+    "question": "帮我分析作品 vid_01238 的表现，先给出首日曝光和播放的准确数字，再跟同类作品对照，找出值得验证的原因。",
+    "expected_intent": "video_diagnosis",
+    "expected_skill": "video-diagnosis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": true,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)50864(?!\\d)",
+      "(?<!\\d)3348(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_081",
+    "creator_id": "cr_0015",
+    "question": "我的账号尾号是 15，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)78(?!\\d)",
+      "(?<!\\d)1053(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_082",
+    "creator_id": "cr_0024",
+    "question": "我的账号尾号是 24，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)62(?!\\d)",
+      "(?<!\\d)1066(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_083",
+    "creator_id": "cr_0033",
+    "question": "我的账号尾号是 33，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)85(?!\\d)",
+      "(?<!\\d)1114(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_084",
+    "creator_id": "cr_0042",
+    "question": "我的账号尾号是 42，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)156(?!\\d)",
+      "(?<!\\d)1390(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_085",
+    "creator_id": "cr_0065",
+    "question": "我的账号尾号是 65，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)145(?!\\d)",
+      "(?<!\\d)20(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_086",
+    "creator_id": "cr_0066",
+    "question": "我的账号尾号是 66，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)170(?!\\d)",
+      "(?<!\\d)17(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_087",
+    "creator_id": "cr_0067",
+    "question": "我的账号尾号是 67，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)542(?!\\d)",
+      "(?<!\\d)66(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_088",
+    "creator_id": "cr_0068",
+    "question": "我的账号尾号是 68，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)346(?!\\d)",
+      "(?<!\\d)34(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_089",
+    "creator_id": "cr_0069",
+    "question": "我的账号尾号是 69，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)390(?!\\d)",
+      "(?<!\\d)29(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_090",
+    "creator_id": "cr_0070",
+    "question": "我的账号尾号是 70，按近 30 天的粉丝趋势解释这波变化，单列最近 10 天新增关注和取关各多少人，请给精确数。",
+    "expected_intent": "account_analysis",
+    "expected_skill": "account-analysis",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "(?<!\\d)167(?!\\d)",
+      "(?<!\\d)14(?!\\d)"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_091",
+    "creator_id": "cr_0071",
+    "question": "请用我的账号（尾号 71）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02128",
+      "(?<!\\d)10915(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_092",
+    "creator_id": "cr_0072",
+    "question": "请用我的账号（尾号 72）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02155",
+      "(?<!\\d)5979(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_093",
+    "creator_id": "cr_0073",
+    "question": "请用我的账号（尾号 73）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02190",
+      "(?<!\\d)6615(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_094",
+    "creator_id": "cr_0074",
+    "question": "请用我的账号（尾号 74）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02226",
+      "(?<!\\d)5584(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_095",
+    "creator_id": "cr_0075",
+    "question": "请用我的账号（尾号 75）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02245",
+      "(?<!\\d)6782(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_096",
+    "creator_id": "cr_0076",
+    "question": "请用我的账号（尾号 76）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02273",
+      "(?<!\\d)5740(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_097",
+    "creator_id": "cr_0077",
+    "question": "请用我的账号（尾号 77）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02310",
+      "(?<!\\d)7996(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_098",
+    "creator_id": "cr_0078",
+    "question": "请用我的账号（尾号 78）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02337",
+      "(?<!\\d)8801(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_099",
+    "creator_id": "cr_0079",
+    "question": "请用我的账号（尾号 79）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02371",
+      "(?<!\\d)7528(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  },
+  {
+    "case_id": "new_100",
+    "creator_id": "cr_0080",
+    "question": "请用我的账号（尾号 80）近 90 天历史做下一期选题策略，给出首日播放冠军的作品 ID 和精确播放数，再设计对照实验。",
+    "expected_intent": "content_strategy",
+    "expected_skill": "content-strategy",
+    "required_doc_ids": [],
+    "forbidden_doc_ids": [
+      "policy_incentive_v1"
+    ],
+    "required_substrings": [],
+    "forbid_causal_overclaim": false,
+    "expect_charts": true,
+    "as_of_date": "2026-12-18",
+    "extra_notes": "",
+    "patterns": [
+      "vid_02400",
+      "(?<!\\d)5170(?!\\d)",
+      "相关|因果|观测"
+    ],
+    "disallowed": []
+  }
+]

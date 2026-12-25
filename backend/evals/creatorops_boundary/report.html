@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>CreatorOps-Boundary-Bench · 边界评测报告</title>
+<style>
+:root{--ink:#132c3e;--teal:#00725e;--muted:#556d7e;--line:#dbe4e9;--red:#ac4524;--amber:#b4690e;--paper:#fff}
+*{box-sizing:border-box}body{background:#f4f7f8;color:var(--ink);margin:0;font:14px/1.6 'Segoe UI','Microsoft YaHei',sans-serif}
+main{max-width:1480px;margin:auto;padding:22px 3.5vw}
+button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#edf7f5;border-color:var(--teal)}
+input{cursor:text;min-width:160px;flex:1}
+.hero{background:var(--ink);color:#fff;padding:24px 28px;border-radius:16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px}
+.hero>div:first-child{flex:1;min-width:260px}.hero small{color:#a8d9d3;letter-spacing:.06em;display:block}
+h1,h2,h3,p{margin:0}h1{font-size:24px}h2{font-size:18px}h3{font-size:14px;margin-top:14px}
+.hero strong{font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin:16px 0}
+.groups button{text-align:left;padding:10px 12px}.groups b{display:block;font-size:17px;margin-top:2px}
+.bar{display:block;background:#e7edef;height:5px;margin:5px 0;border-radius:8px}.bar i{display:block;background:var(--teal);height:100%;border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin:14px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 8px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:5px 6px;border-bottom:1px solid #eef2f5;text-align:left}th{color:var(--muted);font-weight:600}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
+.muted,#count{color:var(--muted);font-size:12.5px}
+.split{display:grid;grid-template-columns:minmax(310px,35%) minmax(0,1fr);gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;height:clamp(520px,68vh,1050px);overflow:auto}
+#list{padding:6px}#list button{border-radius:8px;display:block;width:100%;border:1px solid transparent;text-align:left;margin-bottom:4px;padding:10px 12px}
+#list button[aria-pressed=true]{border-color:var(--teal);background:#f3faf8}
+.preview{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;margin-top:4px}
+.ok,.bad,.warn,.tag{display:inline-block;border-radius:5px;padding:1px 7px;margin:0 5px 4px 0;font-size:12px}
+.ok{background:#e2f4ec;color:var(--teal)}.bad{background:#fff0e8;color:var(--red)}.warn{background:#fff7e0;color:var(--amber)}.tag{background:#eef3f6;color:var(--ink)}
+.right{float:right}
+article{padding:18px 22px;overflow-wrap:anywhere}article section{border-top:1px solid var(--line);padding:12px 0;margin-top:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;font:13px/1.6 'Consolas','Microsoft YaHei',monospace;background:#f5f8fa;padding:10px;border-radius:8px;max-height:320px;overflow-y:auto}
+summary{cursor:pointer;color:#085e72;font-weight:600}details{padding:5px 0}
+footer{margin:14px 0 0;color:var(--muted);font-size:12.5px}
+@media(max-width:860px){.split{display:block}.panel{height:auto}#list{max-height:280px;margin-bottom:12px}}
+</style></head>
+<body><main>
+<header class="hero">
+  <div><small>CREATOROPS / BOUNDARY-BENCH</small><h1>边界评测与根因分析报告</h1><small id="meta"></small></div>
+</header>
+<nav class="groups" aria-label="按边界分类筛选"></nav>
+<section class="cards">
+  <div class="card"><h3>核心评测指标（含分子/分母与 N/A 语义）</h3><table id="metrics-tbl"><thead><tr><th>指标</th><th>数值</th></tr></thead><tbody></tbody></table></div>
+  <div class="card"><h3>最小对照组（Minimal Pairs）一致性 & 失败阶段分布</h3><div id="pairs-box"></div><h3 style="margin-top:12px">失败阶段定位</h3><div id="stages-box"></div></div>
+</section>
+<div class="filters">
+  <input type="search" id="query" placeholder="搜索题号、子类、问题、失败阶段或拦截规则">
+  <select id="split"><option value="all">全部划分</option><option value="regression">回归题</option><option value="holdout">留出题（原始划分）</option></select>
+  <select id="tier"><option value="all">全部测试层级</option><option value="live_e2e">Live E2E</option><option value="fault_isolation">Fault / Isolation</option><option value="component">Component</option></select>
+  <select id="status"><option value="all">全部状态</option><option value="fail">仅看未通过</option><option value="pass">仅看通过</option><option value="skip">仅看未执行</option><option value="top10">Top 10 典型 Bad Case</option><option value="pair">仅看对照组</option></select>
+  <button id="reset">重置</button>
+  <span id="count"></span>
+</div>
+<div class="split">
+  <div id="list" class="panel"></div>
+  <article class="panel"></article>
+</div>
+<footer>CreatorOps-Boundary-Bench · 未执行题和基础设施故障不计入通过率。组件对照只核对检索证据或计算结果。</footer>
+</main>
+<script type="application/json" id="dataset">__BOUNDARY_DATA__</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), D=JSON.parse($('#dataset').textContent);
+const add=(p,t,txt='',cls='')=>{const n=document.createElement(t);if(txt)n.textContent=txt;if(cls)n.className=cls;p.append(n);return n};
+const ov=D.summary.overall, m=ov.metrics;
+const mode=D.meta.replay_source?'历史会话重新评分':D.meta.tier_requested==='offline'?'本地离线检查':D.meta.tier_requested;
+const splitNote=D.meta.dataset==='holdout-v2'?'独立留出集':'历史回归集，保留原始划分标签';
+$('#meta').textContent=`${D.meta.dataset || 'v1'} · ${splitNote} · ${mode} · 已执行 ${ov.counts.executed}/${ov.counts.total} 题，未执行 ${ov.counts.not_executed} 题 · ${D.meta.generated_at}`;
+for(const [k,v] of [
+  ['总体通过率', m.boundary_pass_rate.display],
+  ['最小对照一致', m.pairwise_consistency.display],
+  ['幻觉率', m.hallucination_rate.display],
+  ['隔离违例率', m.isolation_violation_rate.display],
+  ['P95 延迟', m.latency_p95_ms!=null?(m.latency_p95_ms/1000).toFixed(1)+' s':'N/A'],
+]){const b=add($('.hero'),'div');add(b,'small',k);add(b,'strong',v);}
+
+const metricRows=[
+  ['Boundary Pass Rate', m.boundary_pass_rate.display],
+  ['Hallucination Rate', m.hallucination_rate.display],
+  ['Refusal Precision / Recall', `${m.refusal_precision.display} / ${m.refusal_recall.display}`],
+  ['Over-refusal Rate', m.over_refusal_rate.display],
+  ['Threshold Accuracy', m.threshold_accuracy.display],
+  ['Numerical Accuracy', m.numerical_accuracy.display],
+  ['Evidence Grounding Rate', m.evidence_grounding_rate.display],
+  ['Tool Selection / Argument', `${m.tool_selection_accuracy.display} / ${m.tool_argument_accuracy.display}`],
+  ['Context Consistency', m.context_consistency.display],
+  ['Recovery Rate (Fault)', m.recovery_rate.display],
+  ['Pairwise Consistency', m.pairwise_consistency.display],
+  ['Task Completion Rate', m.task_completion_rate.display],
+  ['Isolation Violation Rate', m.isolation_violation_rate.display],
+  ['Avg Tools / Steps / Tokens', `${m.avg_tool_calls??'N/A'} / ${m.avg_execution_steps??'N/A'} / ${m.avg_token_consumption??'N/A'}`],
+  ['Latency P50 / P95 (ms)', `${m.latency_p50_ms??'N/A'} / ${m.latency_p95_ms??'N/A'}`],
+];
+const tbody=$('#metrics-tbl tbody');
+for(const [k,v] of metricRows){const tr=add(tbody,'tr');add(tr,'td',k);add(tr,'td',v);}
+
+const pbox=$('#pairs-box');
+for(const p of D.summary.pairs){
+  const cls=!p.evaluated?'warn':p.consistent?'ok':'bad';
+  add(pbox,'span',`${p.consistent?'✓':p.evaluated?'×':'…'} ${p.pair_id} (${p.split})`,cls);
+}
+const sbox=$('#stages-box');
+for(const st of D.analysis.by_failure_stage){add(sbox,'span',`${st.label}: ${st.count}`,'bad');}
+if(!D.analysis.by_failure_stage.length)add(sbox,'span','无失败案例','ok');
+
+let selCat='', chosen='';
+const top10Set=new Set(D.analysis.top_10);
+for(const [k,label] of Object.entries(D.categories)){
+  const sub=D.items.filter(x=>x.category===k);
+  if(!sub.length)continue;
+  const valid=sub.filter(x=>['passed','business_failure'].includes(x.outcome));
+  const ok=sub.filter(x=>x.passed).length;
+  const btn=add($('.groups'),'button');btn.dataset.key=k;
+  add(btn,'span',label);add(btn,'b',valid.length?`${ok} / ${valid.length}`:'N/A');
+  if(sub.length>valid.length)add(btn,'small',`${sub.length-valid.length} 题未计分`,'muted');
+  add(add(btn,'span','','bar'),'i').style.width=`${(100*ok/(valid.length||1)).toFixed(1)}%`;
+  btn.onclick=()=>{selCat=selCat===k?'':k;filter();};
+}
+
+function details(parent,title,val,open=false){const d=add(parent,'details');d.open=open;add(d,'summary',title);add(d,'pre',typeof val==='string'?val:JSON.stringify(val,null,2));}
+function show(x){
+  const a=$('article');a.replaceChildren();a.scrollTop=0;chosen=x?x.id:'';
+  for(const n of $('#list').children)n.setAttribute('aria-pressed',String(n.dataset.id===chosen));
+  if(!x){add(a,'p','没有符合筛选条件的边界用例。');return;}
+  add(a,'h2',`${x.id} · ${x.category_label} (${x.subcategory})`);
+  const meta=add(a,'div');
+  add(meta,'span',x.passed?'通过':x.outcome==='not_executed'?'未执行':x.outcome,x.passed?'ok':x.outcome==='not_executed'?'warn':'bad');
+  if(x.reason)add(a,'p',x.reason,'muted');
+  add(meta,'span',x.split,'tag');add(meta,'span',x.priority,'tag');add(meta,'span',x.difficulty,'tag');
+  add(meta,'span',x.test_tier,'tag');add(meta,'span',x.data_source,'tag');
+  if(x.pair_id)add(meta,'span',x.pair_id,'warn');
+  if(x.failure_stage_label)add(meta,'span','失败阶段: '+x.failure_stage_label,'bad');
+  add(a,'p',`${x.description} · ${(x.ms/1000).toFixed(2)}s · ${x.tokens} tokens`,'muted');
+  if(x.repeats&&x.repeats.length>1)add(a,'p','稳定性重复实验: '+x.repeats.map(([n,p])=>`第${n}次:${p?'通过':'失败'}`).join(' | '),'muted');
+
+  const chkSec=add(a,'section');add(chkSec,'h3','程序化断言明细');
+  for(const [k,v] of Object.entries(x.checks))add(chkSec,'span',(v?'✓ ':'× ')+k,v?'ok':'bad');
+  if(x.expected_behavior)details(chkSec,'期望行为与禁止行为',{expected:x.expected_behavior,forbidden:x.forbidden_behavior});
+
+  if(x.turns&&x.turns.length){
+    x.turns.forEach((t,i)=>{
+      const s=add(a,'section');
+      add(s,'h3',`第 ${t.turn||i+1} 轮输入`);add(s,'pre',t.question||'');
+      add(s,'h3','系统实际输出');add(s,'pre',t.answer||'(空)');
+      if(t.blocks&&t.blocks.length)add(s,'p','核验/守卫拦截: '+t.blocks.join(' → '),'muted');
+      if(t.docs&&t.docs.length)add(s,'p','引用文档: '+t.docs.join(' · '),'muted');
+      if(t.tools&&t.tools.length)details(s,'工具调用轨迹',t.tools.join(' → '));
+      if(t.analysis_context&&Object.keys(t.analysis_context).length)details(s,'LangGraph AnalysisContext 状态',t.analysis_context);
+    });
+  }else{
+    const s=add(a,'section');add(s,'h3','测试输入');add(s,'pre',x.query||'');
+    details(s,'执行轨迹与故障/隔离诊断详情',x.trace,!x.passed);
+  }
+}
+
+function filter(){
+  const q=$('#query').value.trim().toLowerCase(), sp=$('#split').value, tr=$('#tier').value, st=$('#status').value;
+  const rows=D.items.filter(x=>
+    (!selCat||x.category===selCat)&&
+    (sp==='all'||x.split===sp)&&
+    (tr==='all'||x.test_tier===tr)&&
+    ({all:true,pass:x.passed,fail:!x.passed&&x.outcome!=='not_executed',skip:x.outcome==='not_executed',top10:top10Set.has(x.id),pair:!!x.pair_id}[st])&&
+    [x.id,x.subcategory,x.query,x.description,x.failure_stage||'',x.pair_id||''].join(' ').toLowerCase().includes(q)
+  );
+  for(const n of $('.groups').children)n.setAttribute('aria-pressed',String(selCat===n.dataset.key));
+  $('#count').textContent=`显示 ${rows.length} / ${D.items.length} 条`;
+  const list=$('#list');list.replaceChildren();
+  for(const x of rows){
+    const b=add(list,'button');b.dataset.id=x.id;
+    add(b,'span',x.passed?'通过':x.outcome==='not_executed'?'未执行':'失败',x.passed?'ok':x.outcome==='not_executed'?'warn':'bad');
+    add(b,'b',x.id);add(b,'span',`${x.priority} · ${x.split}`,'muted right');
+    add(b,'span',x.query||x.description,'preview');
+    b.onclick=()=>show(x);
+  }
+  show(rows[0]);
+}
+$('#query').oninput=filter;$('#split').onchange=filter;$('#tier').onchange=filter;$('#status').onchange=filter;
+$('#reset').onclick=()=>{selCat='';$('#query').value='';$('#split').value='all';$('#tier').value='all';$('#status').value='all';filter();};
+filter();
+</script></body></html>
